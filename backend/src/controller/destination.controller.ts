@@ -18,14 +18,9 @@ export class DestinationController {
   }
 
   async getDestinationById(req: Request, res: Response): Promise<void> {
-    const id = idParamSchema.parse(req.params.id);
+    const id = req.params.id;
 
     const destination = await this.destinationRepository.getDestinationById(id);
-    if (!destination) {
-      res.status(404).json({ errors: [`Destination ${id} not found`] });
-      return;
-    }
-
     res.send(destination);
   }
 
@@ -38,14 +33,7 @@ export class DestinationController {
   }
 
   async updateDestination(req: Request, res: Response): Promise<void> {
-    const id = idParamSchema.parse(req.params.id);
-
-    const existingDestination = await this.destinationRepository.getDestinationById(id);
-    if (!existingDestination) {
-      res.status(404).json({ errors: [`Destination ${id} not found`] });
-      return;
-    }
-
+    const id = req.params.id;
     const data = updateDestinationSchema.parse(req.body);
 
     const updatedDestination = await this.destinationRepository.updateDestination(
@@ -56,13 +44,7 @@ export class DestinationController {
   }
 
   async deleteDestination(req: Request, res: Response): Promise<void> {
-    const id = idParamSchema.parse(req.params.id);
-
-    const existingDestination = await this.destinationRepository.getDestinationById(id);
-    if (!existingDestination) {
-      res.status(404).json({ errors: [`Destination ${id} not found`] });
-      return;
-    }
+    const id = req.params.id;
 
     await this.destinationRepository.deleteDestination(id);
     res.status(204).send();

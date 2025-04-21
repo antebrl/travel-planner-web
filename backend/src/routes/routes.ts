@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { DestinationController } from '../controller/destination.controller';
 import { HealthController } from '../controller/health.controller';
 import { TripController } from '../controller/trip.controller';
+import { IdParamMiddleware } from '../middleware/id-param.middleware';
 
 export class Routes {
   private router: Router;
@@ -10,6 +11,7 @@ export class Routes {
     private readonly healthController: HealthController,
     private readonly destinationController: DestinationController,
     private readonly tripController: TripController,
+    private readonly idParamMiddleware: IdParamMiddleware,
   ) {
     this.router = Router();
     this.initializeRoutes();
@@ -27,13 +29,18 @@ export class Routes {
       '/destinations',
       this.destinationController.getDestinations.bind(this.destinationController),
     );
-    this.router.get(
-      '/destinations/:id',
-      this.destinationController.getDestinationById.bind(this.destinationController),
-    );
     this.router.post(
       '/destinations',
       this.destinationController.createDestination.bind(this.destinationController),
+    );
+
+    // Middleware to check trip ID
+    this.router.use('/destinations/:id', this.idParamMiddleware.checkDestinationId);
+
+    // Destination routes with ID
+    this.router.get(
+      '/destinations/:id',
+      this.destinationController.getDestinationById.bind(this.destinationController),
     );
     this.router.put(
       '/destinations/:id',
@@ -49,13 +56,18 @@ export class Routes {
       '/trips',
       this.tripController.getTrips.bind(this.tripController),
     );
-    this.router.get(
-      '/trips/:id',
-      this.tripController.getTripById.bind(this.tripController),
-    );
     this.router.post(
       '/trips',
       this.tripController.createTrip.bind(this.tripController),
+    );
+
+    // Middleware to check trip ID
+    this.router.use('/trips/:id', this.idParamMiddleware.checkTripId);
+
+    // Trip routes with ID
+    this.router.get(
+      '/trips/:id',
+      this.tripController.getTripById.bind(this.tripController),
     );
     this.router.put(
       '/trips/:id',

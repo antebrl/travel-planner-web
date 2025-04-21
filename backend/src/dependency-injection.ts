@@ -8,6 +8,7 @@ import { DestinationRepository } from './database/repository/destination.reposit
 import { TripRepository } from './database/repository/trip.repository';
 import { Routes } from './routes/routes';
 import { Server } from './server';
+import { IdParamMiddleware } from './middleware/id-param.middleware'; // Added import
 
 export const DI = {} as {
   app: App;
@@ -22,6 +23,9 @@ export const DI = {} as {
     destination: DestinationController;
     trip: TripController;
     health: HealthController;
+  };
+  middlewares: {
+    idParamMiddleware: IdParamMiddleware;
   };
 };
 
@@ -42,11 +46,17 @@ export function initializeDependencyInjection() {
     health: new HealthController(),
   };
 
+  // Initialize middlewares
+  DI.middlewares = {
+    idParamMiddleware: new IdParamMiddleware(DI.repositories.destination, DI.repositories.trip),
+  };
+
   // Initialize routes
   DI.routes = new Routes(
     DI.controllers.health,
     DI.controllers.destination,
     DI.controllers.trip,
+    DI.middlewares.idParamMiddleware,
   );
 
   // Initialize app
