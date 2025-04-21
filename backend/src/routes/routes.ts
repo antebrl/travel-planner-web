@@ -66,13 +66,23 @@ export class Routes {
       this.tripController.deleteTrip.bind(this.tripController),
     );
 
+    // Trip-Participant relationship routes
+    this.router.post(
+      '/trips/:id/participants',
+      this.tripController.addParticipant.bind(this.tripController),
+    );
+    this.router.delete(
+      '/trips/:id/participants/:participantId',
+      this.tripController.removeParticipant.bind(this.tripController),
+    );
+
     // Trip-Destination relationship routes
     this.router.post(
       '/trips/:id/destinations',
       this.tripController.addDestinationToTrip.bind(this.tripController),
     );
     this.router.delete(
-      '/trips/:id/destinations',
+      '/trips/:id/destinations/:destinationId',
       this.tripController.removeDestinationFromTrip.bind(this.tripController),
     );
   }

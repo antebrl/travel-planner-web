@@ -11,8 +11,4 @@ export const addDestinationToTripSchema = z.union([
   createDestinationSchema,
 ])
 
-export const removeDestinationFromTripSchema = z.object({
-  destinationId: destinationIdSchema
-});
-
 export type AddDestinationToTrip = z.infer<typeof addDestinationToTripSchema>;

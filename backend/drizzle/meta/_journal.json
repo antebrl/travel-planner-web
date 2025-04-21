@@ -15,6 +15,13 @@
       "when": 1745259742297,
       "tag": "0001_bumpy_hellfire_club",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1745262048596,
+      "tag": "0002_shiny_microchip",
+      "breakpoints": true
     }
   ]
 }

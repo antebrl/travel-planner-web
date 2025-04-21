@@ -4,6 +4,8 @@ import { CreateTrip, UpdateTrip } from '../../validation/body/trip.validation';
 import { trip } from '../schema/trip.schema';
 import { tripsToDestinations } from '../schema/trip-to-destination.schema';
 import { TripQuery } from '../../validation/request-parameter.validation';
+import { AddParticipant } from '../../validation/body/participant.validation';
+import { tripParticipant } from '../schema/trip-participant.schema';
 
 export class TripRepository {
   constructor(private readonly database: Database) { }
@@ -46,6 +48,11 @@ export class TripRepository {
             destination: true,
           },
         },
+        participants: {
+          columns: { //Ignore duplicate fields
+            tripId: false,
+          },
+        },
       } : undefined,
       orderBy: [desc(trip.startDate)]
     });
@@ -62,6 +69,11 @@ export class TripRepository {
           },    
           with: {
             destination: true,
+          },
+        },
+        participants: {
+          columns: { //Ignore duplicate fields
+            tripId: false,
           },
         },
       } : undefined,
@@ -89,6 +101,39 @@ export class TripRepository {
     await this.database
       .delete(trip)
       .where(eq(trip.id, id));
+  }
+
+  async addParticipant(tripId: string, participant: AddParticipant) {
+    const [newParticipant] = await this.database
+      .insert(tripParticipant)
+      .values({
+        ...participant,
+        tripId: tripId,
+      })
+      .returning();
+    return newParticipant;
+  }
+
+  async getTripContainsParticipant(tripId: string, participantId: string): Promise<boolean> {
+    const result = await this.database.query.tripParticipant.findFirst({
+        where: and(
+            eq(tripParticipant.tripId, tripId),
+            eq(tripParticipant.id, participantId)
+        )
+    });
+
+    return result !== undefined;
+  }
+
+  async removeParticipant(tripId: string, participantId: string) {
+    await this.database
+      .delete(tripParticipant)
+      .where(
+        and(
+          eq(tripParticipant.tripId, tripId),
+          eq(tripParticipant.id, participantId),
+        ),
+      );
   }
 
   async addDestinationToTrip(tripId: string, destinationId: string) {

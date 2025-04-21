@@ -11,9 +11,16 @@ export const createTripSchema = createInsertSchema(trip, {
   startDate: dateString.optional(),
   endDate: dateString.optional(),
   imageUrl: z.string().url().optional(),
+}).extend({
+  // Add participants when creating a trip
+  participants: z.array(
+    z.object({
+      name: z.string().min(1),
+    }),
+  ).optional(),
 }).refine((data) => {
   if (data.startDate && data.endDate) {
-    //startDate not after endDate
+    //startDate should not be after endDate
     return new Date(data.startDate) <= new Date(data.endDate);
   }
   return true;
