@@ -1,9 +1,10 @@
 import { Request, Response } from 'express';
 import { z } from 'zod';
 import { TripRepository } from '../database/repository/trip.repository';
-import { AddDestinationToTrip, addDestinationToTripSchema, createTripSchema, removeDestinationFromTripSchema, updateTripSchema } from '../validation/body.validation';
+import { createTripSchema, updateTripSchema } from '../validation/body/trip.validation';
 import { getTripsSchema, idParamSchema, TripQuery, withRelationsQuerySchema } from '../validation/request-parameter.validation';
 import { DestinationRepository } from '../database/repository/destination.repository';
+import { AddDestinationToTrip, addDestinationToTripSchema, removeDestinationFromTripSchema } from '../validation/body/trip-to-destination.validation';
 
 export class TripController {
   constructor(

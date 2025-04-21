@@ -2,7 +2,6 @@ import { relations } from 'drizzle-orm';
 import { date, pgTable, text, varchar } from 'drizzle-orm/pg-core';
 import { tripsToDestinations } from './trip-to-destination.schema';
 import { commonSchema } from './common.schema';
-import { destination } from './destination.schema';
 
 export const trip = pgTable('trips', {
   ...commonSchema,

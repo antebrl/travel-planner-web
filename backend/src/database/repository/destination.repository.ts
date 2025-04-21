@@ -1,8 +1,7 @@
-import { and, eq, ilike } from 'drizzle-orm';
+import { eq, ilike } from 'drizzle-orm';
 import type { Database } from '..';
-import { CreateDestination, UpdateDestination } from '../../validation/body.validation';
 import { destination } from '../schema/destination.schema';
-import { tripsToDestinations } from '../schema/trip-to-destination.schema';
+import { CreateDestination, UpdateDestination } from '../../validation/body/destination.validation';
 
 export class DestinationRepository {
   constructor(private readonly database: Database) { }

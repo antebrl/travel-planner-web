@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { dateString } from "./body.validation";
+import { dateString } from "./zod-helpers.validation";
 
 export const withRelationsQuerySchema = z.preprocess(
   (val) => val === 'true' || val === undefined || val === '',
@@ -11,6 +11,7 @@ export const idParamSchema = z.string().uuid({
 });
 
 export const searchQuerySchema = z.string().optional();
+
 
 export const destinationIdQuerySchema = z.string().uuid().optional();
 

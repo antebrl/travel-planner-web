@@ -4,7 +4,7 @@ import { DestinationRepository } from '../database/repository/destination.reposi
 import {
   createDestinationSchema,
   updateDestinationSchema,
-} from '../validation/body.validation';
+} from '../validation/body/destination.validation';
 import { idParamSchema, searchQuerySchema } from '../validation/request-parameter.validation';
 
 export class DestinationController {

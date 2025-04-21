@@ -8,6 +8,13 @@
       "when": 1744765570702,
       "tag": "0000_naive_micromacro",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1745259742297,
+      "tag": "0001_bumpy_hellfire_club",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { and, desc, eq, gte, ilike, inArray, lte, or, SQL, sql } from 'drizzle-orm';
 import type { Database } from '..';
-import { CreateTrip, UpdateTrip } from '../../validation/body.validation';
+import { CreateTrip, UpdateTrip } from '../../validation/body/trip.validation';
 import { trip } from '../schema/trip.schema';
 import { tripsToDestinations } from '../schema/trip-to-destination.schema';
 import { TripQuery } from '../../validation/request-parameter.validation';
