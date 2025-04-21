@@ -1,0 +1,25 @@
+version: '3.1'
+
+services:
+  fwe-travel-db:
+    image: postgres:latest
+    restart: always
+    environment:
+      
+      POSTGRES_DB: travel_database
+      POSTGRES_USER: travel_db_user
+      POSTGRES_PASSWORD: securePassword123!
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'travel_db_user', '-d', 'travel_database']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - fwe-travel-db-data:/var/lib/postgresql/data
+
+volumes:
+  fwe-travel-db-data:
+    driver: local
+

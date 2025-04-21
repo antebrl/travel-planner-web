@@ -1,0 +1,134 @@
+import { Request, Response } from 'express';
+import { z } from 'zod';
+import { TripRepository } from '../database/repository/trip.repository';
+import { AddDestinationToTrip, addDestinationToTripSchema, createTripSchema, removeDestinationFromTripSchema, updateTripSchema } from '../validation/body.validation';
+import { getTripsSchema, idParamSchema, TripQuery, withRelationsQuerySchema } from '../validation/request-parameter.validation';
+import { DestinationRepository } from '../database/repository/destination.repository';
+
+export class TripController {
+  constructor(
+    private readonly tripRepository: TripRepository,
+    private readonly destinationRepository: DestinationRepository
+  ) { }
+
+  async getTrips(req: Request, res: Response): Promise<void> {
+    const tripQuery: TripQuery = getTripsSchema.parse(req.query);
+
+    const trips = await this.tripRepository.queryTrips(tripQuery);
+    res.send(trips);
+  }
+
+  async getTripById(req: Request, res: Response): Promise<void> {
+    const id = idParamSchema.parse(req.params.id);
+    const withRelations = withRelationsQuerySchema.parse(req.query.withRelations);
+
+    const trip = await this.tripRepository.getTripById(id, withRelations);
+    if (!trip) {
+      res.status(404).json({ errors: [`Trip ${id} not found`] });
+      return;
+    }
+
+    res.send(trip);
+  }
+
+  async createTrip(req: Request, res: Response): Promise<void> {
+    const data = createTripSchema.parse(req.body);
+    const trip = await this.tripRepository.createTrip(data);
+    res.status(201).send(trip);
+  }
+
+  async updateTrip(req: Request, res: Response): Promise<void> {
+    const id = idParamSchema.parse(req.params.id);
+
+    const existingTrip = await this.tripRepository.getTripById(id);
+    if (!existingTrip) {
+      res.status(404).json({ errors: [`Trip ${id} not found`] });
+      return;
+    }
+
+    const data = updateTripSchema.parse(req.body);
+
+    const updatedTrip = await this.tripRepository.updateTrip(
+      id,
+      data,
+    );
+    res.send(updatedTrip);
+  }
+
+  async deleteTrip(req: Request, res: Response): Promise<void> {
+    const id = idParamSchema.parse(req.params.id);
+
+    const existingTrip = await this.tripRepository.getTripById(id);
+    if (!existingTrip) {
+      res.status(404).json({ errors: [`Trip ${id} not found`] });
+      return;
+    }
+
+    await this.tripRepository.deleteTrip(id);
+    res.status(204).send();
+  }
+
+  async addDestinationToTrip(req: Request, res: Response): Promise<void> {
+    const id = idParamSchema.parse(req.params.id);
+
+    const existingTrip = await this.tripRepository.getTripById(id);
+    if (!existingTrip) {
+      res.status(404).json({ errors: [`Trip ${id} not found`] });
+      return;
+    }
+
+    const addDestination: AddDestinationToTrip = addDestinationToTripSchema.parse(req.body);
+
+    let destinationId = undefined;
+    if('destinationId' in addDestination) {
+      destinationId = addDestination.destinationId;
+
+      const existingDestination = await this.destinationRepository.getDestinationById(destinationId);
+      if (!existingDestination) {
+        res.status(404).json({ errors: [`Destination ${destinationId} not found`] });
+        return;
+      }
+    } else {
+      //Create new destination
+      const newDestination = await this.destinationRepository.createDestination(addDestination);
+      destinationId = newDestination.id;
+    }
+
+    await this.tripRepository.addDestinationToTrip(
+      id,
+      destinationId,
+    );
+    const updatedTrip = await this.tripRepository.getTripById(id);
+    res.status(201).send(updatedTrip);
+  }
+
+  async removeDestinationFromTrip(req: Request, res: Response): Promise<void> {
+    const id = idParamSchema.parse(req.params.id);
+
+    const existingTrip = await this.tripRepository.getTripById(id);
+    if (!existingTrip) {
+      res.status(404).json({ errors: [`Trip ${id} not found`] });
+      return;
+    }
+
+    let { destinationId } = removeDestinationFromTripSchema.parse(req.body);
+
+    const existingDestination = await this.destinationRepository.getDestinationById(destinationId);
+    if (!existingDestination) {
+      res.status(404).json({ errors: [`Destination ${destinationId} not found`] });
+      return;
+    }
+
+    const tripContainsDestination = await this.tripRepository.getTripContainsDestination(id, destinationId);
+    if (!tripContainsDestination) {
+      res.status(404).json({ errors: [`Destination ${destinationId} not in trip ${id}`] });
+      return;
+    }
+
+    await this.tripRepository.removeDestinationFromTrip(
+      id,
+      destinationId,
+    );
+    res.status(204).send();
+  }
+}

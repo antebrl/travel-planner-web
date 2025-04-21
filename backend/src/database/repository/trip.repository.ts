@@ -1,0 +1,122 @@
+import { and, desc, eq, gte, ilike, inArray, lte, or, SQL, sql } from 'drizzle-orm';
+import type { Database } from '..';
+import { CreateTrip, UpdateTrip } from '../../validation/body.validation';
+import { trip } from '../schema/trip.schema';
+import { tripsToDestinations } from '../schema/trip-to-destination.schema';
+import { TripQuery } from '../../validation/request-parameter.validation';
+
+export class TripRepository {
+  constructor(private readonly database: Database) { }
+
+  async queryTrips(options: TripQuery) {
+    const whereConditions: SQL[] = [];
+
+    // --- Filter by name (searchTerm) ---
+    if (options.search) {
+      whereConditions.push(ilike(trip.name, `%${options.search}%`));
+    }
+
+    // --- Filter by destination ID ---
+    if (options.destinationId) {
+      const subquery = this.database
+        .select({ tripId: tripsToDestinations.tripId })
+        .from(tripsToDestinations)
+        .where(eq(tripsToDestinations.destinationId, options.destinationId));
+      whereConditions.push(inArray(trip.id, subquery));
+    }
+
+    // --- Filter by date range ---
+    // Condition: trip.startDate >= searchStartDate AND trip.endDate <= searchEndDate
+    if (options.startDate) {
+      whereConditions.push(gte(trip.startDate, options.startDate));
+    }
+    if (options.endDate) {
+      whereConditions.push(lte(trip.endDate, options.endDate));
+    }
+
+    return this.database.query.trip.findMany({
+      where: whereConditions.length > 0 ? and(...whereConditions) : undefined,
+      with: options.withRelations ? {
+        destinations: {
+          columns: { //Ignore duplicate fields
+            tripId: false,
+            destinationId: false,
+          },
+          with: {
+            destination: true,
+          },
+        },
+      } : undefined,
+      orderBy: [desc(trip.startDate)]
+    });
+  }
+
+  async getTripById(id: string, includeRelations: boolean = true) {
+    return this.database.query.trip.findFirst({
+      where: eq(trip.id, id),
+      with: includeRelations ? {
+        destinations: {
+          columns: { //Ignore duplicate fields
+            tripId: false,
+            destinationId: false,
+          },    
+          with: {
+            destination: true,
+          },
+        },
+      } : undefined,
+    });
+  }
+
+  async createTrip(data: CreateTrip) {
+    const [newTrip] = await this.database
+      .insert(trip)
+      .values(data)
+      .returning();
+    return newTrip;
+  }
+
+  async updateTrip(id: string, data: UpdateTrip) {
+    const [updatedTrip] = await this.database
+      .update(trip)
+      .set(data)
+      .where(eq(trip.id, id))
+      .returning();
+    return updatedTrip;
+  }
+
+  async deleteTrip(id: string) {
+    await this.database
+      .delete(trip)
+      .where(eq(trip.id, id));
+  }
+
+  async addDestinationToTrip(tripId: string, destinationId: string) {
+    await this.database
+      .insert(tripsToDestinations)
+      .values({ tripId, destinationId })
+      .onConflictDoNothing();
+  }
+
+  async getTripContainsDestination(tripId: string, destinationId: string): Promise<boolean> {
+    const result = await this.database.query.tripsToDestinations.findFirst({
+        where: and(
+            eq(tripsToDestinations.tripId, tripId),
+            eq(tripsToDestinations.destinationId, destinationId)
+        )
+    });
+
+    return result !== undefined;
+  } 
+
+  async removeDestinationFromTrip(tripId: string, destinationId: string) {
+    await this.database
+      .delete(tripsToDestinations)
+      .where(
+        and(
+          eq(tripsToDestinations.tripId, tripId),
+          eq(tripsToDestinations.destinationId, destinationId),
+        ),
+      );
+  }
+}
