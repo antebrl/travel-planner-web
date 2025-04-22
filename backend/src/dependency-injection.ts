@@ -9,6 +9,8 @@ import { TripRepository } from './database/repository/trip.repository';
 import { Routes } from './routes/routes';
 import { Server } from './server';
 import { IdParamMiddleware } from './middleware/id-param.middleware'; // Added import
+import { ExpenseRepository } from './database/repository/expense.repository'; // Import ExpenseRepository
+import { ExpenseController } from './controller/expense.controller'; // Import ExpenseController
 
 export const DI = {} as {
   app: App;
@@ -18,11 +20,13 @@ export const DI = {} as {
   repositories: {
     destination: DestinationRepository;
     trip: TripRepository;
+    expense: ExpenseRepository;
   };
   controllers: {
     destination: DestinationController;
     trip: TripController;
     health: HealthController;
+    expense: ExpenseController;
   };
   middlewares: {
     idParamMiddleware: IdParamMiddleware;
@@ -37,6 +41,7 @@ export function initializeDependencyInjection() {
   DI.repositories = {
     destination: new DestinationRepository(DI.db),
     trip: new TripRepository(DI.db),
+    expense: new ExpenseRepository(DI.db),
   };
 
   // Initialize controllers
@@ -44,11 +49,16 @@ export function initializeDependencyInjection() {
     destination: new DestinationController(DI.repositories.destination),
     trip: new TripController(DI.repositories.trip, DI.repositories.destination),
     health: new HealthController(),
+    expense: new ExpenseController(DI.repositories.expense, DI.repositories.trip),
   };
 
   // Initialize middlewares
   DI.middlewares = {
-    idParamMiddleware: new IdParamMiddleware(DI.repositories.destination, DI.repositories.trip),
+    idParamMiddleware: new IdParamMiddleware(
+      DI.repositories.destination, 
+      DI.repositories.trip,
+      DI.repositories.expense,
+    ),
   };
 
   // Initialize routes
@@ -56,6 +66,7 @@ export function initializeDependencyInjection() {
     DI.controllers.health,
     DI.controllers.destination,
     DI.controllers.trip,
+    DI.controllers.expense,
     DI.middlewares.idParamMiddleware,
   );
 

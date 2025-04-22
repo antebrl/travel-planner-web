@@ -115,7 +115,7 @@ export class TripRepository {
     return newParticipant;
   }
 
-  async getTripContainsParticipant(tripId: string, participantId: string): Promise<boolean> {
+  async containsParticipant(tripId: string, participantId: string): Promise<boolean> {
     const result = await this.database.query.tripParticipant.findFirst({
         where: and(
             eq(tripParticipant.tripId, tripId),
@@ -144,7 +144,7 @@ export class TripRepository {
       .onConflictDoNothing();
   }
 
-  async getTripContainsDestination(tripId: string, destinationId: string): Promise<boolean> {
+  async containsDestination(tripId: string, destinationId: string): Promise<boolean> {
     const result = await this.database.query.tripsToDestinations.findFirst({
         where: and(
             eq(tripsToDestinations.tripId, tripId),

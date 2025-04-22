@@ -73,7 +73,7 @@ export class TripController {
     const tripId = req.params.tripId;
     const participantId = idParamSchema.parse(req.params.participantId);
     
-    const existingParticipant = await this.tripRepository.getTripContainsParticipant(tripId, participantId);
+    const existingParticipant = await this.tripRepository.containsParticipant(tripId, participantId);
     if (!existingParticipant) {
       res.status(404).json({ errors: [`Participant ${participantId} not in trip ${tripId}`] });
       return;
@@ -120,7 +120,7 @@ export class TripController {
     const destinationId = req.params.destinationId;
     const destinationInTrip = destinationInTripSchema.parse(req.body);
 
-    const tripContainsDestination = await this.tripRepository.getTripContainsDestination(tripId, destinationId);
+    const tripContainsDestination = await this.tripRepository.containsDestination(tripId, destinationId);
     if (!tripContainsDestination) {
       res.status(404).json({ errors: [`Destination ${destinationId} not in trip ${tripId}`] });
       return;
@@ -137,7 +137,7 @@ export class TripController {
     const tripId = req.params.tripId;
     const destinationId = req.params.destinationId;
 
-    const tripContainsDestination = await this.tripRepository.getTripContainsDestination(tripId, destinationId);
+    const tripContainsDestination = await this.tripRepository.containsDestination(tripId, destinationId);
     if (!tripContainsDestination) {
       res.status(404).json({ errors: [`Destination ${destinationId} not in trip ${tripId}`] });
       return;

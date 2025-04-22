@@ -7,10 +7,10 @@ import { trip } from './trip.schema';
 export const tripsToDestinations = pgTable(
   'trips_to_destinations',
   {
-    tripId: uuid('trip_id')
+    tripId: uuid()
       .notNull()
       .references(() => trip.id, { onDelete: 'cascade' }),
-    destinationId: uuid('destination_id')
+    destinationId: uuid()
       .notNull()
       .references(() => destination.id, { onDelete: 'cascade' }),
     startDate: date(),
