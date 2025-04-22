@@ -11,6 +11,7 @@ export const createTripSchema = createInsertSchema(trip, {
   startDate: dateString.optional(),
   endDate: dateString.optional(),
   imageUrl: z.string().url().optional(),
+  budget: z.number().int().positive().optional(), // in cents
 }).extend({
   // Add participants when creating a trip
   participants: z.array(
@@ -34,6 +35,7 @@ export const updateTripSchema = z.object({
   startDate: dateString.optional(),
   endDate: dateString.optional(),
   imageUrl: z.string().url().optional(),
+  budget: z.number().int().positive().optional(), // in cents
 }).refine((data) => {
   if (data.startDate && data.endDate) {
     return new Date(data.startDate) <= new Date(data.endDate);
