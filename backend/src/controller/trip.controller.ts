@@ -1,16 +1,17 @@
 import { Request, Response } from 'express';
-import { z } from 'zod';
 import { TripRepository } from '../database/repository/trip.repository';
 import { createTripSchema, updateTripSchema } from '../validation/body/trip.validation';
 import { getTripsSchema, idParamSchema, TripQuery, withRelationsQuerySchema } from '../validation/request-parameter.validation';
 import { DestinationRepository } from '../database/repository/destination.repository';
 import { AddDestinationToTrip, addDestinationToTripSchema, AddExistingDestinationToTrip, destinationInTripSchema } from '../validation/body/trip-to-destination.validation';
 import { addParticipantSchema } from '../validation/body/participant.validation';
+import { WeatherRepository } from '../database/repository/weather.repository'; 
 
 export class TripController {
   constructor(
     private readonly tripRepository: TripRepository,
-    private readonly destinationRepository: DestinationRepository
+    private readonly destinationRepository: DestinationRepository,
+    private readonly weatherRepository: WeatherRepository,
   ) { }
 
   async getTrips(req: Request, res: Response): Promise<void> {
@@ -96,6 +97,12 @@ export class TripController {
         return;
       }
 
+      const destinationInTrip = await this.tripRepository.getDestinationInTripById(tripId, addDestination.destinationId);
+      if (destinationInTrip) {
+        res.status(409).json({ errors: [`Destination ${addDestination.destinationId} already in trip ${tripId}`] });
+        return;
+      }
+
       destinationToTrip = addDestination;
     } else {
       // Create new destination
@@ -115,12 +122,24 @@ export class TripController {
     res.status(201).send(updatedTrip);
   }
 
+  async getDestinationInTripById(req: Request, res: Response): Promise<void> {
+    const { tripId, destinationId } = req.params;
+
+    const destinationInTrip = await this.tripRepository.getDestinationInTripById(tripId, destinationId);
+    if (!destinationInTrip) {
+      res.status(404).json({ errors: [`Destination ${destinationId} not in trip ${tripId}`] });
+      return;
+    }
+
+    res.status(200).send(destinationInTrip);
+  }
+
   async updateDestinationInTrip(req: Request, res: Response): Promise<void> {
     const tripId = req.params.tripId;
     const destinationId = req.params.destinationId;
     const destinationInTrip = destinationInTripSchema.parse(req.body);
 
-    const tripContainsDestination = await this.tripRepository.containsDestination(tripId, destinationId);
+    const tripContainsDestination = await this.tripRepository.getDestinationInTripById(tripId, destinationId);
     if (!tripContainsDestination) {
       res.status(404).json({ errors: [`Destination ${destinationId} not in trip ${tripId}`] });
       return;
@@ -137,7 +156,7 @@ export class TripController {
     const tripId = req.params.tripId;
     const destinationId = req.params.destinationId;
 
-    const tripContainsDestination = await this.tripRepository.containsDestination(tripId, destinationId);
+    const tripContainsDestination = await this.tripRepository.getDestinationInTripById(tripId, destinationId);
     if (!tripContainsDestination) {
       res.status(404).json({ errors: [`Destination ${destinationId} not in trip ${tripId}`] });
       return;
@@ -148,5 +167,32 @@ export class TripController {
       destinationId,
     );
     res.status(204).send();
+  }
+
+  async getWeatherForDestinationInTrip(req: Request, res: Response): Promise<void> {
+    const { tripId, destinationId } = req.params;
+
+    const destinationInTrip = await this.tripRepository.getDestinationInTripById(tripId, destinationId);
+    if (!destinationInTrip) {
+      res.status(404).json({ errors: [`Destination ${destinationId} not in trip ${tripId}`] });
+      return;
+    }
+
+    const locationName = destinationInTrip.destination.name;
+    const tripStartDate = destinationInTrip.startDate;
+    const tripEndDate = destinationInTrip.endDate;
+
+    if (!tripStartDate || !tripEndDate) {
+      res.status(422).json({ errors: [`startDate or endDate not set for destination ${destinationId}`] });
+      return;
+    }
+
+    try {
+      const weatherData = await this.weatherRepository.getWeatherData(locationName, tripStartDate, tripEndDate);
+      res.status(200).json(weatherData);
+    } catch (error) {
+      console.error('Error fetching weather data:', error);
+      res.status(500).json({ errors: ['Failed to fetch weather data'] });
+    }
   }
 }

@@ -8,9 +8,10 @@ import { DestinationRepository } from './database/repository/destination.reposit
 import { TripRepository } from './database/repository/trip.repository';
 import { Routes } from './routes/routes';
 import { Server } from './server';
-import { IdParamMiddleware } from './middleware/id-param.middleware'; // Added import
-import { ExpenseRepository } from './database/repository/expense.repository'; // Import ExpenseRepository
-import { ExpenseController } from './controller/expense.controller'; // Import ExpenseController
+import { IdParamMiddleware } from './middleware/id-param.middleware';
+import { ExpenseRepository } from './database/repository/expense.repository';
+import { ExpenseController } from './controller/expense.controller';
+import { WeatherRepository } from './database/repository/weather.repository';
 
 export const DI = {} as {
   app: App;
@@ -21,6 +22,7 @@ export const DI = {} as {
     destination: DestinationRepository;
     trip: TripRepository;
     expense: ExpenseRepository;
+    weather: WeatherRepository; // Add WeatherRepository
   };
   controllers: {
     destination: DestinationController;
@@ -42,12 +44,13 @@ export function initializeDependencyInjection() {
     destination: new DestinationRepository(DI.db),
     trip: new TripRepository(DI.db),
     expense: new ExpenseRepository(DI.db),
+    weather: new WeatherRepository(ENV.WEATHER_API_KEY),
   };
 
   // Initialize controllers
   DI.controllers = {
     destination: new DestinationController(DI.repositories.destination),
-    trip: new TripController(DI.repositories.trip, DI.repositories.destination),
+    trip: new TripController(DI.repositories.trip, DI.repositories.destination, DI.repositories.weather),
     health: new HealthController(),
     expense: new ExpenseController(DI.repositories.expense, DI.repositories.trip),
   };

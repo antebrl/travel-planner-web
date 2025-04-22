@@ -86,6 +86,10 @@ export class Routes {
     );
     // Middleware to check destination ID within a trip context
     this.router.use('/trips/:tripId/destinations/:destinationId', this.idParamMiddleware.checkDestinationId);
+    this.router.get(
+      '/trips/:tripId/destinations/:destinationId',
+      this.tripController.getDestinationInTripById.bind(this.tripController),
+    );
     this.router.put(
       '/trips/:tripId/destinations/:destinationId',
       this.tripController.updateDestinationInTrip.bind(this.tripController),
@@ -93,6 +97,10 @@ export class Routes {
     this.router.delete(
       '/trips/:tripId/destinations/:destinationId',
       this.tripController.removeDestinationFromTrip.bind(this.tripController),
+    );
+    this.router.get(
+      '/trips/:tripId/destinations/:destinationId/weather',
+      this.tripController.getWeatherForDestinationInTrip.bind(this.tripController),
     );
 
 

@@ -4,6 +4,7 @@ import { z } from 'zod';
 const envSchema = z.object({
   DATABASE_URL: z.string().url().min(1),
   PORT: z.coerce.number().int().positive().default(3000),
+  WEATHER_API_KEY: z.string(),
 });
 
 export const ENV = envSchema.parse(process.env);

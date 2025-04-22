@@ -144,16 +144,18 @@ export class TripRepository {
       .onConflictDoNothing();
   }
 
-  async containsDestination(tripId: string, destinationId: string): Promise<boolean> {
-    const result = await this.database.query.tripsToDestinations.findFirst({
-        where: and(
-            eq(tripsToDestinations.tripId, tripId),
-            eq(tripsToDestinations.destinationId, destinationId)
-        )
+  async getDestinationInTripById(tripId: string, destinationId: string) {
+    return this.database.query.tripsToDestinations.findFirst({
+      where: and(
+        eq(tripsToDestinations.tripId, tripId),
+        eq(tripsToDestinations.destinationId, destinationId),
+      ),
+      with:{
+        destination: true,
+        trip: true,
+      },
     });
-
-    return result !== undefined;
-  } 
+  }
 
   async updateDestinationInTrip(tripId: string, destinationId: string, destinationInTrip: DestinationInTrip) {
     const [updatedDestination] = await this.database
