@@ -6,6 +6,7 @@ import { tripsToDestinations } from '../schema/trip-to-destination.schema';
 import { TripQuery } from '../../validation/request-parameter.validation';
 import { AddParticipant } from '../../validation/body/participant.validation';
 import { tripParticipant } from '../schema/trip-participant.schema';
+import { AddExistingDestinationToTrip, DestinationInTrip } from '../../validation/body/trip-to-destination.validation';
 
 export class TripRepository {
   constructor(private readonly database: Database) { }
@@ -136,10 +137,10 @@ export class TripRepository {
       );
   }
 
-  async addDestinationToTrip(tripId: string, destinationId: string) {
+  async addDestinationToTrip(tripId: string, destinationToTrip: AddExistingDestinationToTrip) {
     await this.database
       .insert(tripsToDestinations)
-      .values({ tripId, destinationId })
+      .values({ ...destinationToTrip, tripId})
       .onConflictDoNothing();
   }
 
@@ -153,6 +154,20 @@ export class TripRepository {
 
     return result !== undefined;
   } 
+
+  async updateDestinationInTrip(tripId: string, destinationId: string, destinationInTrip: DestinationInTrip) {
+    const [updatedDestination] = await this.database
+      .update(tripsToDestinations)
+      .set(destinationInTrip)
+      .where(
+        and(
+          eq(tripsToDestinations.tripId, tripId),
+          eq(tripsToDestinations.destinationId, destinationId),
+        ),
+      )
+      .returning();
+    return updatedDestination;
+  }
 
   async removeDestinationFromTrip(tripId: string, destinationId: string) {
     await this.database

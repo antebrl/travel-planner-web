@@ -1,5 +1,5 @@
 import { relations } from 'drizzle-orm';
-import { pgTable, primaryKey, uuid } from 'drizzle-orm/pg-core';
+import { date, pgTable, primaryKey, uuid } from 'drizzle-orm/pg-core';
 import { destination } from './destination.schema';
 import { trip } from './trip.schema';
 
@@ -13,6 +13,8 @@ export const tripsToDestinations = pgTable(
     destinationId: uuid('destination_id')
       .notNull()
       .references(() => destination.id, { onDelete: 'cascade' }),
+    startDate: date(),
+    endDate: date(),
   },
   (t) => ({
     pk: primaryKey({ columns: [t.tripId, t.destinationId] }),

@@ -18,9 +18,9 @@ export class DestinationController {
   }
 
   async getDestinationById(req: Request, res: Response): Promise<void> {
-    const id = req.params.id;
+    const destinationId = req.params.destinationId;
 
-    const destination = await this.destinationRepository.getDestinationById(id);
+    const destination = await this.destinationRepository.getDestinationById(destinationId);
     res.send(destination);
   }
 
@@ -33,20 +33,20 @@ export class DestinationController {
   }
 
   async updateDestination(req: Request, res: Response): Promise<void> {
-    const id = req.params.id;
+    const destinationId = req.params.destinationId;
     const data = updateDestinationSchema.parse(req.body);
 
     const updatedDestination = await this.destinationRepository.updateDestination(
-      id,
+      destinationId,
       data,
     );
     res.send(updatedDestination);
   }
 
   async deleteDestination(req: Request, res: Response): Promise<void> {
-    const id = req.params.id;
+    const destinationId = req.params.destinationId;
 
-    await this.destinationRepository.deleteDestination(id);
+    await this.destinationRepository.deleteDestination(destinationId);
     res.status(204).send();
   }
 }

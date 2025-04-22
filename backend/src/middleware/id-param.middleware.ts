@@ -11,12 +11,12 @@ export class IdParamMiddleware {
 
   checkTripId = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     // Validate the ID parameter using zod schema
-    const id = idParamSchema.parse(req.params.id);
+    const tripId = idParamSchema.parse(req.params.tripId);
 
     // Check if the trip with the given ID exists in the database
-    const existingTrip = await this.tripRepository.getTripById(id);
+    const existingTrip = await this.tripRepository.getTripById(tripId, false);
     if (!existingTrip) {
-      res.status(404).json({ errors: [`Trip ${id} not found`] });
+      res.status(404).json({ errors: [`Trip ${tripId} not found`] });
       return;
     }
 
@@ -28,12 +28,12 @@ export class IdParamMiddleware {
 
   checkDestinationId = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     // Validate the ID parameter using zod schema
-    const id = idParamSchema.parse(req.params.id);
+    const destinationId = idParamSchema.parse(req.params.destinationId);
 
     // Check if the destination with the given ID exists in the database
-    const destination = await this.destinationRepository.getDestinationById(id);
+    const destination = await this.destinationRepository.getDestinationById(destinationId);
     if (!destination) {
-      res.status(404).json({ errors: [`Destination ${id} not found`] });
+      res.status(404).json({ errors: [`Destination ${destinationId} not found`] });
       return;
     }
 

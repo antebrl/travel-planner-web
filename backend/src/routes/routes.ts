@@ -35,19 +35,19 @@ export class Routes {
     );
 
     // Middleware to check trip ID
-    this.router.use('/destinations/:id', this.idParamMiddleware.checkDestinationId);
+    this.router.use('/destinations/:destinationId', this.idParamMiddleware.checkDestinationId);
 
     // Destination routes with ID
     this.router.get(
-      '/destinations/:id',
+      '/destinations/:destinationId',
       this.destinationController.getDestinationById.bind(this.destinationController),
     );
     this.router.put(
-      '/destinations/:id',
+      '/destinations/:destinationId',
       this.destinationController.updateDestination.bind(this.destinationController),
     );
     this.router.delete(
-      '/destinations/:id',
+      '/destinations/:destinationId',
       this.destinationController.deleteDestination.bind(this.destinationController),
     );
 
@@ -62,39 +62,45 @@ export class Routes {
     );
 
     // Middleware to check trip ID
-    this.router.use('/trips/:id', this.idParamMiddleware.checkTripId);
+    this.router.use('/trips/:tripId', this.idParamMiddleware.checkTripId);
 
     // Trip routes with ID
     this.router.get(
-      '/trips/:id',
+      '/trips/:tripId',
       this.tripController.getTripById.bind(this.tripController),
     );
     this.router.put(
-      '/trips/:id',
+      '/trips/:tripId',
       this.tripController.updateTrip.bind(this.tripController),
     );
     this.router.delete(
-      '/trips/:id',
+      '/trips/:tripId',
       this.tripController.deleteTrip.bind(this.tripController),
     );
 
     // Trip-Participant relationship routes
     this.router.post(
-      '/trips/:id/participants',
+      '/trips/:tripId/participants',
       this.tripController.addParticipant.bind(this.tripController),
     );
     this.router.delete(
-      '/trips/:id/participants/:participantId',
+      '/trips/:tripId/participants/:participantId',
       this.tripController.removeParticipant.bind(this.tripController),
     );
 
     // Trip-Destination relationship routes
     this.router.post(
-      '/trips/:id/destinations',
+      '/trips/:tripId/destinations',
       this.tripController.addDestinationToTrip.bind(this.tripController),
     );
+
+    this.router.use('/trips/:tripId/destinations/:destinationId', this.idParamMiddleware.checkDestinationId);
+    this.router.put(
+      '/trips/:tripId/destinations/:destinationId',
+      this.tripController.updateDestinationInTrip.bind(this.tripController),
+    );
     this.router.delete(
-      '/trips/:id/destinations/:destinationId',
+      '/trips/:tripId/destinations/:destinationId',
       this.tripController.removeDestinationFromTrip.bind(this.tripController),
     );
   }
