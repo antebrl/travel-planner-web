@@ -19,6 +19,28 @@ services:
     volumes:
       - fwe-travel-db-data:/var/lib/postgresql/data
 
+  fwe-travel-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://travel_db_user:securePassword123!@fwe-travel-db:5432/travel_database
+      PORT: 3000
+      # This API-key is limited in usage and only for testing purposes.
+      WEATHER_API_KEY: JG297JDEHRGWEMC5WPNMZDPJY
+    depends_on:
+      fwe-travel-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: always
+
 volumes:
   fwe-travel-db-data:
     driver: local

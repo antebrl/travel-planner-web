@@ -1,0 +1,759 @@
+{
+	"info": {
+		"_postman_id": "855dfd88-de79-4483-a6af-23b9ce3451d0",
+		"name": "FWE-Travel-Homework",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31975724"
+	},
+	"item": [
+		{
+			"name": "health",
+			"item": [
+				{
+					"name": "Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:3000/api/health",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"health"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "destinations",
+			"item": [
+				{
+					"name": "Create destination",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Rome\",\n    \"description\": \"The capital city of Italy, known for its rich history and architecture.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/destinations",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"destinations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get destinations",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/destinations",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"destinations"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Get destinations with search",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{HOST}}/api/destinations?search=Darmstadt",
+									"host": [
+										"{{HOST}}"
+									],
+									"path": [
+										"api",
+										"destinations"
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": "Darmstadt"
+										}
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "Get destination by id",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{id}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update destination",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Darmstadt\",\r\n  \"description\": \"Updated trip description with new activities and locations.\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/destinations/{{destinationId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"destinations",
+								"{{destinationId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete destination",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/destinations/{{destinationId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"destinations",
+								"{{destinationId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "trips",
+			"item": [
+				{
+					"name": "Create trip",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Summer Adventure in Italy\",\n  \"description\": \"A two-week journey through the historic cities and countryside of Italy.\",\n  \"startDate\": \"2025-07-01\",\n  \"endDate\": \"2025-07-14\",\n  \"imageUrl\": \"https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Italy.svg/2560px-Flag_of_Italy.svg.png\",\n  \"participants\": [\n    {\n        \"name\": \"test participant\"\n    },\n    {\n        \"name\": \"test participant\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/trips",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get trips",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Filter by date and search",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{HOST}}/api/trips?withRelations=false&startDate=2025-04-15&endDate=2025-07-15&search=Italy",
+									"host": [
+										"{{HOST}}"
+									],
+									"path": [
+										"api",
+										"trips"
+									],
+									"query": [
+										{
+											"key": "withRelations",
+											"value": "false"
+										},
+										{
+											"key": "startDate",
+											"value": "2025-04-15"
+										},
+										{
+											"key": "endDate",
+											"value": "2025-07-15"
+										},
+										{
+											"key": "search",
+											"value": "Italy"
+										}
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Filter by destination",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{HOST}}/api/trips?destinationId={{destinationId}}",
+									"host": [
+										"{{HOST}}"
+									],
+									"path": [
+										"api",
+										"trips"
+									],
+									"query": [
+										{
+											"key": "destinationId",
+											"value": "{{destinationId}}"
+										}
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "Get trip by id",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update trip",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"description\": \"Updated trip description with new activities and locations.\",\r\n  \"budget\": 59900\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete trip",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add new destination to trip",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Rome\",\n  \"description\": \"The capital city of Italy, known for its rich history and architecture.\",\n  \"startDate\": \"2025-04-16\",\n  \"endDate\": \"2025-05-18\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/destinations",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"destinations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add destination to trip",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"destinationId\": \"f062e136-31c4-4aab-8ca7-845bf9246ca2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/destinations",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"destinations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get destination in trip",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/destinations/{{destinationId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"destinations",
+								"{{destinationId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update destination in trip",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"startDate\": \"2025-04-15\",\r\n    \"endDate\": \"2025-04-19\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/destinations/{{destinationId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"destinations",
+								"{{destinationId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove destination from trip",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/destinations/{{destinationId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"destinations",
+								"{{destinationId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get destination weather forecast",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/destinations/{{destinationId}}/weather",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"destinations",
+								"{{destinationId}}",
+								"weather"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Participants of trips",
+			"item": [
+				{
+					"name": "Add new participant",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Ante\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/participants",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"participants"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove participant",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/participants/{{participantId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"participants",
+								"{{participantId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Expenses of trips",
+			"item": [
+				{
+					"name": "Get expenses of trip",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/expenses",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"expenses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add new expense",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Lunch\",\n  \"amount\": 1299,\n  \"category\": \"FOOD\",\n  \"date\": \"2025-04-22\",\n  \"paidById\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/expenses",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"expenses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update expense",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"amount\": 1599\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/expenses/{{expenseId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"expenses",
+								"{{expenseId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove expense",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/expenses/{{expenseId}}",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"expenses",
+								"{{expenseId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "HOST",
+			"value": "localhost:3000"
+		},
+		{
+			"key": "id",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "destinationId",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "tripId",
+			"value": "1a887299-39e3-41d5-9c06-22df62b403a5",
+			"type": "default"
+		},
+		{
+			"key": "participantId",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "expenseId",
+			"value": "f1d2dad0-1ed5-4af9-9e42-5885e557bd54",
+			"type": "default"
+		}
+	]
+}

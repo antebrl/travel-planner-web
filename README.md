@@ -1,4 +1,3 @@
-
 <h1 align="center">
   <br>
   Markdownify
@@ -34,55 +33,64 @@
 
 ## Key Features
 
-* LivePreview - Make changes, See changes
+- LivePreview - Make changes, See changes
   - Instantly see what your Markdown documents look like in HTML as you create them.
-* Sync Scrolling
+- Sync Scrolling
   - While you type, LivePreview will automatically scroll to the current location you're editing.
-* GitHub Flavored Markdown  
-* Syntax highlighting
-* [KaTeX](https://khan.github.io/KaTeX/) Support
-* Dark/Light mode
-* Toolbar for basic Markdown formatting
-* Supports multiple cursors
-* Save the Markdown preview as PDF
-* Emoji support in preview :tada:
-* App will keep alive in tray for quick usage
-* Full screen mode
+- GitHub Flavored Markdown
+- Syntax highlighting
+- [KaTeX](https://khan.github.io/KaTeX/) Support
+- Dark/Light mode
+- Toolbar for basic Markdown formatting
+- Supports multiple cursors
+- Save the Markdown preview as PDF
+- Emoji support in preview :tada:
+- App will keep alive in tray for quick usage
+- Full screen mode
   - Write distraction free.
-* Cross platform
+- Cross platform
   - Windows, macOS and Linux ready.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- [Git](https://git-scm.com)
+- [Docker](https://www.docker.com/products/docker-desktop/) (including Docker Compose)
 
 ## How To Use
 
-To clone and run this application, you'll need [Git](https://git-scm.com) and [Node.js](https://nodejs.org/en/download/) (which comes with [npm](http://npmjs.com)) installed on your computer. From your command line:
+From your command line:
 
 ```bash
-# Clone this repository
-$ git clone https://github.com/amitmerchant1990/electron-markdownify
+# Clone this repository (replace with the actual repository URL if different)
+$ git clone <your-repository-url>
 
 # Go into the repository
-$ cd electron-markdownify
+$ cd travel-app-homework
 
-# Install dependencies
-$ npm install
-
-# Run the app
-$ npm start
+# Build and run the application using Docker Compose
+$ docker-compose up --build
 ```
 
-> **Note**
-> If you're using Linux Bash for Windows, [see this guide](https://www.howtogeek.com/261575/how-to-run-graphical-linux-desktop-applications-from-windows-10s-bash-shell/) or use `node` from the command prompt.
+The application backend will be accessible at `http://localhost:3000` and the frontend (once developed) will likely be on another port (e.g., `http://localhost:5173` if using Vite default).
 
+> **Note**
+>
+> The `WEATHER_API_KEY` environment variable in [`docker-compose.yml`](docker-compose.yml) is pre-configured with a valid key for testing purposes. This api-key is limited, you should replace this with your actual API key for real-world usage.
 
 ## API Reference
 
 Checkout the [API Reference](docs/API-REFERENCE.md) for detailed information on all available endpoints.
 
 ### [Destinations](docs/API-REFERENCE.md#destinations)
+
 Base URL for all destination-related endpoints
+
 ```
 /api/destinations
 ```
+
 - `GET` - Get all destinations (supported filters: `search`)
 - `POST` - Create a new destination
 - `GET /:id` - Get a specific destination by ID
@@ -92,10 +100,13 @@ Base URL for all destination-related endpoints
 ---
 
 ### [Trips](docs/API-REFERENCE.md#trips)
+
 Base URL for all trip-related endpoints
+
 ```
 /api/trips
 ```
+
 - `GET` - Get all trips (supported filters: `search`, `destinationId`, `startDate`, `endDate`)
 - `POST` - Create a new trip
 - `GET /:id` - Get a specific trip by ID (optional: `withRelations`)
@@ -103,16 +114,20 @@ Base URL for all trip-related endpoints
 - `DELETE /:id` - Delete a trip by ID
 
 #### [Trip Participants](docs/API-REFERENCE.md#trip-participants)
+
 ```
 /api/trips/:tripId/participants
 ```
+
 - `POST` - Add a participant to a trip
 - `DELETE /:participantId` - Remove a participant from a trip
 
 #### [Trip Destinations](docs/API-REFERENCE.md#trip-destinations)
+
 ```
 /api/trips/:tripId/destinations
 ```
+
 - `POST` - Add a destination to a trip (existing or new)
 - `GET /:destinationId` - Get destination details within a trip
 - `PUT /:destinationId` - Update dates for a destination in a trip
@@ -120,9 +135,11 @@ Base URL for all trip-related endpoints
 - `GET /:destinationId/weather` - Get weather forecast for trip destination
 
 #### [Trip Expenses](docs/API-REFERENCE.md#trip-expenses)
+
 ```
 /api/trips/:tripId/expenses
 ```
+
 - `GET` - List all expenses for a trip
 - `POST` - Add an expense
 - `GET /:expenseId` - Get a specific expense
@@ -157,7 +174,7 @@ This software uses the following open source packages:
 
 <a href="https://buymeacoffee.com/amitmerchant" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/purple_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
 
-<p>Or</p> 
+<p>Or</p>
 
 <a href="https://www.patreon.com/amitmerchant">
 	<img src="https://c5.patreon.com/external/logo/become_a_patron_button@2x.png" width="160">
@@ -177,4 +194,3 @@ MIT
 > [amitmerchant.com](https://www.amitmerchant.com) &nbsp;&middot;&nbsp;
 > GitHub [@amitmerchant1990](https://github.com/amitmerchant1990) &nbsp;&middot;&nbsp;
 > Twitter [@amit_merchant](https://twitter.com/amit_merchant)
-
