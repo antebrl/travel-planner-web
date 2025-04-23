@@ -188,7 +188,7 @@ export class TripController {
     }
 
     try {
-      const weatherData = await this.weatherRepository.getWeatherData(locationName, tripStartDate, tripEndDate);
+      const weatherData = await this.weatherRepository.getWeatherForDateRange(locationName, tripStartDate, tripEndDate);
       res.status(200).json(weatherData);
     } catch (error) {
       console.error('Error fetching weather data:', error);

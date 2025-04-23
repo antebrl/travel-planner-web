@@ -3,8 +3,10 @@ export class WeatherRepository {
 
   constructor(private readonly apiKey: string) { }
 
-  async getWeatherData(location: string, startDate: string, endDate: string) {
-    const url = `${this.baseUrl}/${encodeURIComponent(location)}/${startDate}/${endDate}?unitGroup=metric&include=days&key=${this.apiKey}&contentType=json`;
+  async getWeatherForDateRange(location: string, startDate: string, endDate: string) {
+    const url = `${this.baseUrl}/${encodeURIComponent(location)}/${startDate}/${endDate}` +
+            `?unitGroup=metric&include=days&key=${this.apiKey}&contentType=json&iconSet=icons2` +
+            `&elements=icon,temp,tempmin,tempmax,conditions,source,datetime`; //only include required elements
 
     const response = await fetch(url);
     if (!response.ok) {
@@ -14,6 +16,6 @@ export class WeatherRepository {
     }
 
     const data = await response.json();
-    return data;
+    return data['days'];
   }
 }
