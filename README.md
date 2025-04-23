@@ -1,13 +1,11 @@
 
 <h1 align="center">
   <br>
-  <a href="http://www.amitmerchant.com/electron-markdownify"><img src="https://raw.githubusercontent.com/amitmerchant1990/electron-markdownify/master/app/img/markdownify.png" alt="Markdownify" width="200"></a>
-  <br>
   Markdownify
   <br>
 </h1>
 
-<h4 align="center">A minimal Markdown Editor desktop app built on top of <a href="http://electron.atom.io" target="_blank">Electron</a>.</h4>
+<h4 align="center">A minimal Markdown Editor desktop app built on top of.</h4>
 
 <p align="center">
   <a href="https://badge.fury.io/js/electron-markdownify">
@@ -29,7 +27,7 @@
   <a href="#download">Download</a> •
   <a href="#credits">Credits</a> •
   <a href="#related">Related</a> •
-  <a href="#license">License</a>
+  <a href="#api-reference">API Reference</a>
 </p>
 
 ![screenshot](https://raw.githubusercontent.com/amitmerchant1990/electron-markdownify/master/app/img/markdownify.gif)
@@ -75,6 +73,61 @@ $ npm start
 > **Note**
 > If you're using Linux Bash for Windows, [see this guide](https://www.howtogeek.com/261575/how-to-run-graphical-linux-desktop-applications-from-windows-10s-bash-shell/) or use `node` from the command prompt.
 
+
+## API Reference
+
+Checkout the [API Reference](docs/API-REFERENCE.md) for detailed information on all available endpoints.
+
+### [Destinations](docs/API-REFERENCE.md#destinations)
+Base URL for all destination-related endpoints
+```
+/api/destinations
+```
+- `GET` - Get all destinations (supported filters: `search`)
+- `POST` - Create a new destination
+- `GET /:id` - Get a specific destination by ID
+- `PUT /:id` - Update a destination by ID
+- `DELETE /:id` - Delete a destination by ID
+
+---
+
+### [Trips](docs/API-REFERENCE.md#trips)
+Base URL for all trip-related endpoints
+```
+/api/trips
+```
+- `GET` - Get all trips (supported filters: `search`, `destinationId`, `startDate`, `endDate`)
+- `POST` - Create a new trip
+- `GET /:id` - Get a specific trip by ID (optional: `withRelations`)
+- `PUT /:id` - Update a trip by ID
+- `DELETE /:id` - Delete a trip by ID
+
+#### [Trip Participants](docs/API-REFERENCE.md#trip-participants)
+```
+/api/trips/:tripId/participants
+```
+- `POST` - Add a participant to a trip
+- `DELETE /:participantId` - Remove a participant from a trip
+
+#### [Trip Destinations](docs/API-REFERENCE.md#trip-destinations)
+```
+/api/trips/:tripId/destinations
+```
+- `POST` - Add a destination to a trip (existing or new)
+- `GET /:destinationId` - Get destination details within a trip
+- `PUT /:destinationId` - Update dates for a destination in a trip
+- `DELETE /:destinationId` - Remove a destination from a trip
+- `GET /:destinationId/weather` - Get weather forecast for trip destination
+
+#### [Trip Expenses](docs/API-REFERENCE.md#trip-expenses)
+```
+/api/trips/:tripId/expenses
+```
+- `GET` - List all expenses for a trip
+- `POST` - Add an expense
+- `GET /:expenseId` - Get a specific expense
+- `PUT /:expenseId` - Update an expense
+- `DELETE /:expenseId` - Delete an expense
 
 ## Download
 

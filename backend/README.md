@@ -68,71 +68,59 @@ npm run test:watch
 
 ## API Documentation
 
-### Trips
+Checkout the [API Reference](docs/API-REFERENCE.md) for detailed information on all available endpoints.
 
-#### GET /api/trips
-- Get all trips
-- Query parameters:
-  - `search`: Search trips by name or date
-  - `destinationId`: Filter trips by destination
+### [Destinations](docs/API-REFERENCE.md#destinations)
+Base URL for all destination-related endpoints
+```
+/api/destinations
+```
+- `GET` - Get all destinations (supported filters: `search`)
+- `POST` - Create a new destination
+- `GET /:id` - Get a specific destination by ID
+- `PUT /:id` - Update a destination by ID
+- `DELETE /:id` - Delete a destination by ID
 
-#### GET /api/trips/:id
-- Get a specific trip by ID
+---
 
-#### POST /api/trips
-- Create a new trip
-- Body:
-  ```json
-  {
-    "name": "Summer Vacation",
-    "description": "A wonderful summer trip",
-    "startDate": "2024-07-01",
-    "endDate": "2024-07-15",
-    "imageUrl": "https://example.com/image.jpg"
-  }
-  ```
+### [Trips](docs/API-REFERENCE.md#trips)
+Base URL for all trip-related endpoints
+```
+/api/trips
+```
+- `GET` - Get all trips (supported filters: `search`, `destinationId`, `startDate`, `endDate`)
+- `POST` - Create a new trip
+- `GET /:id` - Get a specific trip by ID (optional: `withRelations`)
+- `PUT /:id` - Update a trip by ID
+- `DELETE /:id` - Delete a trip by ID
 
-#### PUT /api/trips/:id
-- Update an existing trip
-- Body: Same as POST, all fields optional
+#### [Trip Participants](docs/API-REFERENCE.md#trip-participants)
+```
+/api/trips/:tripId/participants
+```
+- `POST` - Add a participant to a trip
+- `DELETE /:participantId` - Remove a participant from a trip
 
-#### DELETE /api/trips/:id
-- Delete a trip
+#### [Trip Destinations](docs/API-REFERENCE.md#trip-destinations)
+```
+/api/trips/:tripId/destinations
+```
+- `POST` - Add a destination to a trip (existing or new)
+- `GET /:destinationId` - Get destination details within a trip
+- `PUT /:destinationId` - Update dates for a destination in a trip
+- `DELETE /:destinationId` - Remove a destination from a trip
+- `GET /:destinationId/weather` - Get weather forecast for trip destination
 
-### Destinations
+#### [Trip Expenses](docs/API-REFERENCE.md#trip-expenses)
+```
+/api/trips/:tripId/expenses
+```
+- `GET` - List all expenses for a trip
+- `POST` - Add an expense
+- `GET /:expenseId` - Get a specific expense
+- `PUT /:expenseId` - Update an expense
+- `DELETE /:expenseId` - Delete an expense
 
-#### GET /api/destinations
-- Get all destinations
-- Query parameters:
-  - `search`: Search destinations by name
-
-#### GET /api/destinations/:id
-- Get a specific destination by ID
-
-#### POST /api/destinations
-- Create a new destination
-- Body:
-  ```json
-  {
-    "name": "Paris",
-    "description": "City of Love",
-  }
-  ```
-
-#### PUT /api/destinations/:id
-- Update an existing destination
-- Body: Same as POST, all fields optional
-
-#### DELETE /api/destinations/:id
-- Delete a destination
-
-### Trip-Destination Relations
-
-#### POST /api/trips/:tripId/destinations/:destinationId
-- Add a destination to a trip
-
-#### DELETE /api/trips/:tripId/destinations/:destinationId
-- Remove a destination from a trip
 
 ## Project Structure
 
