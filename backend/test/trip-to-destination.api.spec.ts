@@ -1,4 +1,7 @@
+import { destination } from '../src/database/schema/destination.schema';
 import { TestApi } from './helpers/api';
+
+type Destination = typeof destination.$inferSelect;
 
 describe('Trip-to-Destination API Integration Tests', () => {
   const api = new TestApi();
@@ -38,7 +41,8 @@ describe('Trip-to-Destination API Integration Tests', () => {
       expect(response.body.destinations).toBeDefined();
       expect(
         response.body.destinations.some(
-          (d: any) => d.destination?.id === destination.id,
+          ({ destination: d }: { destination: Destination }) =>
+            d.id === destination.id,
         ),
       ).toBe(true);
     });
@@ -319,7 +323,9 @@ describe('Trip-to-Destination API Integration Tests', () => {
       );
 
       expect(response.status).toBe(200);
-      expect(response.body.some((t: any) => t.id === trip.id)).toBe(true);
+      expect(response.body.some((t: Destination) => t.id === trip.id)).toBe(
+        true,
+      );
     });
   });
 });

@@ -1,4 +1,7 @@
+import { expense } from '../src/database/schema/expense.schema';
 import { TestApi } from './helpers/api';
+
+type Expense = typeof expense.$inferSelect;
 
 describe('Expense API Integration Tests', () => {
   const api = new TestApi();
@@ -39,14 +42,14 @@ describe('Expense API Integration Tests', () => {
 
     it('should return all expenses for a trip', async () => {
       // Create test expenses
-      const expense1 = await api.createExpense(tripId, {
+      await api.createExpense(tripId, {
         name: 'Hotel',
         amount: 15000, // $150.00
         category: 'accommodation',
         date: '2023-06-02',
       });
 
-      const expense2 = await api.createExpense(tripId, {
+      await api.createExpense(tripId, {
         name: 'Dinner',
         amount: 5000, // $50.00
         category: 'food',
@@ -57,8 +60,8 @@ describe('Expense API Integration Tests', () => {
 
       expect(response.status).toBe(200);
       expect(response.body.length).toBeGreaterThanOrEqual(2);
-      expect(response.body.map((e: any) => e.name)).toContain('Hotel');
-      expect(response.body.map((e: any) => e.name)).toContain('Dinner');
+      expect(response.body.map((e: Expense) => e.name)).toContain('Hotel');
+      expect(response.body.map((e: Expense) => e.name)).toContain('Dinner');
     });
 
     it('should return 404 for non-existent trip ID', async () => {

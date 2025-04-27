@@ -1,4 +1,7 @@
+import { destination } from '../src/database/schema/destination.schema';
 import { TestApi } from './helpers/api';
+
+type Destination = typeof destination.$inferSelect;
 
 describe('Destination API Integration Tests', () => {
   const api = new TestApi();
@@ -21,12 +24,12 @@ describe('Destination API Integration Tests', () => {
 
     it('should return all destinations', async () => {
       // Create test destinations
-      const destination1 = await api.createDestination({
+      await api.createDestination({
         name: 'Paris',
         description: 'City of Love',
       });
 
-      const destination2 = await api.createDestination({
+      await api.createDestination({
         name: 'London',
         description: 'Big Ben and more',
       });
@@ -35,8 +38,8 @@ describe('Destination API Integration Tests', () => {
 
       expect(response.status).toBe(200);
       expect(response.body).toHaveLength(2);
-      expect(response.body.map((d: any) => d.name)).toContain('Paris');
-      expect(response.body.map((d: any) => d.name)).toContain('London');
+      expect(response.body.map((d: Destination) => d.name)).toContain('Paris');
+      expect(response.body.map((d: Destination) => d.name)).toContain('London');
     });
 
     it('should filter destinations by search term', async () => {

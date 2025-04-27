@@ -1,12 +1,10 @@
 import { Request, Response } from 'express';
-import { z } from 'zod';
 import { DestinationRepository } from '../database/repository/destination.repository';
 import {
   createDestinationSchema,
   updateDestinationSchema,
 } from '../validation/body/destination.validation';
 import {
-  idParamSchema,
   searchQuerySchema,
 } from '../validation/request-parameter.validation';
 

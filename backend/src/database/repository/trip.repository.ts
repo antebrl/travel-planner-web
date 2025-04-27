@@ -6,9 +6,7 @@ import {
   ilike,
   inArray,
   lte,
-  or,
   SQL,
-  sql,
 } from 'drizzle-orm';
 import type { Database } from '..';
 import { CreateTrip, UpdateTrip } from '../../validation/body/trip.validation';

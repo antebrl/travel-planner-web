@@ -1,4 +1,8 @@
+import { tripParticipant } from '../src/database/schema/trip-participant.schema';
 import { TestApi } from './helpers/api';
+
+
+type Participant = typeof tripParticipant.$inferSelect;
 
 describe('Trip Participant API Integration Tests', () => {
   const api = new TestApi();
@@ -99,12 +103,12 @@ describe('Trip Participant API Integration Tests', () => {
 
       expect(response.status).toBe(201);
       expect(response.body.participants).toHaveLength(2);
-      expect(response.body.participants.map((p: any) => p.name)).toContain(
-        'Alice',
-      );
-      expect(response.body.participants.map((p: any) => p.name)).toContain(
-        'Bob',
-      );
+      expect(
+        response.body.participants.map((p: Participant) => p.name),
+      ).toContain('Alice');
+      expect(
+        response.body.participants.map((p: Participant) => p.name),
+      ).toContain('Bob');
     });
 
     it('should return trip with participants when withRelations=true', async () => {
@@ -121,12 +125,12 @@ describe('Trip Participant API Integration Tests', () => {
       expect(response.status).toBe(200);
       expect(response.body.participants).toBeDefined();
       expect(response.body.participants.length).toBe(2);
-      expect(response.body.participants.map((p: any) => p.name)).toContain(
-        'John',
-      );
-      expect(response.body.participants.map((p: any) => p.name)).toContain(
-        'Jane',
-      );
+      expect(
+        response.body.participants.map((p: Participant) => p.name),
+      ).toContain('John');
+      expect(
+        response.body.participants.map((p: Participant) => p.name),
+      ).toContain('Jane');
     });
   });
 });

@@ -72,7 +72,7 @@ export class ExpenseController {
   async deleteExpense(req: Request, res: Response) {
     const { tripId, expenseId } = req.params;
 
-    const deletedExpense = await this.expenseRepository.deleteExpense(
+    await this.expenseRepository.deleteExpense(
       tripId,
       expenseId,
     );

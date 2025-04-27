@@ -1,10 +1,8 @@
-import { relations, sql } from 'drizzle-orm';
+import { relations } from 'drizzle-orm';
 import {
   jsonb,
   pgTable,
   text,
-  timestamp,
-  uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
 import { tripsToDestinations } from './trip-to-destination.schema';

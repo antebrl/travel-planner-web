@@ -4,7 +4,6 @@ import {
   integer,
   pgEnum,
   pgTable,
-  text,
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core';

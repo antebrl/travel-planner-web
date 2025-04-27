@@ -1,15 +1,15 @@
 import { and, eq } from 'drizzle-orm';
 import type { Database } from '..';
 import {
-  CreateExpenseDto,
-  UpdateExpenseDto,
+  CreateExpense,
+  UpdateExpense,
 } from '../../validation/body/expense.validation';
 import { expense } from '../schema/expense.schema';
 
 export class ExpenseRepository {
   constructor(private readonly database: Database) {}
 
-  async createExpense(tripId: string, data: CreateExpenseDto) {
+  async createExpense(tripId: string, data: CreateExpense) {
     const [newExpense] = await this.database
       .insert(expense)
       .values({ ...data, tripId })
@@ -32,11 +32,7 @@ export class ExpenseRepository {
     return result;
   }
 
-  async updateExpense(
-    tripId: string,
-    expenseId: string,
-    data: UpdateExpenseDto,
-  ) {
+  async updateExpense(tripId: string, expenseId: string, data: UpdateExpense) {
     const [updatedExpense] = await this.database
       .update(expense)
       .set(data)

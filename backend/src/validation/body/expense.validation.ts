@@ -15,5 +15,5 @@ export const createExpenseSchema = z.object({
 
 export const updateExpenseSchema = createExpenseSchema.partial();
 
-export type CreateExpenseDto = z.infer<typeof createExpenseSchema>;
-export type UpdateExpenseDto = z.infer<typeof updateExpenseSchema>;
+export type CreateExpense = z.infer<typeof createExpenseSchema>;
+export type UpdateExpense = z.infer<typeof updateExpenseSchema>;

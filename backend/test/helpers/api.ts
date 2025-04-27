@@ -13,6 +13,10 @@ import { ExpenseRepository } from '../../src/database/repository/expense.reposit
 import { WeatherRepository } from '../../src/database/repository/weather.repository';
 import { TestDatabase } from './database';
 import { ENV } from '../../src/config/env.config';
+import { CreateDestination } from '../../src/validation/body/destination.validation';
+import { CreateTrip } from '../../src/validation/body/trip.validation';
+import { AddDestinationToTrip } from '../../src/validation/body/trip-to-destination.validation';
+import { CreateExpense } from '../../src/validation/body/expense.validation';
 
 export class TestApi {
   private app!: Application;
@@ -80,11 +84,11 @@ export class TestApi {
     return request(this.app).get(url);
   }
 
-  post(url: string, data?: any) {
+  post(url: string, data?: object) {
     return request(this.app).post(url).send(data);
   }
 
-  put(url: string, data?: any) {
+  put(url: string, data?: object) {
     return request(this.app).put(url).send(data);
   }
 
@@ -93,22 +97,22 @@ export class TestApi {
   }
 
   // Helper methods for creating test data
-  async createDestination(data: any) {
+  async createDestination(data: CreateDestination) {
     const response = await this.post('/api/destinations', data);
     return response.body;
   }
 
-  async createTrip(data: any) {
+  async createTrip(data: CreateTrip) {
     const response = await this.post('/api/trips', data);
     return response.body;
   }
 
-  async addDestinationToTrip(tripId: string, data: any) {
+  async addDestinationToTrip(tripId: string, data: AddDestinationToTrip) {
     const response = await this.post(`/api/trips/${tripId}/destinations`, data);
     return response.body;
   }
 
-  async createExpense(tripId: string, data: any) {
+  async createExpense(tripId: string, data: CreateExpense) {
     const response = await this.post(`/api/trips/${tripId}/expenses`, data);
     return response.body;
   }

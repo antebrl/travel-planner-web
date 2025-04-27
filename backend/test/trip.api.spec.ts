@@ -1,4 +1,7 @@
+import { trip } from '../src/database/schema/trip.schema';
 import { TestApi } from './helpers/api';
+
+type Trip = typeof trip.$inferSelect;
 
 describe('Trip API Integration Tests', () => {
   const api = new TestApi();
@@ -21,14 +24,14 @@ describe('Trip API Integration Tests', () => {
 
     it('should return all trips', async () => {
       // Create test trips
-      const trip1 = await api.createTrip({
+      await api.createTrip({
         name: 'Summer Vacation',
         description: 'Beach trip',
         startDate: '2023-07-01',
         endDate: '2023-07-15',
       });
 
-      const trip2 = await api.createTrip({
+      await api.createTrip({
         name: 'Winter Holiday',
         description: 'Ski trip',
         startDate: '2023-12-20',
@@ -39,10 +42,12 @@ describe('Trip API Integration Tests', () => {
 
       expect(response.status).toBe(200);
       expect(response.body.length).toBeGreaterThanOrEqual(2);
-      expect(response.body.map((t: any) => t.name)).toContain(
+      expect(response.body.map((t: Trip) => t.name)).toContain(
         'Summer Vacation',
       );
-      expect(response.body.map((t: any) => t.name)).toContain('Winter Holiday');
+      expect(response.body.map((t: Trip) => t.name)).toContain(
+        'Winter Holiday',
+      );
     });
 
     it('should filter trips by search term', async () => {
@@ -90,10 +95,10 @@ describe('Trip API Integration Tests', () => {
 
       expect(response.status).toBe(200);
       expect(
-        response.body.some((trip: any) => trip.name === 'Spring Break'),
+        response.body.some((trip: Trip) => trip.name === 'Spring Break'),
       ).toBe(true);
       expect(
-        response.body.every((trip: any) => trip.name !== 'Fall Getaway'),
+        response.body.every((trip: Trip) => trip.name !== 'Fall Getaway'),
       ).toBe(true);
     });
   });
