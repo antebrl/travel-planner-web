@@ -1,4 +1,4 @@
-import { eq, ilike } from 'drizzle-orm';
+import { eq, ilike, or } from 'drizzle-orm';
 import type { Database } from '..';
 import { destination } from '../schema/destination.schema';
 import { CreateDestination, UpdateDestination } from '../../validation/body/destination.validation';
@@ -7,8 +7,14 @@ export class DestinationRepository {
   constructor(private readonly database: Database) { }
 
   async getDestinations(searchTerm?: string) {
+    // Ensure that the search term is case-insensitive and works with partial matches
     return this.database.query.destination.findMany({
-      where: searchTerm ? ilike(destination.name, `%${searchTerm}%`) : undefined
+      where: searchTerm 
+        ? or(
+            ilike(destination.name, `%${searchTerm}%`),
+            ilike(destination.description, `%${searchTerm}%`)
+          ) 
+        : undefined
     });
   }
 
