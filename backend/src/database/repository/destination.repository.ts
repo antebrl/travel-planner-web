@@ -1,14 +1,19 @@
 import { eq, ilike } from 'drizzle-orm';
 import type { Database } from '..';
 import { destination } from '../schema/destination.schema';
-import { CreateDestination, UpdateDestination } from '../../validation/body/destination.validation';
+import {
+  CreateDestination,
+  UpdateDestination,
+} from '../../validation/body/destination.validation';
 
 export class DestinationRepository {
-  constructor(private readonly database: Database) { }
+  constructor(private readonly database: Database) {}
 
   async getDestinations(searchTerm?: string) {
     return this.database.query.destination.findMany({
-      where: searchTerm ? ilike(destination.name, `%${searchTerm}%`) : undefined
+      where: searchTerm
+        ? ilike(destination.name, `%${searchTerm}%`)
+        : undefined,
     });
   }
 
@@ -36,8 +41,6 @@ export class DestinationRepository {
   }
 
   async deleteDestination(id: string) {
-    await this.database
-      .delete(destination)
-      .where(eq(destination.id, id));
+    await this.database.delete(destination).where(eq(destination.id, id));
   }
 }

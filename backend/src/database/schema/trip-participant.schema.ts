@@ -12,10 +12,13 @@ export const tripParticipant = pgTable('trip_participants', {
   name: varchar({ length: 256 }).notNull(),
 });
 
-export const tripParticipantRelations = relations(tripParticipant, ({ one, many }) => ({
-  trip: one(trip, {
-    fields: [tripParticipant.tripId],
-    references: [trip.id],
+export const tripParticipantRelations = relations(
+  tripParticipant,
+  ({ one, many }) => ({
+    trip: one(trip, {
+      fields: [tripParticipant.tripId],
+      references: [trip.id],
+    }),
+    paidExpenses: many(expense),
   }),
-  paidExpenses: many(expense),
-}));
+);

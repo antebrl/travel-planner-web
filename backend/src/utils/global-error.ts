@@ -15,7 +15,7 @@ export function globalErrorHandler(
     return;
   }
 
-  if(err instanceof SyntaxError) {
+  if (err instanceof SyntaxError) {
     res.status(400).json({ errors: ['Invalid JSON format'] });
     return;
   }

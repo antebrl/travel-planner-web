@@ -50,15 +50,22 @@ export function initializeDependencyInjection() {
   // Initialize controllers
   DI.controllers = {
     destination: new DestinationController(DI.repositories.destination),
-    trip: new TripController(DI.repositories.trip, DI.repositories.destination, DI.repositories.weather),
+    trip: new TripController(
+      DI.repositories.trip,
+      DI.repositories.destination,
+      DI.repositories.weather,
+    ),
     health: new HealthController(),
-    expense: new ExpenseController(DI.repositories.expense, DI.repositories.trip),
+    expense: new ExpenseController(
+      DI.repositories.expense,
+      DI.repositories.trip,
+    ),
   };
 
   // Initialize middlewares
   DI.middlewares = {
     idParamMiddleware: new IdParamMiddleware(
-      DI.repositories.destination, 
+      DI.repositories.destination,
       DI.repositories.trip,
       DI.repositories.expense,
     ),

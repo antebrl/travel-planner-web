@@ -6,12 +6,16 @@ import { ExpenseRepository } from '../database/repository/expense.repository';
 
 export class IdParamMiddleware {
   constructor(
-    private readonly destinationRepository: DestinationRepository, 
+    private readonly destinationRepository: DestinationRepository,
     private readonly tripRepository: TripRepository,
     private readonly expenseRepository: ExpenseRepository,
   ) {}
 
-  checkTripId = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  checkTripId = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     // Validate the ID parameter using zod schema
     const tripId = idParamSchema.parse(req.params.tripId);
 
@@ -28,29 +32,45 @@ export class IdParamMiddleware {
     next();
   };
 
-  checkDestinationId = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  checkDestinationId = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     // Validate the ID parameter using zod schema
     const destinationId = idParamSchema.parse(req.params.destinationId);
 
     // Check if the destination with the given ID exists in the database
-    const destination = await this.destinationRepository.getDestinationById(destinationId);
+    const destination =
+      await this.destinationRepository.getDestinationById(destinationId);
     if (!destination) {
-      res.status(404).json({ errors: [`Destination ${destinationId} not found`] });
+      res
+        .status(404)
+        .json({ errors: [`Destination ${destinationId} not found`] });
       return;
     }
 
     next();
   };
 
-  checkExpenseId = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  checkExpenseId = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     // Validate the ID parameter using zod schema
     const expenseId = idParamSchema.parse(req.params.expenseId);
     const tripId = req.params.tripId; // Already validated in checkTripId middleware
 
     // Check if the expense with the given ID exists in the trip
-    const expense = await this.expenseRepository.getExpenseById(tripId, expenseId);
+    const expense = await this.expenseRepository.getExpenseById(
+      tripId,
+      expenseId,
+    );
     if (!expense) {
-      res.status(404).json({ errors: [`Expense ${expenseId} not found in trip ${tripId}`] });
+      res
+        .status(404)
+        .json({ errors: [`Expense ${expenseId} not found in trip ${tripId}`] });
       return;
     }
 

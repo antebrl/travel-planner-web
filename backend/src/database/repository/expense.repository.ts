@@ -1,6 +1,9 @@
 import { and, eq } from 'drizzle-orm';
 import type { Database } from '..';
-import { CreateExpenseDto, UpdateExpenseDto } from '../../validation/body/expense.validation';
+import {
+  CreateExpenseDto,
+  UpdateExpenseDto,
+} from '../../validation/body/expense.validation';
 import { expense } from '../schema/expense.schema';
 
 export class ExpenseRepository {
@@ -15,7 +18,10 @@ export class ExpenseRepository {
   }
 
   async getExpensesByTripId(tripId: string) {
-    return this.database.select().from(expense).where(eq(expense.tripId, tripId));
+    return this.database
+      .select()
+      .from(expense)
+      .where(eq(expense.tripId, tripId));
   }
 
   async getExpenseById(tripId: string, expenseId: string) {
@@ -26,7 +32,11 @@ export class ExpenseRepository {
     return result;
   }
 
-  async updateExpense(tripId: string, expenseId: string, data: UpdateExpenseDto) {
+  async updateExpense(
+    tripId: string,
+    expenseId: string,
+    data: UpdateExpenseDto,
+  ) {
     const [updatedExpense] = await this.database
       .update(expense)
       .set(data)

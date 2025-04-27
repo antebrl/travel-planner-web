@@ -1,4 +1,15 @@
-import { and, desc, eq, gte, ilike, inArray, lte, or, SQL, sql } from 'drizzle-orm';
+import {
+  and,
+  desc,
+  eq,
+  gte,
+  ilike,
+  inArray,
+  lte,
+  or,
+  SQL,
+  sql,
+} from 'drizzle-orm';
 import type { Database } from '..';
 import { CreateTrip, UpdateTrip } from '../../validation/body/trip.validation';
 import { trip } from '../schema/trip.schema';
@@ -6,10 +17,13 @@ import { tripsToDestinations } from '../schema/trip-to-destination.schema';
 import { TripQuery } from '../../validation/request-parameter.validation';
 import { AddParticipant } from '../../validation/body/participant.validation';
 import { tripParticipant } from '../schema/trip-participant.schema';
-import { AddExistingDestinationToTrip, DestinationInTrip } from '../../validation/body/trip-to-destination.validation';
+import {
+  AddExistingDestinationToTrip,
+  DestinationInTrip,
+} from '../../validation/body/trip-to-destination.validation';
 
 export class TripRepository {
-  constructor(private readonly database: Database) { }
+  constructor(private readonly database: Database) {}
 
   async queryTrips(options: TripQuery) {
     const whereConditions: SQL[] = [];
@@ -39,53 +53,58 @@ export class TripRepository {
 
     return this.database.query.trip.findMany({
       where: whereConditions.length > 0 ? and(...whereConditions) : undefined,
-      with: options.withRelations ? {
-        destinations: {
-          columns: { //Ignore duplicate fields
-            tripId: false,
-            destinationId: false,
-          },
-          with: {
-            destination: true,
-          },
-        },
-        participants: {
-          columns: { //Ignore duplicate fields
-            tripId: false,
-          },
-        },
-      } : undefined,
-      orderBy: [desc(trip.startDate)]
+      with: options.withRelations
+        ? {
+            destinations: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+                destinationId: false,
+              },
+              with: {
+                destination: true,
+              },
+            },
+            participants: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+              },
+            },
+          }
+        : undefined,
+      orderBy: [desc(trip.startDate)],
     });
   }
 
   async getTripById(id: string, includeRelations: boolean = true) {
     return this.database.query.trip.findFirst({
       where: eq(trip.id, id),
-      with: includeRelations ? {
-        destinations: {
-          columns: { //Ignore duplicate fields
-            tripId: false,
-            destinationId: false,
-          },    
-          with: {
-            destination: true,
-          },
-        },
-        participants: {
-          columns: { //Ignore duplicate fields
-            tripId: false,
-          },
-        },
-      } : undefined,
+      with: includeRelations
+        ? {
+            destinations: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+                destinationId: false,
+              },
+              with: {
+                destination: true,
+              },
+            },
+            participants: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+              },
+            },
+          }
+        : undefined,
     });
   }
 
   async createTrip(data: CreateTrip) {
-    const [newTrip] = await this.database
-      .insert(trip)
-      .values(data)
-      .returning();
+    const [newTrip] = await this.database.insert(trip).values(data).returning();
     return newTrip;
   }
 
@@ -99,9 +118,7 @@ export class TripRepository {
   }
 
   async deleteTrip(id: string) {
-    await this.database
-      .delete(trip)
-      .where(eq(trip.id, id));
+    await this.database.delete(trip).where(eq(trip.id, id));
   }
 
   async addParticipant(tripId: string, participant: AddParticipant) {
@@ -115,12 +132,15 @@ export class TripRepository {
     return newParticipant;
   }
 
-  async containsParticipant(tripId: string, participantId: string): Promise<boolean> {
+  async containsParticipant(
+    tripId: string,
+    participantId: string,
+  ): Promise<boolean> {
     const result = await this.database.query.tripParticipant.findFirst({
-        where: and(
-            eq(tripParticipant.tripId, tripId),
-            eq(tripParticipant.id, participantId)
-        )
+      where: and(
+        eq(tripParticipant.tripId, tripId),
+        eq(tripParticipant.id, participantId),
+      ),
     });
 
     return result !== undefined;
@@ -137,10 +157,13 @@ export class TripRepository {
       );
   }
 
-  async addDestinationToTrip(tripId: string, destinationToTrip: AddExistingDestinationToTrip) {
+  async addDestinationToTrip(
+    tripId: string,
+    destinationToTrip: AddExistingDestinationToTrip,
+  ) {
     await this.database
       .insert(tripsToDestinations)
-      .values({ ...destinationToTrip, tripId})
+      .values({ ...destinationToTrip, tripId })
       .onConflictDoNothing();
   }
 
@@ -150,14 +173,18 @@ export class TripRepository {
         eq(tripsToDestinations.tripId, tripId),
         eq(tripsToDestinations.destinationId, destinationId),
       ),
-      with:{
+      with: {
         destination: true,
         trip: true,
       },
     });
   }
 
-  async updateDestinationInTrip(tripId: string, destinationId: string, destinationInTrip: DestinationInTrip) {
+  async updateDestinationInTrip(
+    tripId: string,
+    destinationId: string,
+    destinationInTrip: DestinationInTrip,
+  ) {
     const [updatedDestination] = await this.database
       .update(tripsToDestinations)
       .set(destinationInTrip)

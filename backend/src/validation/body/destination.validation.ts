@@ -7,15 +7,15 @@ export const selectDestinationSchema = createSelectSchema(destination);
 export const createDestinationSchema = createInsertSchema(destination, {
   name: z.string().min(1),
   description: z.string().optional(),
-  images: z.array(
-    z.string().url()
-  ).default([]),
-  activities: z.array(
-    z.object({
-      name: z.string().min(1),
-      address: z.string().optional(),
-    })
-  ).default([]),
+  images: z.array(z.string().url()).default([]),
+  activities: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        address: z.string().optional(),
+      }),
+    )
+    .default([]),
 });
 
 export const updateDestinationSchema = createDestinationSchema.partial();

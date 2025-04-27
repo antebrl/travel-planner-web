@@ -87,6 +87,10 @@ The application backend will be accessible at `http://localhost:3000` and the fr
 
 ## Testing
 
+### Manual Testing
+There is a [`Postman Collection`](/backend/docs/FWE-Travel-Homework.postman_collection.json) for better understanding of the API endpoints and their usage. You can import this collection into Postman to test the API manually.
+
+### Automated Testing
 This project utilizes a comprehensive suite of service-level (black-box) tests to verify the API's behavior and ensure it meets business requirements. These tests interact with the API endpoints externally, simulating real-world usage.
 
 The tests are organized by feature area:

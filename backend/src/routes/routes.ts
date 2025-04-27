@@ -3,7 +3,7 @@ import { DestinationController } from '../controller/destination.controller';
 import { HealthController } from '../controller/health.controller';
 import { TripController } from '../controller/trip.controller';
 import { IdParamMiddleware } from '../middleware/id-param.middleware';
-import { ExpenseController } from '../controller/expense.controller'; 
+import { ExpenseController } from '../controller/expense.controller';
 
 export class Routes {
   private router: Router;
@@ -26,32 +26,43 @@ export class Routes {
       this.healthController.getHealthStatus.bind(this.healthController),
     );
 
-
     // Destination routes
     this.router.get(
       '/destinations',
-      this.destinationController.getDestinations.bind(this.destinationController),
+      this.destinationController.getDestinations.bind(
+        this.destinationController,
+      ),
     );
     this.router.post(
       '/destinations',
-      this.destinationController.createDestination.bind(this.destinationController),
+      this.destinationController.createDestination.bind(
+        this.destinationController,
+      ),
     );
 
     // Middleware to check destination ID
-    this.router.use('/destinations/:destinationId', this.idParamMiddleware.checkDestinationId);
+    this.router.use(
+      '/destinations/:destinationId',
+      this.idParamMiddleware.checkDestinationId,
+    );
     this.router.get(
       '/destinations/:destinationId',
-      this.destinationController.getDestinationById.bind(this.destinationController),
+      this.destinationController.getDestinationById.bind(
+        this.destinationController,
+      ),
     );
     this.router.put(
       '/destinations/:destinationId',
-      this.destinationController.updateDestination.bind(this.destinationController),
+      this.destinationController.updateDestination.bind(
+        this.destinationController,
+      ),
     );
     this.router.delete(
       '/destinations/:destinationId',
-      this.destinationController.deleteDestination.bind(this.destinationController),
+      this.destinationController.deleteDestination.bind(
+        this.destinationController,
+      ),
     );
-
 
     // Trip routes
     this.router.get(
@@ -78,14 +89,16 @@ export class Routes {
       this.tripController.deleteTrip.bind(this.tripController),
     );
 
-
     // Trip-Destination relationship routes
     this.router.post(
       '/trips/:tripId/destinations',
       this.tripController.addDestinationToTrip.bind(this.tripController),
     );
     // Middleware to check destination ID within a trip context
-    this.router.use('/trips/:tripId/destinations/:destinationId', this.idParamMiddleware.checkDestinationId);
+    this.router.use(
+      '/trips/:tripId/destinations/:destinationId',
+      this.idParamMiddleware.checkDestinationId,
+    );
     this.router.get(
       '/trips/:tripId/destinations/:destinationId',
       this.tripController.getDestinationInTripById.bind(this.tripController),
@@ -100,9 +113,10 @@ export class Routes {
     );
     this.router.get(
       '/trips/:tripId/destinations/:destinationId/weather',
-      this.tripController.getWeatherForDestinationInTrip.bind(this.tripController),
+      this.tripController.getWeatherForDestinationInTrip.bind(
+        this.tripController,
+      ),
     );
-
 
     // Trip-Participant relationship routes
     this.router.post(
@@ -113,7 +127,6 @@ export class Routes {
       '/trips/:tripId/participants/:participantId',
       this.tripController.removeParticipant.bind(this.tripController),
     );
-
 
     // Expense routes
     this.router.get(
@@ -126,7 +139,10 @@ export class Routes {
     );
 
     // Middleware to check expense ID
-    this.router.use('/trips/:tripId/expenses/:expenseId', this.idParamMiddleware.checkExpenseId);
+    this.router.use(
+      '/trips/:tripId/expenses/:expenseId',
+      this.idParamMiddleware.checkExpenseId,
+    );
     this.router.get(
       '/trips/:tripId/expenses/:expenseId',
       this.expenseController.getExpenseById.bind(this.expenseController),

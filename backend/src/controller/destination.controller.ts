@@ -5,30 +5,34 @@ import {
   createDestinationSchema,
   updateDestinationSchema,
 } from '../validation/body/destination.validation';
-import { idParamSchema, searchQuerySchema } from '../validation/request-parameter.validation';
+import {
+  idParamSchema,
+  searchQuerySchema,
+} from '../validation/request-parameter.validation';
 
 export class DestinationController {
-  constructor(private readonly destinationRepository: DestinationRepository) { }
+  constructor(private readonly destinationRepository: DestinationRepository) {}
 
   async getDestinations(req: Request, res: Response): Promise<void> {
     const search = searchQuerySchema.parse(req.query.search);
 
-    const destinations = await this.destinationRepository.getDestinations(search);
+    const destinations =
+      await this.destinationRepository.getDestinations(search);
     res.send(destinations);
   }
 
   async getDestinationById(req: Request, res: Response): Promise<void> {
     const destinationId = req.params.destinationId;
 
-    const destination = await this.destinationRepository.getDestinationById(destinationId);
+    const destination =
+      await this.destinationRepository.getDestinationById(destinationId);
     res.send(destination);
   }
 
   async createDestination(req: Request, res: Response): Promise<void> {
     const validatedData = createDestinationSchema.parse(req.body);
-    const destination = await this.destinationRepository.createDestination(
-      validatedData,
-    );
+    const destination =
+      await this.destinationRepository.createDestination(validatedData);
     res.status(201).send(destination);
   }
 
@@ -36,10 +40,8 @@ export class DestinationController {
     const destinationId = req.params.destinationId;
     const data = updateDestinationSchema.parse(req.body);
 
-    const updatedDestination = await this.destinationRepository.updateDestination(
-      destinationId,
-      data,
-    );
+    const updatedDestination =
+      await this.destinationRepository.updateDestination(destinationId, data);
     res.send(updatedDestination);
   }
 
