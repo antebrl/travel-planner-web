@@ -19,10 +19,13 @@ describe('Trip Participant API Integration Tests', () => {
       });
 
       const participant = {
-        name: 'Charlie'
+        name: 'Charlie',
       };
 
-      const response = await api.post(`/api/trips/${trip.id}/participants`, participant);
+      const response = await api.post(
+        `/api/trips/${trip.id}/participants`,
+        participant,
+      );
 
       expect(response.status).toBe(201);
       expect(response.body.name).toBe(participant.name);
@@ -32,10 +35,13 @@ describe('Trip Participant API Integration Tests', () => {
     it('should return 404 for adding participant to non-existent trip', async () => {
       const nonExistentId = '00000000-0000-0000-0000-000000000000';
       const participant = {
-        name: 'Dave'
+        name: 'Dave',
       };
 
-      const response = await api.post(`/api/trips/${nonExistentId}/participants`, participant);
+      const response = await api.post(
+        `/api/trips/${nonExistentId}/participants`,
+        participant,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -47,14 +53,14 @@ describe('Trip Participant API Integration Tests', () => {
       const trip = await api.createTrip({
         name: 'Family Reunion',
         description: 'Annual gathering',
-        participants: [
-          { name: 'Uncle Bob' }
-        ]
+        participants: [{ name: 'Uncle Bob' }],
       });
 
       const participantId = trip.participants[0].id;
 
-      const response = await api.delete(`/api/trips/${trip.id}/participants/${participantId}`);
+      const response = await api.delete(
+        `/api/trips/${trip.id}/participants/${participantId}`,
+      );
 
       expect(response.status).toBe(204);
 
@@ -70,12 +76,14 @@ describe('Trip Participant API Integration Tests', () => {
       });
 
       const nonExistentId = '00000000-0000-0000-0000-000000000000';
-      const response = await api.delete(`/api/trips/${trip.id}/participants/${nonExistentId}`);
+      const response = await api.delete(
+        `/api/trips/${trip.id}/participants/${nonExistentId}`,
+      );
 
       expect(response.status).toBe(404);
     });
   });
-  
+
   describe('Trip with participants creation and retrieval', () => {
     it('should create a new trip with participants', async () => {
       const newTrip = {
@@ -84,37 +92,41 @@ describe('Trip Participant API Integration Tests', () => {
         startDate: '2023-11-01',
         endDate: '2023-11-15',
         budget: 250000, // $2,500.00
-        participants: [
-          { name: 'Alice' },
-          { name: 'Bob' }
-        ]
+        participants: [{ name: 'Alice' }, { name: 'Bob' }],
       };
 
       const response = await api.post('/api/trips', newTrip);
 
       expect(response.status).toBe(201);
       expect(response.body.participants).toHaveLength(2);
-      expect(response.body.participants.map((p: any) => p.name)).toContain('Alice');
-      expect(response.body.participants.map((p: any) => p.name)).toContain('Bob');
+      expect(response.body.participants.map((p: any) => p.name)).toContain(
+        'Alice',
+      );
+      expect(response.body.participants.map((p: any) => p.name)).toContain(
+        'Bob',
+      );
     });
 
     it('should return trip with participants when withRelations=true', async () => {
       const trip = await api.createTrip({
         name: 'Group Trip',
         description: 'Friends getaway',
-        participants: [
-          { name: 'John' },
-          { name: 'Jane' }
-        ]
+        participants: [{ name: 'John' }, { name: 'Jane' }],
       });
 
-      const response = await api.get(`/api/trips/${trip.id}?withRelations=true`);
+      const response = await api.get(
+        `/api/trips/${trip.id}?withRelations=true`,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.participants).toBeDefined();
       expect(response.body.participants.length).toBe(2);
-      expect(response.body.participants.map((p: any) => p.name)).toContain('John');
-      expect(response.body.participants.map((p: any) => p.name)).toContain('Jane');
+      expect(response.body.participants.map((p: any) => p.name)).toContain(
+        'John',
+      );
+      expect(response.body.participants.map((p: any) => p.name)).toContain(
+        'Jane',
+      );
     });
   });
 });

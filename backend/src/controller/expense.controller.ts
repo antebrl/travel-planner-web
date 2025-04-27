@@ -22,13 +22,11 @@ export class ExpenseController {
         validatedBody.paidById,
       );
       if (!participant) {
-        res
-          .status(404)
-          .json({
-            errors: [
-              `Participant ${validatedBody.paidById} not found in trip ${tripId}`,
-            ],
-          });
+        res.status(404).json({
+          errors: [
+            `Participant ${validatedBody.paidById} not found in trip ${tripId}`,
+          ],
+        });
         return;
       }
     }

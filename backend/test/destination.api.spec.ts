@@ -96,8 +96,8 @@ describe('Destination API Integration Tests', () => {
         description: 'Eternal City',
         images: ['https://example.com/rome.jpg'],
         activities: [
-          { name: 'Visit Colosseum', address: 'Piazza del Colosseo' }
-        ]
+          { name: 'Visit Colosseum', address: 'Piazza del Colosseo' },
+        ],
       };
 
       const response = await api.post('/api/destinations', newDestination);
@@ -115,7 +115,7 @@ describe('Destination API Integration Tests', () => {
     it('should return 400 for invalid destination data', async () => {
       const invalidDestination = {
         // Missing required name field
-        description: 'Invalid destination'
+        description: 'Invalid destination',
       };
 
       const response = await api.post('/api/destinations', invalidDestination);
@@ -126,10 +126,13 @@ describe('Destination API Integration Tests', () => {
     it('should validate image URLs', async () => {
       const destinationWithInvalidImage = {
         name: 'Invalid Image Destination',
-        images: ['not-a-url']
+        images: ['not-a-url'],
       };
 
-      const response = await api.post('/api/destinations', destinationWithInvalidImage);
+      const response = await api.post(
+        '/api/destinations',
+        destinationWithInvalidImage,
+      );
 
       expect(response.status).toBe(400);
     });
@@ -147,7 +150,10 @@ describe('Destination API Integration Tests', () => {
         description: 'Capital of Spain',
       };
 
-      const response = await api.put(`/api/destinations/${destination.id}`, updateData);
+      const response = await api.put(
+        `/api/destinations/${destination.id}`,
+        updateData,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.id).toBe(destination.id);
@@ -161,7 +167,10 @@ describe('Destination API Integration Tests', () => {
         name: 'Updated Name',
       };
 
-      const response = await api.put(`/api/destinations/${nonExistentId}`, updateData);
+      const response = await api.put(
+        `/api/destinations/${nonExistentId}`,
+        updateData,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -177,7 +186,10 @@ describe('Destination API Integration Tests', () => {
         name: 'Barcelona City',
       };
 
-      const response = await api.put(`/api/destinations/${destination.id}`, updateData);
+      const response = await api.put(
+        `/api/destinations/${destination.id}`,
+        updateData,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.name).toBe(updateData.name);
@@ -192,7 +204,9 @@ describe('Destination API Integration Tests', () => {
         description: 'City of Music',
       });
 
-      const deleteResponse = await api.delete(`/api/destinations/${destination.id}`);
+      const deleteResponse = await api.delete(
+        `/api/destinations/${destination.id}`,
+      );
       expect(deleteResponse.status).toBe(204);
 
       // Verify the destination is deleted

@@ -108,8 +108,8 @@ The tests are organized by feature area:
 
 We aim for high test coverage to maintain code quality and confidence in changes. Current coverage stands at:
 
-* **Line Coverage:** `94.89%`
-* **Branch Coverage:** `89.79%`
+* **Line Coverage:** `~94%`
+* **Branch Coverage:** `~89%`
 
 *(Coverage reports can be found in the `coverage/` directory after running the coverage command.)*
 

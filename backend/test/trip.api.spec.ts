@@ -39,7 +39,9 @@ describe('Trip API Integration Tests', () => {
 
       expect(response.status).toBe(200);
       expect(response.body.length).toBeGreaterThanOrEqual(2);
-      expect(response.body.map((t: any) => t.name)).toContain('Summer Vacation');
+      expect(response.body.map((t: any) => t.name)).toContain(
+        'Summer Vacation',
+      );
       expect(response.body.map((t: any) => t.name)).toContain('Winter Holiday');
     });
 
@@ -82,12 +84,18 @@ describe('Trip API Integration Tests', () => {
         endDate: '2023-10-20',
       });
 
-      const response = await api.get('/api/trips?startDate=2023-03-01&endDate=2023-04-01');
+      const response = await api.get(
+        '/api/trips?startDate=2023-03-01&endDate=2023-04-01',
+      );
 
       expect(response.status).toBe(200);
-      expect(response.body.some((trip: any) => trip.name === 'Spring Break')).toBe(true);
-      expect(response.body.every((trip: any) => trip.name !== 'Fall Getaway')).toBe(true);
-    });   
+      expect(
+        response.body.some((trip: any) => trip.name === 'Spring Break'),
+      ).toBe(true);
+      expect(
+        response.body.every((trip: any) => trip.name !== 'Fall Getaway'),
+      ).toBe(true);
+    });
   });
 
   describe('GET /api/trips/:id', () => {
@@ -141,7 +149,7 @@ describe('Trip API Integration Tests', () => {
     it('should return 400 for invalid trip data', async () => {
       const invalidTrip = {
         // Missing required name field
-        description: 'Invalid trip'
+        description: 'Invalid trip',
       };
 
       const response = await api.post('/api/trips', invalidTrip);
@@ -153,7 +161,7 @@ describe('Trip API Integration Tests', () => {
       const tripWithInvalidDates = {
         name: 'Invalid Date Trip',
         startDate: '2023-12-15',
-        endDate: '2023-12-01' // End date before start date
+        endDate: '2023-12-01', // End date before start date
       };
 
       const response = await api.post('/api/trips', tripWithInvalidDates);

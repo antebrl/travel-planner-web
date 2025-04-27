@@ -13,10 +13,7 @@ describe('Expense API Integration Tests', () => {
       description: 'Trip for testing expenses',
       startDate: '2023-06-01',
       endDate: '2023-06-10',
-      participants: [
-        { name: 'John' },
-        { name: 'Jane' }
-      ]
+      participants: [{ name: 'John' }, { name: 'Jane' }],
     });
 
     tripId = trip.id;
@@ -46,14 +43,14 @@ describe('Expense API Integration Tests', () => {
         name: 'Hotel',
         amount: 15000, // $150.00
         category: 'accommodation',
-        date: '2023-06-02'
+        date: '2023-06-02',
       });
 
       const expense2 = await api.createExpense(tripId, {
         name: 'Dinner',
         amount: 5000, // $50.00
         category: 'food',
-        date: '2023-06-03'
+        date: '2023-06-03',
       });
 
       const response = await api.get(`/api/trips/${tripId}/expenses`);
@@ -78,10 +75,13 @@ describe('Expense API Integration Tests', () => {
         name: 'Flight Tickets',
         amount: 30000, // $300.00
         category: 'transport',
-        date: '2023-06-01'
+        date: '2023-06-01',
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, newExpense);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        newExpense,
+      );
 
       expect(response.status).toBe(201);
       expect(response.body.name).toBe(newExpense.name);
@@ -104,10 +104,13 @@ describe('Expense API Integration Tests', () => {
         amount: 2000, // $20.00
         category: 'activities',
         date: '2023-06-05',
-        paidById: participant.id
+        paidById: participant.id,
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, newExpense);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        newExpense,
+      );
 
       expect(response.status).toBe(201);
       expect(response.body.name).toBe(newExpense.name);
@@ -118,10 +121,13 @@ describe('Expense API Integration Tests', () => {
       const invalidExpense = {
         // Missing required name field
         amount: 1000,
-        category: 'food'
+        category: 'food',
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, invalidExpense);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        invalidExpense,
+      );
 
       expect(response.status).toBe(400);
     });
@@ -130,10 +136,13 @@ describe('Expense API Integration Tests', () => {
       const expenseWithInvalidCategory = {
         name: 'Invalid Category Expense',
         amount: 1000,
-        category: 'invalid-category' // Not in the enum
+        category: 'invalid-category', // Not in the enum
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, expenseWithInvalidCategory);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        expenseWithInvalidCategory,
+      );
 
       expect(response.status).toBe(400);
     });
@@ -144,10 +153,13 @@ describe('Expense API Integration Tests', () => {
         name: 'Taxi',
         amount: 2500,
         category: 'transport',
-        paidById: nonExistentId
+        paidById: nonExistentId,
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, expenseWithNonExistentParticipant);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        expenseWithNonExistentParticipant,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -160,10 +172,12 @@ describe('Expense API Integration Tests', () => {
         name: 'Lunch',
         amount: 1500, // $15.00
         category: 'food',
-        date: '2023-06-04'
+        date: '2023-06-04',
       });
 
-      const response = await api.get(`/api/trips/${tripId}/expenses/${expense.id}`);
+      const response = await api.get(
+        `/api/trips/${tripId}/expenses/${expense.id}`,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.id).toBe(expense.id);
@@ -174,7 +188,9 @@ describe('Expense API Integration Tests', () => {
 
     it('should return 404 for non-existent expense ID', async () => {
       const nonExistentId = '00000000-0000-0000-0000-000000000000';
-      const response = await api.get(`/api/trips/${tripId}/expenses/${nonExistentId}`);
+      const response = await api.get(
+        `/api/trips/${tripId}/expenses/${nonExistentId}`,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -187,7 +203,7 @@ describe('Expense API Integration Tests', () => {
         name: 'Souvenir',
         amount: 1000, // $10.00
         category: 'other',
-        date: '2023-06-08'
+        date: '2023-06-08',
       });
 
       const updateData = {
@@ -195,7 +211,10 @@ describe('Expense API Integration Tests', () => {
         amount: 2000, // $20.00
       };
 
-      const response = await api.put(`/api/trips/${tripId}/expenses/${expense.id}`, updateData);
+      const response = await api.put(
+        `/api/trips/${tripId}/expenses/${expense.id}`,
+        updateData,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.id).toBe(expense.id);
@@ -210,7 +229,7 @@ describe('Expense API Integration Tests', () => {
         name: 'Breakfast',
         amount: 800, // $8.00
         category: 'food',
-        date: '2023-06-09'
+        date: '2023-06-09',
       });
 
       // Get the trip with participants
@@ -218,10 +237,13 @@ describe('Expense API Integration Tests', () => {
       const participant = tripResponse.body.participants[1]; // Use the second participant
 
       const updateData = {
-        paidById: participant.id
+        paidById: participant.id,
       };
 
-      const response = await api.put(`/api/trips/${tripId}/expenses/${expense.id}`, updateData);
+      const response = await api.put(
+        `/api/trips/${tripId}/expenses/${expense.id}`,
+        updateData,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.paidById).toBe(participant.id);
@@ -233,7 +255,10 @@ describe('Expense API Integration Tests', () => {
         name: 'Updated Name',
       };
 
-      const response = await api.put(`/api/trips/${tripId}/expenses/${nonExistentId}`, updateData);
+      const response = await api.put(
+        `/api/trips/${tripId}/expenses/${nonExistentId}`,
+        updateData,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -244,7 +269,7 @@ describe('Expense API Integration Tests', () => {
         name: 'Snacks',
         amount: 500, // $5.00
         category: 'food',
-        date: '2023-06-07'
+        date: '2023-06-07',
       });
 
       // Only update the name
@@ -252,7 +277,10 @@ describe('Expense API Integration Tests', () => {
         name: 'Healthy Snacks',
       };
 
-      const response = await api.put(`/api/trips/${tripId}/expenses/${expense.id}`, updateData);
+      const response = await api.put(
+        `/api/trips/${tripId}/expenses/${expense.id}`,
+        updateData,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.name).toBe(updateData.name);
@@ -269,20 +297,26 @@ describe('Expense API Integration Tests', () => {
         name: 'Parking',
         amount: 1200, // $12.00
         category: 'transport',
-        date: '2023-06-06'
+        date: '2023-06-06',
       });
 
-      const deleteResponse = await api.delete(`/api/trips/${tripId}/expenses/${expense.id}`);
+      const deleteResponse = await api.delete(
+        `/api/trips/${tripId}/expenses/${expense.id}`,
+      );
       expect(deleteResponse.status).toBe(204);
 
       // Verify the expense is deleted
-      const getResponse = await api.get(`/api/trips/${tripId}/expenses/${expense.id}`);
+      const getResponse = await api.get(
+        `/api/trips/${tripId}/expenses/${expense.id}`,
+      );
       expect(getResponse.status).toBe(404);
     });
 
     it('should return 404 for deleting non-existent expense', async () => {
       const nonExistentId = '00000000-0000-0000-0000-000000000000';
-      const response = await api.delete(`/api/trips/${tripId}/expenses/${nonExistentId}`);
+      const response = await api.delete(
+        `/api/trips/${tripId}/expenses/${nonExistentId}`,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -294,10 +328,13 @@ describe('Expense API Integration Tests', () => {
         name: 'Luxury Hotel',
         amount: 1000000, // $10,000.00
         category: 'accommodation',
-        date: '2023-06-05'
+        date: '2023-06-05',
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, largeExpense);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        largeExpense,
+      );
 
       expect(response.status).toBe(201);
       expect(response.body.amount).toBe(largeExpense.amount);
@@ -308,10 +345,13 @@ describe('Expense API Integration Tests', () => {
         name: 'Refund',
         amount: -1000, // -$10.00
         category: 'other',
-        date: '2023-06-07'
+        date: '2023-06-07',
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, negativeExpense);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        negativeExpense,
+      );
 
       expect(response.status).toBe(400);
     });
@@ -321,10 +361,13 @@ describe('Expense API Integration Tests', () => {
         name: 'Free Item',
         amount: 0,
         category: 'other',
-        date: '2023-06-08'
+        date: '2023-06-08',
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, zeroExpense);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        zeroExpense,
+      );
 
       expect(response.status).toBe(400);
     });
@@ -339,10 +382,13 @@ describe('Expense API Integration Tests', () => {
         name: 'Future Expense',
         amount: 5000,
         category: 'other',
-        date: futureDateString
+        date: futureDateString,
       };
 
-      const response = await api.post(`/api/trips/${tripId}/expenses`, futureExpense);
+      const response = await api.post(
+        `/api/trips/${tripId}/expenses`,
+        futureExpense,
+      );
 
       expect(response.status).toBe(201);
       expect(response.body.date).toBe(futureDateString);

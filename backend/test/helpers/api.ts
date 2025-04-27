@@ -26,22 +26,33 @@ export class TestApi {
     await this.testDatabase.setup();
 
     // Create repositories
-    const destinationRepository = new DestinationRepository(this.testDatabase.database);
+    const destinationRepository = new DestinationRepository(
+      this.testDatabase.database,
+    );
     const tripRepository = new TripRepository(this.testDatabase.database);
     const expenseRepository = new ExpenseRepository(this.testDatabase.database);
     const weatherRepository = new WeatherRepository(ENV.WEATHER_API_KEY);
 
     // Create controllers
     const healthController = new HealthController();
-    const destinationController = new DestinationController(destinationRepository);
-    const tripController = new TripController(tripRepository, destinationRepository, weatherRepository);
-    const expenseController = new ExpenseController(expenseRepository, tripRepository);
+    const destinationController = new DestinationController(
+      destinationRepository,
+    );
+    const tripController = new TripController(
+      tripRepository,
+      destinationRepository,
+      weatherRepository,
+    );
+    const expenseController = new ExpenseController(
+      expenseRepository,
+      tripRepository,
+    );
 
     // Create middlewares
     const idParamMiddleware = new IdParamMiddleware(
       destinationRepository,
       tripRepository,
-      expenseRepository
+      expenseRepository,
     );
 
     // Create routes
@@ -50,7 +61,7 @@ export class TestApi {
       destinationController,
       tripController,
       expenseController,
-      idParamMiddleware
+      idParamMiddleware,
     );
 
     // Create app

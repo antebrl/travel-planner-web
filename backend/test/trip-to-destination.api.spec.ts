@@ -29,11 +29,18 @@ describe('Trip-to-Destination API Integration Tests', () => {
         endDate: '2023-09-05',
       };
 
-      const response = await api.post(`/api/trips/${trip.id}/destinations`, destinationToTrip);
+      const response = await api.post(
+        `/api/trips/${trip.id}/destinations`,
+        destinationToTrip,
+      );
 
       expect(response.status).toBe(201);
       expect(response.body.destinations).toBeDefined();
-      expect(response.body.destinations.some((d: any) => d.destination?.id === destination.id)).toBe(true);
+      expect(
+        response.body.destinations.some(
+          (d: any) => d.destination?.id === destination.id,
+        ),
+      ).toBe(true);
     });
 
     it('should create and add a new destination to a trip', async () => {
@@ -52,7 +59,10 @@ describe('Trip-to-Destination API Integration Tests', () => {
         endDate: '2023-10-07',
       };
 
-      const response = await api.post(`/api/trips/${trip.id}/destinations`, newDestination);
+      const response = await api.post(
+        `/api/trips/${trip.id}/destinations`,
+        newDestination,
+      );
 
       expect(response.status).toBe(201);
       expect(response.body.destinations).toBeDefined();
@@ -86,7 +96,10 @@ describe('Trip-to-Destination API Integration Tests', () => {
         destinationId: destination.id,
       };
 
-      const response = await api.post(`/api/trips/${nonExistentId}/destinations`, destinationToTrip);
+      const response = await api.post(
+        `/api/trips/${nonExistentId}/destinations`,
+        destinationToTrip,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -102,7 +115,10 @@ describe('Trip-to-Destination API Integration Tests', () => {
         destinationId: nonExistentId,
       };
 
-      const response = await api.post(`/api/trips/${trip.id}/destinations`, destinationToTrip);
+      const response = await api.post(
+        `/api/trips/${trip.id}/destinations`,
+        destinationToTrip,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -128,7 +144,9 @@ describe('Trip-to-Destination API Integration Tests', () => {
         endDate: '2023-07-20',
       });
 
-      const response = await api.get(`/api/trips/${trip.id}/destinations/${destination.id}`);
+      const response = await api.get(
+        `/api/trips/${trip.id}/destinations/${destination.id}`,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.destinationId).toBe(destination.id);
@@ -150,7 +168,9 @@ describe('Trip-to-Destination API Integration Tests', () => {
 
       // Don't add the destination to the trip
 
-      const response = await api.get(`/api/trips/${trip.id}/destinations/${destination.id}`);
+      const response = await api.get(
+        `/api/trips/${trip.id}/destinations/${destination.id}`,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -182,7 +202,10 @@ describe('Trip-to-Destination API Integration Tests', () => {
         endDate: '2023-08-10', // Extended stay
       };
 
-      const response = await api.put(`/api/trips/${trip.id}/destinations/${destination.id}`, updateData);
+      const response = await api.put(
+        `/api/trips/${trip.id}/destinations/${destination.id}`,
+        updateData,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.startDate).toBe(updateData.startDate);
@@ -207,7 +230,10 @@ describe('Trip-to-Destination API Integration Tests', () => {
         endDate: '2023-09-05',
       };
 
-      const response = await api.put(`/api/trips/${trip.id}/destinations/${destination.id}`, updateData);
+      const response = await api.put(
+        `/api/trips/${trip.id}/destinations/${destination.id}`,
+        updateData,
+      );
 
       expect(response.status).toBe(404);
     });
@@ -231,12 +257,16 @@ describe('Trip-to-Destination API Integration Tests', () => {
         destinationId: destination.id,
       });
 
-      const response = await api.delete(`/api/trips/${trip.id}/destinations/${destination.id}`);
+      const response = await api.delete(
+        `/api/trips/${trip.id}/destinations/${destination.id}`,
+      );
 
       expect(response.status).toBe(204);
 
       // Verify the destination is removed from the trip
-      const getResponse = await api.get(`/api/trips/${trip.id}/destinations/${destination.id}`);
+      const getResponse = await api.get(
+        `/api/trips/${trip.id}/destinations/${destination.id}`,
+      );
       expect(getResponse.status).toBe(404);
     });
 
@@ -253,12 +283,14 @@ describe('Trip-to-Destination API Integration Tests', () => {
 
       // Don't add the destination to the trip
 
-      const response = await api.delete(`/api/trips/${trip.id}/destinations/${destination.id}`);
+      const response = await api.delete(
+        `/api/trips/${trip.id}/destinations/${destination.id}`,
+      );
 
       expect(response.status).toBe(404);
     });
   });
-  
+
   describe('Filter trips by destination', () => {
     it('should filter trips by destination', async () => {
       // Create a destination
@@ -282,7 +314,9 @@ describe('Trip-to-Destination API Integration Tests', () => {
         endDate: '2023-06-10',
       });
 
-      const response = await api.get(`/api/trips?destinationId=${destination.id}`);
+      const response = await api.get(
+        `/api/trips?destinationId=${destination.id}`,
+      );
 
       expect(response.status).toBe(200);
       expect(response.body.some((t: any) => t.id === trip.id)).toBe(true);

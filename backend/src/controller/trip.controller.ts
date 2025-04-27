@@ -97,11 +97,9 @@ export class TripController {
       participantId,
     );
     if (!existingParticipant) {
-      res
-        .status(404)
-        .json({
-          errors: [`Participant ${participantId} not in trip ${tripId}`],
-        });
+      res.status(404).json({
+        errors: [`Participant ${participantId} not in trip ${tripId}`],
+      });
       return;
     }
 
@@ -122,11 +120,9 @@ export class TripController {
           addDestination.destinationId,
         );
       if (!existingDestination) {
-        res
-          .status(404)
-          .json({
-            errors: [`Destination ${addDestination.destinationId} not found`],
-          });
+        res.status(404).json({
+          errors: [`Destination ${addDestination.destinationId} not found`],
+        });
         return;
       }
 
@@ -136,13 +132,11 @@ export class TripController {
           addDestination.destinationId,
         );
       if (destinationInTrip) {
-        res
-          .status(409)
-          .json({
-            errors: [
-              `Destination ${addDestination.destinationId} already in trip ${tripId}`,
-            ],
-          });
+        res.status(409).json({
+          errors: [
+            `Destination ${addDestination.destinationId} already in trip ${tripId}`,
+          ],
+        });
         return;
       }
 
@@ -169,11 +163,9 @@ export class TripController {
     const destinationInTrip =
       await this.tripRepository.getDestinationInTripById(tripId, destinationId);
     if (!destinationInTrip) {
-      res
-        .status(404)
-        .json({
-          errors: [`Destination ${destinationId} not in trip ${tripId}`],
-        });
+      res.status(404).json({
+        errors: [`Destination ${destinationId} not in trip ${tripId}`],
+      });
       return;
     }
 
@@ -188,11 +180,9 @@ export class TripController {
     const tripContainsDestination =
       await this.tripRepository.getDestinationInTripById(tripId, destinationId);
     if (!tripContainsDestination) {
-      res
-        .status(404)
-        .json({
-          errors: [`Destination ${destinationId} not in trip ${tripId}`],
-        });
+      res.status(404).json({
+        errors: [`Destination ${destinationId} not in trip ${tripId}`],
+      });
       return;
     }
     const updatedDestination =
@@ -211,11 +201,9 @@ export class TripController {
     const tripContainsDestination =
       await this.tripRepository.getDestinationInTripById(tripId, destinationId);
     if (!tripContainsDestination) {
-      res
-        .status(404)
-        .json({
-          errors: [`Destination ${destinationId} not in trip ${tripId}`],
-        });
+      res.status(404).json({
+        errors: [`Destination ${destinationId} not in trip ${tripId}`],
+      });
       return;
     }
 
@@ -232,11 +220,9 @@ export class TripController {
     const destinationInTrip =
       await this.tripRepository.getDestinationInTripById(tripId, destinationId);
     if (!destinationInTrip) {
-      res
-        .status(404)
-        .json({
-          errors: [`Destination ${destinationId} not in trip ${tripId}`],
-        });
+      res.status(404).json({
+        errors: [`Destination ${destinationId} not in trip ${tripId}`],
+      });
       return;
     }
 
@@ -245,13 +231,11 @@ export class TripController {
     const tripEndDate = destinationInTrip.endDate;
 
     if (!tripStartDate || !tripEndDate) {
-      res
-        .status(422)
-        .json({
-          errors: [
-            `startDate or endDate not set for destination ${destinationId}`,
-          ],
-        });
+      res.status(422).json({
+        errors: [
+          `startDate or endDate not set for destination ${destinationId}`,
+        ],
+      });
       return;
     }
 
