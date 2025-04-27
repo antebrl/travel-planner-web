@@ -192,7 +192,7 @@ export class TripController {
       res.status(200).json(weatherData);
     } catch (error) {
       console.error('Error fetching weather data:', error);
-      res.status(500).json({ errors: ['Failed to fetch weather data'] });
+      res.status(503).json({ errors: ['Failed to fetch weather data'] });
     }
   }
 }

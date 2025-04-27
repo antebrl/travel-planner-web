@@ -25,8 +25,10 @@
   <a href="#how-to-use">How To Use</a> •
   <a href="#download">Download</a> •
   <a href="#credits">Credits</a> •
-  <a href="#related">Related</a> •
-  <a href="#api-reference">API Reference</a>
+  <a href="#freestyle-task-1">Freestye Task #1</a> •
+  <a href="#freestyle-task-2">Freestye Task #2</a> •
+  <a href="#api-reference">API Reference</a> •
+  <a href="#testing">Testing</a>
 </p>
 
 ![screenshot](https://raw.githubusercontent.com/amitmerchant1990/electron-markdownify/master/app/img/markdownify.gif)
@@ -50,6 +52,10 @@
   - Write distraction free.
 - Cross platform
   - Windows, macOS and Linux ready.
+
+### Freestye Task #1
+
+### Freestye Task #2
 
 ## Prerequisites
 
@@ -78,6 +84,48 @@ The application backend will be accessible at `http://localhost:3000` and the fr
 > **Note**
 >
 > The `WEATHER_API_KEY` environment variable in [`docker-compose.yml`](docker-compose.yml) is pre-configured with a valid key for testing purposes. This api-key is limited, you should replace this with your actual API key for real-world usage.
+
+## Testing
+
+This project utilizes a comprehensive suite of service-level (black-box) tests to verify the API's behavior and ensure it meets business requirements. These tests interact with the API endpoints externally, simulating real-world usage.
+
+The tests are organized by feature area:
+
+* **Trip Management:**
+    * Core CRUD operations for trips ([`trip.api.spec.ts`](/backend/test/trip.api.spec.ts))
+    * Managing trip participants ([`trip-participant.api.spec.ts`](/backend/test/trip-participant.api.spec.ts))
+    * Managing expenses within trips ([`expense.api.spec.ts`](/backend/test/expense.api.spec.ts))
+    * Associating destinations with trips ([`trip-to-destination.api.spec.ts`](/backend/test/trip-to-destination.api.spec.ts))
+    * Weather forecast integration for destinations (using mocked API) ([`destination-weather.api.spec.ts`](/backend/test/destination-weather.api.spec.ts))
+* **Destination Management:** Core CRUD operations for destinations ([`destination.api.spec.ts`](/backend/test/destination.api.spec.ts))
+* **API Health:** Verifying the health check endpoint ([`health.api.spec.ts`](/backend/test/health.api.spec.ts))
+
+### Test Coverage
+
+We aim for high test coverage to maintain code quality and confidence in changes. Current coverage stands at:
+
+* **Line Coverage:** `94.89%`
+* **Branch Coverage:** `89.79%`
+
+*(Coverage reports can be found in the `coverage/` directory after running the coverage command.)*
+
+### Running Tests
+
+**Prerequisites:**
+* Node.js installed
+* pnpm installed (`npm install -g pnpm`)
+
+**Commands:**
+```bash
+# Install dependencies
+$ pnpm --filter="./backend" install
+
+# Run all tests
+$ pnpm --filter="./backend" test
+
+# Run tests with coverage
+$ pnpm --filter="./backend" test:coverage
+```
 
 ## API Reference
 

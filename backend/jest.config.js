@@ -8,5 +8,5 @@ module.exports = {
   testPathIgnorePatterns: ['<rootDir>/test/helpers/', '/node_modules/', '/dist/'],
   coveragePathIgnorePatterns: ['<rootDir>/test/helpers/'],
   // Increase the default timeout for async operations (like DB setup)
-  testTimeout: 90000,
+  testTimeout: 120000,
 };

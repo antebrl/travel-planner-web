@@ -43,11 +43,13 @@ This is the backend service for the Travel Planner application, built with Node.
 ### Running the Application
 
 Development mode with hot reload:
+
 ```bash
 npm run dev
 ```
 
 Production mode:
+
 ```bash
 npm run build
 npm start
@@ -57,13 +59,13 @@ npm start
 
 ```bash
 # Run all tests
-npm test
+pnpm test
 
 # Run tests with coverage
-npm run test:coverage
+pnpm run test:coverage
 
-# Run tests in watch mode
-npm run test:watch
+# Run tests in watch mode (for development)
+pnpm run test:watch
 ```
 
 ## API Documentation
@@ -71,10 +73,13 @@ npm run test:watch
 Checkout the [API Reference](docs/API-REFERENCE.md) for detailed information on all available endpoints.
 
 ### [Destinations](docs/API-REFERENCE.md#destinations)
+
 Base URL for all destination-related endpoints
+
 ```
 /api/destinations
 ```
+
 - `GET` - Get all destinations (supported filters: `search`)
 - `POST` - Create a new destination
 - `GET /:id` - Get a specific destination by ID
@@ -84,10 +89,13 @@ Base URL for all destination-related endpoints
 ---
 
 ### [Trips](docs/API-REFERENCE.md#trips)
+
 Base URL for all trip-related endpoints
+
 ```
 /api/trips
 ```
+
 - `GET` - Get all trips (supported filters: `search`, `destinationId`, `startDate`, `endDate`)
 - `POST` - Create a new trip
 - `GET /:id` - Get a specific trip by ID (optional: `withRelations`)
@@ -95,16 +103,20 @@ Base URL for all trip-related endpoints
 - `DELETE /:id` - Delete a trip by ID
 
 #### [Trip Participants](docs/API-REFERENCE.md#trip-participants)
+
 ```
 /api/trips/:tripId/participants
 ```
+
 - `POST` - Add a participant to a trip
 - `DELETE /:participantId` - Remove a participant from a trip
 
 #### [Trip Destinations](docs/API-REFERENCE.md#trip-destinations)
+
 ```
 /api/trips/:tripId/destinations
 ```
+
 - `POST` - Add a destination to a trip (existing or new)
 - `GET /:destinationId` - Get destination details within a trip
 - `PUT /:destinationId` - Update dates for a destination in a trip
@@ -112,15 +124,16 @@ Base URL for all trip-related endpoints
 - `GET /:destinationId/weather` - Get weather forecast for trip destination
 
 #### [Trip Expenses](docs/API-REFERENCE.md#trip-expenses)
+
 ```
 /api/trips/:tripId/expenses
 ```
+
 - `GET` - List all expenses for a trip
 - `POST` - Add an expense
 - `GET /:expenseId` - Get a specific expense
 - `PUT /:expenseId` - Update an expense
 - `DELETE /:expenseId` - Delete an expense
-
 
 ## Project Structure
 
@@ -130,7 +143,7 @@ src/
 ├── index.ts              # Application entry point
 ├── config/               # Configuration files
 ├── controller/           # Route controllers
-├── database/            
+├── database/
 │   ├── repository/      # Database repositories
 │   └── schema/          # Database schema definitions
 ├── middleware/           # Express middlewares
@@ -138,22 +151,6 @@ src/
 ├── utils/               # Utility functions
 └── validation/          # Input validation schemas
 ```
-
-## Testing
-
-The project includes both unit and integration tests:
-
-- Integration tests use TestContainers to spin up a temporary PostgreSQL instance
-- Repository tests cover all database operations
-- Controller tests ensure proper request handling and response formatting
-
-## Error Handling
-
-The application includes comprehensive error handling:
-
-- Input validation using Zod
-- HTTP error responses with appropriate status codes
-- Structured error messages for client feedback
 
 ## Contributing
 

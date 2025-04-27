@@ -3,12 +3,7 @@ import request from 'supertest';
 
 import { HealthController } from '../src/controller/health.controller';
 
-/**
- * This test is neither a unit test nor a full integration test.
- * It functions more as a functional or API/endpoint test, as it verifies the endpoint's response
- * without mocking dependencies or combining multiple components but also not using our real system.
- */
-describe('HealthController', () => {
+describe('Health API tests', () => {
   let app: Application;
 
   beforeEach(() => {
