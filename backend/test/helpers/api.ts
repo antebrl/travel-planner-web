@@ -12,6 +12,7 @@ import { TripRepository } from '../../src/database/repository/trip.repository';
 import { ExpenseRepository } from '../../src/database/repository/expense.repository';
 import { WeatherRepository } from '../../src/database/repository/weather.repository';
 import { TestDatabase } from './database';
+import { ENV } from '../../src/config/env.config';
 
 export class TestApi {
   private app!: Application;
@@ -28,7 +29,7 @@ export class TestApi {
     const destinationRepository = new DestinationRepository(this.testDatabase.database);
     const tripRepository = new TripRepository(this.testDatabase.database);
     const expenseRepository = new ExpenseRepository(this.testDatabase.database);
-    const weatherRepository = new WeatherRepository('dummy-api-key');
+    const weatherRepository = new WeatherRepository(ENV.WEATHER_API_KEY);
 
     // Create controllers
     const healthController = new HealthController();
