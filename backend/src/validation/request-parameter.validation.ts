@@ -1,6 +1,47 @@
 import { z } from 'zod';
 import { dateString } from './zod-helpers.validation';
 
+/**
+ * @openapi
+ * components:
+ *   parameters:
+ *     TripId:
+ *       name: tripId
+ *       in: path
+ *       description: The unique identifier of the trip
+ *       required: true
+ *       schema:
+ *         type: string
+ *         format: uuid
+ * 
+ *     DestinationId:
+ *       name: destinationId
+ *       in: path
+ *       description: The unique identifier of the destination
+ *       required: true
+ *       schema:
+ *         type: string
+ *         format: uuid
+ * 
+ *     ParticipantId:
+ *       name: participantId
+ *       in: path
+ *       description: The unique identifier of the participant
+ *       required: true
+ *       schema:
+ *         type: string
+ *         format: uuid
+ * 
+ *     ExpenseId:
+ *       name: expenseId
+ *       in: path
+ *       description: The unique identifier of the expense
+ *       required: true
+ *       schema:
+ *         type: string
+ *         format: uuid
+ */ 
+
 export const withRelationsQuerySchema = z.preprocess(
   (val) => val === 'true' || val === undefined || val === '',
   z.boolean().default(true),

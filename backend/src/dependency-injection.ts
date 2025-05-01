@@ -6,18 +6,24 @@ import { TripController } from './controller/trip.controller';
 import { Database, db } from './database';
 import { DestinationRepository } from './database/repository/destination.repository';
 import { TripRepository } from './database/repository/trip.repository';
-import { Routes } from './routes/routes';
 import { Server } from './server';
 import { IdParamMiddleware } from './middleware/id-param.middleware';
 import { ExpenseRepository } from './database/repository/expense.repository';
 import { ExpenseController } from './controller/expense.controller';
 import { WeatherRepository } from './database/repository/weather.repository';
+import { DestinationRoutes } from './routes/destinations/destinations.routes';
+import { HealthRoutes } from './routes/health/health.routes';
+import { CombinedTripRoutes } from './routes/trips';
 
 export const DI = {} as {
   app: App;
   db: Database;
   server: Server;
-  routes: Routes;
+  routes: {
+    destination: DestinationRoutes;
+    health: HealthRoutes;
+    trip: CombinedTripRoutes;
+  };
   repositories: {
     destination: DestinationRepository;
     trip: TripRepository;
@@ -72,15 +78,13 @@ export function initializeDependencyInjection() {
   };
 
   // Initialize routes
-  DI.routes = new Routes(
-    DI.controllers.health,
-    DI.controllers.destination,
-    DI.controllers.trip,
-    DI.controllers.expense,
-    DI.middlewares.idParamMiddleware,
-  );
+  DI.routes = {
+    destination: new DestinationRoutes(DI.controllers.destination, DI.middlewares.idParamMiddleware),
+    health: new HealthRoutes(DI.controllers.health),
+    trip: new CombinedTripRoutes(DI.controllers.trip, DI.controllers.expense, DI.middlewares.idParamMiddleware),
+  };
 
   // Initialize app
-  DI.app = new App(DI.routes);
+  DI.app = new App(DI.routes.destination, DI.routes.health, DI.routes.trip);
   DI.server = new Server(DI.app, ENV);
 }

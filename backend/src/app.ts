@@ -1,13 +1,20 @@
 import express, { Application } from 'express';
 import helmet from 'helmet';
 
-import { Routes } from './routes/routes';
 import { globalErrorHandler } from './utils/global-error';
+import { DestinationRoutes } from './routes/destinations/destinations.routes';
+import { HealthRoutes } from './routes/health/health.routes';
+import { CombinedTripRoutes } from './routes/trips';
+import { setupSwagger } from './swagger';
 
 export class App {
   private app: Application;
 
-  constructor(private readonly routes: Routes) {
+  constructor(
+    private readonly destinationRoutes: DestinationRoutes,
+    private readonly healthRoutes: HealthRoutes,
+    private readonly combinedTripRoutes: CombinedTripRoutes,
+  ) {
     this.app = express();
     this._registerMiddlewares();
     this._registerRoutes();
@@ -24,8 +31,14 @@ export class App {
     });
   }
 
-  private _registerRoutes() {
-    this.app.use('/api', this.routes.getRouter());
+  private _registerRoutes(): void {
+    // Mount routes
+    this.app.use('/api/health', this.healthRoutes.getRouter());
+    this.app.use('/api/destinations', this.destinationRoutes.getRouter());
+    this.app.use('/api/trips', this.combinedTripRoutes.getRouter());
+
+    // Setup Swagger documentation
+    setupSwagger(this.app);
   }
 
   private _registerErrorHandlers() {

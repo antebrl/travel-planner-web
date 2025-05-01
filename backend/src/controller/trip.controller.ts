@@ -145,6 +145,7 @@ export class TripController {
       // Create new destination
       const newDestination =
         await this.destinationRepository.createDestination(addDestination);
+
       destinationToTrip = {
         destinationId: newDestination.id,
         startDate: addDestination.startDate,

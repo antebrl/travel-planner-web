@@ -1,7 +1,6 @@
 import { Application } from 'express';
 import request from 'supertest';
 import { App } from '../../src/app';
-import { Routes } from '../../src/routes/routes';
 import { HealthController } from '../../src/controller/health.controller';
 import { DestinationController } from '../../src/controller/destination.controller';
 import { TripController } from '../../src/controller/trip.controller';
@@ -17,6 +16,9 @@ import { CreateDestination } from '../../src/validation/body/destination.validat
 import { CreateTrip } from '../../src/validation/body/trip.validation';
 import { AddDestinationToTrip } from '../../src/validation/body/trip-to-destination.validation';
 import { CreateExpense } from '../../src/validation/body/expense.validation';
+import { DestinationRoutes } from '../../src/routes/destinations/destinations.routes';
+import { HealthRoutes } from '../../src/routes/health/health.routes';
+import { CombinedTripRoutes } from '../../src/routes/trips';
 
 export class TestApi {
   private app!: Application;
@@ -60,16 +62,12 @@ export class TestApi {
     );
 
     // Create routes
-    const routes = new Routes(
-      healthController,
-      destinationController,
-      tripController,
-      expenseController,
-      idParamMiddleware,
-    );
+    const destinationRoutes = new DestinationRoutes(destinationController, idParamMiddleware);
+    const healthRoutes = new HealthRoutes(healthController);
+    const combinedTripRoutes = new CombinedTripRoutes(tripController, expenseController, idParamMiddleware);
 
     // Create app
-    const app = new App(routes);
+    const app = new App(destinationRoutes, healthRoutes, combinedTripRoutes);
 
     // Get the Express application instance
     this.app = app['app']; // Access the private app property
