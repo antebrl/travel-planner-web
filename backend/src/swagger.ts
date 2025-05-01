@@ -2,7 +2,7 @@ import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import { Application } from 'express';
 
-const options: swaggerJsdoc.Options = {
+export const options: swaggerJsdoc.Options = {
   definition: {
     openapi: '3.0.0',
     info: {

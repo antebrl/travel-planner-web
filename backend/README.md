@@ -49,14 +49,14 @@ This is the backend service for the Travel Planner application, built with Node.
 Development mode with hot reload:
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Production mode:
 
 ```bash
-npm run build
-npm start
+pnpm run build
+pnpm start
 ```
 
 ### Running Tests
@@ -69,12 +69,16 @@ pnpm test
 pnpm run test:coverage
 ```
 
-## API Documentation
+## API Reference
+You can explore and test the API using the Swagger UI at: http://localhost:3000/api-docs
 
-Checkout the following ressources for detailed information on all available endpoints:
-- [API Reference](backend/docs/API-REFERENCE.md)
-- [Postman Collection](backend/docs/FWE-Travel-Homework.postman_collection.json)
-- [OpenAPI Specification](backend/docs/openapispec.yaml)
+To generate the [openapispec.yml](/docs/openapispec.yml) file, run the following command:
+```bash
+pnpm run generate:api-docs
+```
+This will create or update the OpenAPI specification based on the source code annotations.
+
+A [Postman Collection](/docs/FWE-Travel-Homework.postman_collection.json) is also available for manual testing or importing into Postman.
 
 ### [Destinations](docs/API-REFERENCE.md#destinations)
 

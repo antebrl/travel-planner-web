@@ -14,7 +14,8 @@
     "lint:fix": "eslint . --fix",
     "format:fix": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "db:generate": "drizzle-kit generate --config=src/config/drizzle.config.ts",
-    "db:migrate": "drizzle-kit migrate --config=src/config/drizzle.config.ts"
+    "db:migrate": "drizzle-kit migrate --config=src/config/drizzle.config.ts",
+    "generate:api-docs": "tsc && node dist/docs/generate-docs.js"
   },
   "keywords": [],
   "author": "",
@@ -35,6 +36,7 @@
     "@testcontainers/postgresql": "^10.13.2",
     "@types/express": "^5.0.0",
     "@types/jest": "^29.5.14",
+    "@types/js-yaml": "^4.0.9",
     "@types/pg": "^8.11.10",
     "@types/supertest": "^6.0.2",
     "@types/swagger-jsdoc": "^6.0.4",
@@ -43,6 +45,7 @@
     "eslint": "^9.14.0",
     "eslint-config-prettier": "^9.1.0",
     "globals": "^15.11.0",
+    "js-yaml": "^4.1.0",
     "prettier": "^3.3.3",
     "supertest": "^7.0.0",
     "testcontainers": "^10.13.2",

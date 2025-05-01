@@ -235,7 +235,7 @@ $ pnpm --filter="./backend" install
 $ pnpm --filter="./backend" test
 
 # Run tests with coverage
-$ pnpm --filter="./backend" test:coverage
+$ pnpm --filter="./backend" run test:coverage
 ```
 
 ## Architecture
@@ -246,11 +246,15 @@ The application consists of:
 - **Database**: PostgreSQL
 
 ## API Reference
+You can explore and test the API using the Swagger UI at: http://localhost:3000/api-docs
 
-Checkout the following ressources for detailed information on all available endpoints:
-- [API Reference](backend/docs/API-REFERENCE.md)
-- [Postman Collection](backend/docs/FWE-Travel-Homework.postman_collection.json)
-- [OpenAPI Specification](backend/docs/openapi.yaml)
+To generate the [openapispec.yml](/backend/docs/openapispec.yml) file, run the following command:
+```bash
+pnpm --filter="./backend" run generate:api-docs
+```
+This will create or update the OpenAPI specification based on the source code annotations.
+
+A [Postman Collection](/backend/docs/FWE-Travel-Homework.postman_collection.json) is also available for manual testing or importing into Postman.
 
 ### [Destinations](docs/API-REFERENCE.md#destinations)
 
