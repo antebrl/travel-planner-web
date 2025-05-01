@@ -28,6 +28,13 @@ export class DestinationRoutes {
      *         required: false
      *         schema:
      *           type: string
+     *       - name: withRelations
+     *         in: query
+     *         description: Optional. Include related data (trips). Defaults to true.
+     *         required: false
+     *         schema:
+     *           type: boolean
+     *           default: true
      *     responses:
      *       200:
      *         description: A list of destinations.
@@ -91,6 +98,13 @@ export class DestinationRoutes {
      *     description: Retrieves a specific destination by its unique identifier.
      *     parameters:
      *       - $ref: '#/components/parameters/DestinationId'
+     *       - name: withRelations
+     *         in: query
+     *         description: Optional. Include related data (trips). Defaults to true.
+     *         required: false
+     *         schema:
+     *           type: boolean
+     *           default: true
      *     responses:
      *       200:
      *         description: Specific destination details.

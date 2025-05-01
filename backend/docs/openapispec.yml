@@ -52,6 +52,13 @@ paths:
           required: false
           schema:
             type: string
+        - name: withRelations
+          in: query
+          description: Optional. Include related data (trips). Defaults to true.
+          required: false
+          schema:
+            type: boolean
+            default: true
       responses:
         '200':
           description: A list of destinations.
@@ -94,6 +101,13 @@ paths:
       description: Retrieves a specific destination by its unique identifier.
       parameters:
         - $ref: '#/components/parameters/DestinationId'
+        - name: withRelations
+          in: query
+          description: Optional. Include related data (trips). Defaults to true.
+          required: false
+          schema:
+            type: boolean
+            default: true
       responses:
         '200':
           description: Specific destination details.
@@ -542,6 +556,15 @@ paths:
       description: Retrieves a specific trip by its ID.
       parameters:
         - $ref: '#/components/parameters/TripId'
+        - name: withRelations
+          in: query
+          description: >-
+            Optional. Include related data (destinations, participants,
+            expenses). Defaults to true.
+          required: false
+          schema:
+            type: boolean
+            default: true
       responses:
         '200':
           description: Specific trip details.

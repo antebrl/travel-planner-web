@@ -6,6 +6,7 @@ import {
 } from '../validation/body/destination.validation';
 import {
   searchQuerySchema,
+  withRelationsQuerySchema,
 } from '../validation/request-parameter.validation';
 
 export class DestinationController {
@@ -13,17 +14,23 @@ export class DestinationController {
 
   async getDestinations(req: Request, res: Response): Promise<void> {
     const search = searchQuerySchema.parse(req.query.search);
+    const withRelations = withRelationsQuerySchema.parse(
+      req.query.withRelations,
+    );
 
     const destinations =
-      await this.destinationRepository.getDestinations(search);
+      await this.destinationRepository.getDestinations(search, withRelations);
     res.send(destinations);
   }
 
   async getDestinationById(req: Request, res: Response): Promise<void> {
     const destinationId = req.params.destinationId;
+    const withRelations = withRelationsQuerySchema.parse(
+      req.query.withRelations,
+    );
 
     const destination =
-      await this.destinationRepository.getDestinationById(destinationId);
+      await this.destinationRepository.getDestinationById(destinationId, withRelations);
     res.send(destination);
   }
 

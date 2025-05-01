@@ -9,17 +9,45 @@ import {
 export class DestinationRepository {
   constructor(private readonly database: Database) {}
 
-  async getDestinations(searchTerm?: string) {
+  async getDestinations(searchTerm?: string, includeRelations: boolean = true) {
     return this.database.query.destination.findMany({
       where: searchTerm
         ? ilike(destination.name, `%${searchTerm}%`)
         : undefined,
+      with: includeRelations
+        ? {
+          trips: {
+            columns: {
+              //Ignore duplicate fields
+              tripId: false,
+              destinationId: false,
+            },
+            with: {
+              trip: true,
+            },
+          },
+        }
+        : undefined,
     });
   }
 
-  async getDestinationById(id: string) {
+  async getDestinationById(id: string, includeRelations: boolean = true) {
     return this.database.query.destination.findFirst({
       where: eq(destination.id, id),
+      with: includeRelations
+        ? {
+          trips: {
+            columns: {
+              //Ignore duplicate fields
+              tripId: false,
+              destinationId: false,
+            },
+            with: {
+              trip: true,
+            },
+          },
+        }
+        : undefined,
     });
   }
 

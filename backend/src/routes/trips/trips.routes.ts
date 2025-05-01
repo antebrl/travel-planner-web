@@ -114,6 +114,13 @@ export class TripsRoutes {
      *     description: Retrieves a specific trip by its ID.
      *     parameters:
      *       - $ref: '#/components/parameters/TripId'
+     *       - name: withRelations
+     *         in: query
+     *         description: Optional. Include related data (destinations, participants, expenses). Defaults to true.
+     *         required: false
+     *         schema:
+     *           type: boolean
+     *           default: true
      *     responses:
      *       200:
      *         description: Specific trip details.
