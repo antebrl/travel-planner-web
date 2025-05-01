@@ -71,7 +71,10 @@ pnpm run test:coverage
 
 ## API Documentation
 
-Checkout the [API Reference](docs/API-REFERENCE.md) for detailed information on all available endpoints.
+Checkout the following ressources for detailed information on all available endpoints:
+- [API Reference](backend/docs/API-REFERENCE.md)
+- [Postman Collection](backend/docs/FWE-Travel-Homework.postman_collection.json)
+- [OpenAPI Specification](backend/docs/openapi.yaml)
 
 ### [Destinations](docs/API-REFERENCE.md#destinations)
 
