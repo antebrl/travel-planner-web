@@ -13,6 +13,10 @@ This is the backend service for the Travel Planner application, built with Node.
 
 ## Getting Started
 
+> **Note**: It is preferred to run the project using the [docker-compose](../docker-compose.yml) file, which will set up the database and run the application (frontend + backend) in a containerized environment.
+>
+> This guide will also cover running the application locally without Docker.
+
 ### Prerequisites
 
 - Node.js (v18 or higher)
@@ -33,7 +37,7 @@ This is the backend service for the Travel Planner application, built with Node.
 
 ### Database Setup
 
-1. Create a PostgreSQL database
+1. Run the PostgreSQL database container of the docker-compose file
 2. Update the `DATABASE_URL` in your `.env` file
 3. Run migrations:
    ```bash
@@ -63,9 +67,6 @@ pnpm test
 
 # Run tests with coverage
 pnpm run test:coverage
-
-# Run tests in watch mode (for development)
-pnpm run test:watch
 ```
 
 ## API Documentation
@@ -151,15 +152,3 @@ src/
 ├── utils/               # Utility functions
 └── validation/          # Input validation schemas
 ```
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
-
-## License
-
-This project is licensed under the ISC License.

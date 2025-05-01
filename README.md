@@ -1,70 +1,39 @@
 <h1 align="center">
   <br>
-  Markdownify
+  Travel App Homework
   <br>
 </h1>
 
-<h4 align="center">A minimal Markdown Editor desktop app built on top of.</h4>
-
-<p align="center">
-  <a href="https://badge.fury.io/js/electron-markdownify">
-    <img src="https://badge.fury.io/js/electron-markdownify.svg"
-         alt="Gitter">
-  </a>
-  <a href="https://gitter.im/amitmerchant1990/electron-markdownify"><img src="https://badges.gitter.im/amitmerchant1990/electron-markdownify.svg"></a>
-  <a href="https://saythanks.io/to/bullredeyes@gmail.com">
-      <img src="https://img.shields.io/badge/SayThanks.io-%E2%98%BC-1EAEDB.svg">
-  </a>
-  <a href="https://www.paypal.me/AmitMerchant">
-    <img src="https://img.shields.io/badge/$-donate-ff69b4.svg?maxAge=2592000&amp;style=flat">
-  </a>
-</p>
+<h4 align="center">A comprehensive web application for planning and managing trips, complete with expense tracking and weather forecasting.</h4>
 
 <p align="center">
   <a href="#key-features">Key Features</a> •
-  <a href="#how-to-use">How To Use</a> •
-  <a href="#download">Download</a> •
-  <a href="#credits">Credits</a> •
+  <a href="#how-to-run">How To Run</a> •
   <a href="#freestyle-task-1">Freestye Task #1</a> •
   <a href="#freestyle-task-2">Freestye Task #2</a> •
-  <a href="#api-reference">API Reference</a> •
-  <a href="#testing">Testing</a>
+  <a href="#testing">Testing</a> •
+  <a href="#api-reference">Full API Reference</a>
 </p>
 
 ![screenshot](https://raw.githubusercontent.com/amitmerchant1990/electron-markdownify/master/app/img/markdownify.gif)
 
 ## Key Features
 
-- LivePreview - Make changes, See changes
-  - Instantly see what your Markdown documents look like in HTML as you create them.
-- Sync Scrolling
-  - While you type, LivePreview will automatically scroll to the current location you're editing.
-- GitHub Flavored Markdown
-- Syntax highlighting
-- [KaTeX](https://khan.github.io/KaTeX/) Support
-- Dark/Light mode
-- Toolbar for basic Markdown formatting
-- Supports multiple cursors
-- Save the Markdown preview as PDF
-- Emoji support in preview :tada:
-- App will keep alive in tray for quick usage
-- Full screen mode
-  - Write distraction free.
-- Cross platform
-  - Windows, macOS and Linux ready.
+- **Trip Planning**: Create, manage and search trips with destinations, participants and date ranges
+- **Destination Management**: Store and search destinations with descriptions, images and activities
+- **Expense Tracking**: Track trip expenses by category with participant payment attribution
+- **Weather Forecasting**: Get destination weather forecasts for planned travel dates
 
-### Freestye Task #1
+## How To Run
 
-### Freestye Task #2
-
-## Prerequisites
+### Prerequisites
 
 Before you begin, ensure you have the following installed:
 
 - [Git](https://git-scm.com)
 - [Docker](https://www.docker.com/products/docker-desktop/) (including Docker Compose)
 
-## How To Use
+### Run with docker
 
 From your command line:
 
@@ -85,41 +54,179 @@ The application backend will be accessible at `http://localhost:3000` and the fr
 >
 > The `WEATHER_API_KEY` environment variable in [`docker-compose.yml`](docker-compose.yml) is pre-configured with a valid key for testing purposes. This api-key is limited, you should replace this with your actual API key for real-world usage.
 
+## Freestyle Task #1
+
+The trip management system was extended with expense management functionality. This allows users to track expenses associated with their trips, including the ability to add, update, and delete expenses.
+
+### Integration
+
+A new schema ([expense.schema.ts](/backend/src/database/schema/expense.schema.ts)) was created for the expense management functionality. This schema defines the structure of the expense data:
+
+```
+- tripId: string (UUID, required, must be a trip)
+- name: string (required)
+- amount: number (integer, cents, required)
+- category: string (Enum: 'transportation', 'accommodation', 'food', 'activities', 'other', required)
+- date: string (YYYY-MM-DD, optional)
+- paidById: string (UUID, optional, must be a participant in the trip)
+```
+
+A new repository ([expense.repository.ts](/backend/src/database/repository/expense.repository.ts)) was created for the expense management functionality. This repository handles all database operations related to expenses, including creating, updating, deleting, and retrieving expenses.
+The repository is used in the expense controller ([expense.controller.ts](backend/src/controller/expense.controller.ts)) to handle incoming requests and interact with the database.
+
+### API Endpoints
+
+#### Get Expenses for Trip
+
+```http
+  GET /api/trips/:tripId/expenses
+```
+
+| Parameter | Type     | Description                     |
+| :-------- | :------- | :------------------------------ |
+| `tripId`  | `string` | **Required**. UUID of the trip. |
+
+#### Create Expense for Trip
+
+```http
+  POST /api/trips/:tripId/expenses
+```
+
+| Parameter | Type     | Description                     |
+| :-------- | :------- | :------------------------------ |
+| `tripId`  | `string` | **Required**. UUID of the trip. |
+
+**Body:**
+
+```json
+{
+  "name": "string",
+  "amount": "number (integer, cents)",
+  "category": "string (Enum: 'transportation', 'accommodation', 'food', 'activities', 'other')",
+  "date": "string (YYYY-MM-DD, optional)",
+  "paidById": "string (UUID, optional, must be a participant in the trip)"
+}
+```
+
+#### Get Expense by ID
+
+```http
+  GET /api/trips/:tripId/expenses/:expenseId
+```
+
+| Parameter   | Type     | Description                        |
+| :---------- | :------- | :--------------------------------- |
+| `tripId`    | `string` | **Required**. UUID of the trip.    |
+| `expenseId` | `string` | **Required**. UUID of the expense. |
+
+#### Update Expense
+
+```http
+  PUT /api/trips/:tripId/expenses/:expenseId
+```
+
+| Parameter   | Type     | Description                        |
+| :---------- | :------- | :--------------------------------- |
+| `tripId`    | `string` | **Required**. UUID of the trip.    |
+| `expenseId` | `string` | **Required**. UUID of the expense. |
+
+**Body:** (Partial `Create Expense` object)
+
+```json
+{
+  "name": "string (optional)",
+  "amount": "number (integer, cents, optional)",
+  "category": "string (Enum, optional)",
+  "date": "string (YYYY-MM-DD, optional)",
+  "paidById": "string (UUID, optional)"
+}
+```
+
+#### Delete Expense
+
+```http
+  DELETE /api/trips/:tripId/expenses/:expenseId
+```
+
+| Parameter   | Type     | Description                        |
+| :---------- | :------- | :--------------------------------- |
+| `tripId`    | `string` | **Required**. UUID of the trip.    |
+| `expenseId` | `string` | **Required**. UUID of the expense. |
+
+## Freestyle Task #2
+
+- **Weather API**: Integrated a weather API to fetch and display weather information for trip destinations. The API of choice is [VisualCrossing](https://www.visualcrossing.com/) for following reasons:
+  - Long-term weather forecasts (historic stats and forecast) with date selection. Most API providers do not support this.
+  - Free tier includes 1000 tokens a day.
+  - Easy to use and well-documented API.
+
+> **Note**
+>
+> A limited API key is provided in the `docker-compose.yml` file. To avoid exceeding the free tier limit, please do not select large date ranges for your trips.
+
+### Integration
+
+A new repository ([weather.repository.ts](/backend/src/database/repository/weather.repository.ts)) was created for the weather API integration to handle fetching the weather api with `(location, startDate, endDate)` parameters. The repository is used in the trip controller ([trip.controller.ts](backend/src/controller/trip.controller.ts)) to fetch the weather data. The trip controller therefore
+
+1. validates the request
+2. retrieves the start- and end-date and the location (for simplicity, the location is the destination name) of the destination
+3. calls the weather repository to get the weather data
+4. catches potential errors with the weather API and returns the weather data to the client.
+
+### API Endpoints
+
+The weather API is integrated into the trip management system, allowing users to fetch weather data for their trip destinations.
+
+```http
+  GET /api/trips/:tripId/destinations/:destinationId/weather
+```
+
+| Parameter       | Type     | Description                            |
+| :-------------- | :------- | :------------------------------------- |
+| `tripId`        | `string` | **Required**. UUID of the trip.        |
+| `destinationId` | `string` | **Required**. UUID of the destination. |
+
+Returns weather forecast data for the destination during the trip's specified start and end dates for that destination. Requires `startDate` and `endDate` to be set for the destination within the trip.
+
 ## Testing
 
 ### Manual Testing
+
 There is a [`Postman Collection`](/backend/docs/FWE-Travel-Homework.postman_collection.json) for better understanding of the API endpoints and their usage. You can import this collection into Postman to test the API manually.
 
 ### Automated Testing
+
 This project utilizes a comprehensive suite of service-level (black-box) tests to verify the API's behavior and ensure it meets business requirements. These tests interact with the API endpoints externally, simulating real-world usage.
 
 The tests are organized by feature area:
 
-* **Trip Management:**
-    * Core CRUD operations for trips ([`trip.api.spec.ts`](/backend/test/trip.api.spec.ts))
-    * Managing trip participants ([`trip-participant.api.spec.ts`](/backend/test/trip-participant.api.spec.ts))
-    * Managing expenses within trips ([`expense.api.spec.ts`](/backend/test/expense.api.spec.ts))
-    * Associating destinations with trips ([`trip-to-destination.api.spec.ts`](/backend/test/trip-to-destination.api.spec.ts))
-    * Weather forecast integration for destinations (using mocked API) ([`destination-weather.api.spec.ts`](/backend/test/destination-weather.api.spec.ts))
-* **Destination Management:** Core CRUD operations for destinations ([`destination.api.spec.ts`](/backend/test/destination.api.spec.ts))
-* **API Health:** Verifying the health check endpoint ([`health.api.spec.ts`](/backend/test/health.api.spec.ts))
+- **Trip Management:**
+  - Core CRUD operations for trips ([`trip.api.spec.ts`](/backend/test/trip.api.spec.ts))
+  - Managing trip participants ([`trip-participant.api.spec.ts`](/backend/test/trip-participant.api.spec.ts))
+  - Managing expenses within trips ([`expense.api.spec.ts`](/backend/test/expense.api.spec.ts))
+  - Associating destinations with trips ([`trip-to-destination.api.spec.ts`](/backend/test/trip-to-destination.api.spec.ts))
+  - Weather forecast integration for destinations (using mocked API) ([`destination-weather.api.spec.ts`](/backend/test/destination-weather.api.spec.ts))
+- **Destination Management:** Core CRUD operations for destinations ([`destination.api.spec.ts`](/backend/test/destination.api.spec.ts))
+- **API Health:** Verifying the health check endpoint ([`health.api.spec.ts`](/backend/test/health.api.spec.ts))
 
 ### Test Coverage
 
 We aim for high test coverage to maintain code quality and confidence in changes. Current coverage stands at:
 
-* **Line Coverage:** `~94%`
-* **Branch Coverage:** `~89%`
+- **Line Coverage:** `~94%`
+- **Branch Coverage:** `~89%`
 
-*(Coverage reports can be found in the `coverage/` directory after running the coverage command.)*
+_(Coverage reports can be found in the `coverage/` directory after running the coverage command.)_
 
 ### Running Tests
 
 **Prerequisites:**
-* Node.js installed
-* pnpm installed (`npm install -g pnpm`)
+
+- Node.js installed
+- pnpm installed (`npm install -g pnpm`)
 
 **Commands:**
+
 ```bash
 # Install dependencies
 $ pnpm --filter="./backend" install
@@ -131,9 +238,16 @@ $ pnpm --filter="./backend" test
 $ pnpm --filter="./backend" test:coverage
 ```
 
+## Architecture
+The application consists of:
+
+- **Frontend**: React application served with Nginx
+- **Backend**: Node.js API server
+- **Database**: PostgreSQL
+
 ## API Reference
 
-Checkout the [API Reference](docs/API-REFERENCE.md) for detailed information on all available endpoints.
+Checkout the comprehensive [API Reference](docs/API-REFERENCE.md) for detailed information on all available endpoints.
 
 ### [Destinations](docs/API-REFERENCE.md#destinations)
 
