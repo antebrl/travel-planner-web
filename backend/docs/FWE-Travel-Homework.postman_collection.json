@@ -438,7 +438,27 @@
 					"response": []
 				},
 				{
-					"name": "Get destination in trip",
+					"name": "Get destinations of trip",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{HOST}}/api/trips/{{tripId}}/destinations",
+							"host": [
+								"{{HOST}}"
+							],
+							"path": [
+								"api",
+								"trips",
+								"{{tripId}}",
+								"destinations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get destination in trip by id",
 					"request": {
 						"method": "GET",
 						"header": [],

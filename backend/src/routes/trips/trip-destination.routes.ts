@@ -52,6 +52,34 @@ export class TripDestinationRoutes {
 
     /**
      * @openapi
+     * /trips/{tripId}/destinations:
+     *   get:
+     *     tags: [Trip Destinations]
+     *     summary: Get all destinations of a trip
+     *     description: Retrieves all destinations associated with a specific trip.
+     *     parameters:
+     *       - $ref: '#/components/parameters/TripId'
+     *     responses:
+     *       200:
+     *         description: List of destinations in the trip.
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: array
+     *               items:
+     *                 $ref: '#/components/schemas/DestinationInTrip'
+     *       404:
+     *         $ref: '#/components/responses/NotFound'
+     *       500:
+     *         $ref: '#/components/responses/InternalServerError'
+     */
+    this.router.get(
+      '/',
+      this.tripController.getDestinationsInTrip.bind(this.tripController),
+    );
+
+    /**
+     * @openapi
      * /trips/{tripId}/destinations/{destinationId}:
      *   get:
      *     tags: [Trip Destinations]

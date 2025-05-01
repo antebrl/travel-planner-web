@@ -256,7 +256,7 @@ This will create or update the OpenAPI specification based on the source code an
 
 A [Postman Collection](/backend/docs/FWE-Travel-Homework.postman_collection.json) is also available for manual testing or importing into Postman.
 
-### [Destinations](docs/API-REFERENCE.md#destinations)
+### Destinations
 
 Base URL for all destination-related endpoints
 
@@ -272,7 +272,7 @@ Base URL for all destination-related endpoints
 
 ---
 
-### [Trips](docs/API-REFERENCE.md#trips)
+### Trips
 
 Base URL for all trip-related endpoints
 
@@ -286,7 +286,7 @@ Base URL for all trip-related endpoints
 - `PUT /:id` - Update a trip by ID
 - `DELETE /:id` - Delete a trip by ID
 
-#### [Trip Participants](docs/API-REFERENCE.md#trip-participants)
+#### Trip Participants
 
 ```
 /api/trips/:tripId/participants
@@ -295,19 +295,20 @@ Base URL for all trip-related endpoints
 - `POST` - Add a participant to a trip
 - `DELETE /:participantId` - Remove a participant from a trip
 
-#### [Trip Destinations](docs/API-REFERENCE.md#trip-destinations)
+#### Trip Destinations
 
 ```
 /api/trips/:tripId/destinations
 ```
 
 - `POST` - Add a destination to a trip (existing or new)
+- `GET` - Get all destinations of a trip
 - `GET /:destinationId` - Get destination details within a trip
 - `PUT /:destinationId` - Update dates for a destination in a trip
 - `DELETE /:destinationId` - Remove a destination from a trip
 - `GET /:destinationId/weather` - Get weather forecast for trip destination
 
-#### [Trip Expenses](docs/API-REFERENCE.md#trip-expenses)
+#### Trip Expenses
 
 ```
 /api/trips/:tripId/expenses

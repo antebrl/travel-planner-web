@@ -21,7 +21,7 @@ import {
 } from '../../validation/body/trip-to-destination.validation';
 
 export class TripRepository {
-  constructor(private readonly database: Database) {}
+  constructor(private readonly database: Database) { }
 
   async queryTrips(options: TripQuery) {
     const whereConditions: SQL[] = [];
@@ -53,23 +53,23 @@ export class TripRepository {
       where: whereConditions.length > 0 ? and(...whereConditions) : undefined,
       with: options.withRelations
         ? {
-            destinations: {
-              columns: {
-                //Ignore duplicate fields
-                tripId: false,
-                destinationId: false,
-              },
-              with: {
-                destination: true,
-              },
+          destinations: {
+            columns: {
+              //Ignore duplicate fields
+              tripId: false,
+              destinationId: false,
             },
-            participants: {
-              columns: {
-                //Ignore duplicate fields
-                tripId: false,
-              },
+            with: {
+              destination: true,
             },
-          }
+          },
+          participants: {
+            columns: {
+              //Ignore duplicate fields
+              tripId: false,
+            },
+          },
+        }
         : undefined,
       orderBy: [desc(trip.startDate)],
     });
@@ -80,23 +80,23 @@ export class TripRepository {
       where: eq(trip.id, id),
       with: includeRelations
         ? {
-            destinations: {
-              columns: {
-                //Ignore duplicate fields
-                tripId: false,
-                destinationId: false,
-              },
-              with: {
-                destination: true,
-              },
+          destinations: {
+            columns: {
+              //Ignore duplicate fields
+              tripId: false,
+              destinationId: false,
             },
-            participants: {
-              columns: {
-                //Ignore duplicate fields
-                tripId: false,
-              },
+            with: {
+              destination: true,
             },
-          }
+          },
+          participants: {
+            columns: {
+              //Ignore duplicate fields
+              tripId: false,
+            },
+          },
+        }
         : undefined,
     });
   }
@@ -205,5 +205,14 @@ export class TripRepository {
           eq(tripsToDestinations.destinationId, destinationId),
         ),
       );
+  }
+
+  async getDestinationsInTrip(tripId: string) {
+    return this.database.query.tripsToDestinations.findMany({
+      where: eq(tripsToDestinations.tripId, tripId),
+      with: {
+        destination: true,
+      },
+    });
   }
 }

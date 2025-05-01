@@ -53,6 +53,27 @@ export class IdParamMiddleware {
     next();
   };
 
+  checkDestinationInTrip = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    const destinationId = idParamSchema.parse(req.params.destinationId);
+    const tripId = idParamSchema.parse(req.params.tripId);
+
+    // Check if the destination with the given ID exists in the trip
+    const tripContainsDestination =
+      await this.tripRepository.getDestinationInTripById(tripId, destinationId);
+    if (!tripContainsDestination) {
+      res.status(404).json({
+        errors: [`Destination ${destinationId} not in trip ${tripId}`],
+      });
+      return;
+    }
+
+    next();
+  };
+
   checkExpenseId = async (
     req: Request,
     res: Response,

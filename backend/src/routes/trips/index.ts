@@ -33,7 +33,7 @@ export class CombinedTripRoutes {
     );
     this.router.use(
       '/:tripId/destinations/:destinationId',
-      this.idParamMiddleware.checkDestinationId,
+      this.idParamMiddleware.checkDestinationInTrip,
     );
     this.router.use(
       '/:tripId/expenses/:expenseId',

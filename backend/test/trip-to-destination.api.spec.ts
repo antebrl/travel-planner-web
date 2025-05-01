@@ -328,4 +328,66 @@ describe('Trip-to-Destination API Integration Tests', () => {
       );
     });
   });
+
+  describe('GET /api/trips/:tripId/destinations', () => {
+    it('should get all destinations of a trip', async () => {
+      // Create a trip
+      const trip = await api.createTrip({
+        name: 'European Tour',
+        description: 'Visiting multiple cities',
+      });
+
+      // Create and add multiple destinations to the trip
+      const destinations = await Promise.all([
+        api.createDestination({
+          name: 'Paris',
+          description: 'City of Love',
+        }),
+        api.createDestination({
+          name: 'Rome',
+          description: 'Eternal City',
+        }),
+      ]);
+
+      // Add destinations to trip
+      await Promise.all(
+        destinations.map((destination) =>
+          api.addDestinationToTrip(trip.id, {
+            destinationId: destination.id,
+            startDate: '2023-09-01',
+            endDate: '2023-09-05',
+          }),
+        ),
+      );
+
+      const response = await api.get(`/api/trips/${trip.id}/destinations`);
+
+      expect(response.status).toBe(200);
+      expect(response.body).toHaveLength(2);
+      expect(
+        response.body.every((d: any) =>
+          destinations.some((dest) => dest.id === d.destinationId),
+        ),
+      ).toBe(true);
+    });
+
+    it('should return empty array for trip with no destinations', async () => {
+      const trip = await api.createTrip({
+        name: 'Empty Trip',
+        description: 'No destinations yet',
+      });
+
+      const response = await api.get(`/api/trips/${trip.id}/destinations`);
+
+      expect(response.status).toBe(200);
+      expect(response.body).toHaveLength(0);
+    });
+
+    it('should return 404 for non-existent trip', async () => {
+      const nonExistentId = '00000000-0000-0000-0000-000000000000';
+      const response = await api.get(`/api/trips/${nonExistentId}/destinations`);
+
+      expect(response.status).toBe(404);
+    });
+  });
 });

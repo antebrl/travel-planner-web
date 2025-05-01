@@ -25,7 +25,7 @@ export class TripController {
     private readonly tripRepository: TripRepository,
     private readonly destinationRepository: DestinationRepository,
     private readonly weatherRepository: WeatherRepository,
-  ) {}
+  ) { }
 
   async getTrips(req: Request, res: Response): Promise<void> {
     const tripQuery: TripQuery = getTripsSchema.parse(req.query);
@@ -163,12 +163,6 @@ export class TripController {
 
     const destinationInTrip =
       await this.tripRepository.getDestinationInTripById(tripId, destinationId);
-    if (!destinationInTrip) {
-      res.status(404).json({
-        errors: [`Destination ${destinationId} not in trip ${tripId}`],
-      });
-      return;
-    }
 
     res.status(200).send(destinationInTrip);
   }
@@ -178,14 +172,6 @@ export class TripController {
     const destinationId = req.params.destinationId;
     const destinationInTrip = destinationInTripSchema.parse(req.body);
 
-    const tripContainsDestination =
-      await this.tripRepository.getDestinationInTripById(tripId, destinationId);
-    if (!tripContainsDestination) {
-      res.status(404).json({
-        errors: [`Destination ${destinationId} not in trip ${tripId}`],
-      });
-      return;
-    }
     const updatedDestination =
       await this.tripRepository.updateDestinationInTrip(
         tripId,
@@ -199,17 +185,15 @@ export class TripController {
     const tripId = req.params.tripId;
     const destinationId = req.params.destinationId;
 
-    const tripContainsDestination =
-      await this.tripRepository.getDestinationInTripById(tripId, destinationId);
-    if (!tripContainsDestination) {
-      res.status(404).json({
-        errors: [`Destination ${destinationId} not in trip ${tripId}`],
-      });
-      return;
-    }
-
     await this.tripRepository.removeDestinationFromTrip(tripId, destinationId);
     res.status(204).send();
+  }
+
+  async getDestinationsInTrip(req: Request, res: Response): Promise<void> {
+    const tripId = req.params.tripId;
+
+    const destinations = await this.tripRepository.getDestinationsInTrip(tripId);
+    res.status(200).send(destinations);
   }
 
   async getWeatherForDestinationInTrip(
@@ -220,16 +204,10 @@ export class TripController {
 
     const destinationInTrip =
       await this.tripRepository.getDestinationInTripById(tripId, destinationId);
-    if (!destinationInTrip) {
-      res.status(404).json({
-        errors: [`Destination ${destinationId} not in trip ${tripId}`],
-      });
-      return;
-    }
 
-    const locationName = destinationInTrip.destination.name;
-    const tripStartDate = destinationInTrip.startDate;
-    const tripEndDate = destinationInTrip.endDate;
+    const locationName = destinationInTrip!.destination.name;
+    const tripStartDate = destinationInTrip!.startDate;
+    const tripEndDate = destinationInTrip!.endDate;
 
     if (!tripStartDate || !tripEndDate) {
       res.status(422).json({
