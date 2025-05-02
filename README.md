@@ -1,6 +1,6 @@
 <h1 align="center">
   <br>
-  Travel App Homework
+  Travel Planner
   <br>
 </h1>
 

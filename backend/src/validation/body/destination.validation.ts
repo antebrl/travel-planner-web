@@ -66,6 +66,11 @@ import { destination } from '../../database/schema/destination.schema';
  *               format: uuid
  *               description: Unique identifier for the destination.
  *               example: 'a1b2c3d4-e5f6-7890-1234-567890abcdef'
+ *             trips:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/TripDestination'
+ *               description: List of trips linked to the trip (present if withRelations=true).
  *           required:
  *             - id
  *             - name

@@ -1,6 +1,4 @@
 import { Moon, Sun, Monitor } from "lucide-react";
-import { useAuth } from "@/providers/AuthProvider";
-import { useNavigate } from "react-router-dom";
 import { useColorMode } from "@/providers/ColorModeProvider";
 import { Button } from "@/components/ui/button";
 
@@ -35,49 +33,16 @@ const ColorModeToggle = () => {
   );
 };
 
-const LoginButton = () => {
-  const navigate = useNavigate();
-  const navigateToLogin = () => {
-    navigate("/auth/login");
-  };
-  const {
-    isLoggedIn,
-    actions: { logout },
-  } = useAuth();
-
-  if (isLoggedIn) {
-    return (
-      <Button
-        onClick={() => {
-          logout();
-        }}
-      >
-        Logout
-      </Button>
-    );
-  }
-  return (
-    <Button
-      onClick={() => {
-        navigateToLogin();
-      }}
-    >
-      Login
-    </Button>
-  );
-};
-
 export const BaseLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <header className="p-4 bg-accent flex items-center">
         <a href="/" className="text-xl font-bold">
-          FWE SS25
+          Travel Planner
         </a>
         <div className="flex-1"></div>
 
         <div className="flex gap-4 items-center">
-          <LoginButton />
           <ColorModeToggle />
         </div>
       </header>

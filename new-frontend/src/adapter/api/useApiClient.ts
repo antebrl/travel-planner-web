@@ -1,21 +1,19 @@
-import { useAuth } from "../../providers/AuthProvider.tsx";
 import axios from "axios";
-import { Configuration, DefaultApi } from "./__generated";
+import { Configuration, TripsApi, DestinationsApi, TripExpensesApi, TripParticipantsApi, TripDestinationsApi } from "./__generated";
 import { useMemo } from "react";
 
 export function useApiClient() {
-  const { accessToken } = useAuth();
-
-  const memoizedInstance = useMemo(() => {
+  return useMemo(() => {
     const basePath = "/api";
-    const authHeaders: Record<string, string> = accessToken
-      ? { Authorization: `${accessToken}` }
-      : {};
-    const axiosInstance = axios.create({
-      headers: authHeaders,
-    });
+    const axiosInstance = axios.create();
     const config = new Configuration({ basePath });
-    return new DefaultApi(config, basePath, axiosInstance);
-  }, [accessToken]);
-  return memoizedInstance;
+
+    return {
+      trips: new TripsApi(config, basePath, axiosInstance),
+      destinations: new DestinationsApi(config, basePath, axiosInstance),
+      expenses: new TripExpensesApi(config, basePath, axiosInstance),
+      participants: new TripParticipantsApi(config, basePath, axiosInstance),
+      tripDestinations: new TripDestinationsApi(config, basePath, axiosInstance),
+    };
+  }, []);
 }

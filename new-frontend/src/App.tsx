@@ -1,26 +1,28 @@
 import { BrowserRouter as Router } from "react-router-dom";
-import { AuthProvider } from "./providers/AuthProvider";
 import { ColorMode, ColorModeProvider } from "./providers/ColorModeProvider";
 import { AppRoutes } from "./AppRoutes";
 import { useLocalStorage } from "./hooks/useLocalStorage";
+import {
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query'
+
+const queryClient = new QueryClient()
 
 function App() {
   const [colorMode, setColorMode] = useLocalStorage<ColorMode>(
     "colorMode",
     "system"
   );
-  const [accessToken, setAccessToken] = useLocalStorage<string | null>(
-    "accessToken",
-    null
-  );
+
   return (
-    <Router>
-      <ColorModeProvider colorMode={colorMode} setColorMode={setColorMode}>
-        <AuthProvider accessToken={accessToken} setAccessToken={setAccessToken}>
+    <QueryClientProvider client={queryClient}>
+      <Router>
+        <ColorModeProvider colorMode={colorMode} setColorMode={setColorMode}>
           <AppRoutes />
-        </AuthProvider>
-      </ColorModeProvider>
-    </Router>
+        </ColorModeProvider>
+      </Router>
+    </QueryClientProvider>
   );
 }
 

@@ -67,7 +67,7 @@ export class TripDestinationRoutes {
      *             schema:
      *               type: array
      *               items:
-     *                 $ref: '#/components/schemas/DestinationInTrip'
+     *                 $ref: '#/components/schemas/TripDestination'
      *       404:
      *         $ref: '#/components/responses/NotFound'
      *       500:
