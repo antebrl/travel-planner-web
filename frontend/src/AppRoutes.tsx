@@ -1,72 +1,17 @@
-import { HomePage } from './pages/home/HomePage.tsx';
-import { LoginPage } from './pages/LoginPage.tsx';
-import {
-  Navigate,
-  Route,
-  RouteProps,
-  Routes,
-  useLocation,
-} from 'react-router-dom';
-import React from 'react';
-import { RegisterPage } from './pages/RegisterPage.tsx';
-import { useAuth } from './providers/AuthProvider.tsx';
-
-export type RouteConfig = RouteProps & {
-  /**
-   * Required route path.   * E.g. /home
-   * */
-  path: string;
-  /**
-   * Specify a private route if the route
-   * * should only be accessible for authenticated users
-   * */
-  isPrivate?: boolean;
-};
-export const routes: RouteConfig[] = [
-  {
-    isPrivate: true,
-    path: '/',
-    element: <Navigate to="/home" replace />,
-    index: true,
-  },
-  {
-    isPrivate: true,
-    path: '/home',
-    element: <HomePage />,
-  },
-  {
-    path: '/auth/login',
-    element: <LoginPage />,
-  },
-
-  {
-    path: '/auth/register',
-    element: <RegisterPage />,
-  },
-];
-
-const renderRouteMap = ({ isPrivate, element, ...restRoute }: RouteConfig) => {
-  const authRequiredElement = isPrivate ? (
-    <AuthRequired>{element}</AuthRequired>
-  ) : (
-    element
-  );
-  return (
-    <Route key={restRoute.path} {...restRoute} element={authRequiredElement} />
-  );
-};
+import { Route, Routes } from "react-router-dom";
+import { TripsPage } from "@/pages/trips/TripsPage";
+import { TripDetailsPage } from "@/pages/trips/TripDetailsPage";
+import { DestinationsPage } from "@/pages/destinations/DestinationsPage";
+import { DestinationDetailsPage } from "@/pages/destinations/DestinationDetailsPage";
 
 export const AppRoutes = () => {
-  return <Routes>{routes.map(renderRouteMap)}</Routes>;
-};
-
-const AuthRequired = ({ children }: { children: React.ReactNode }) => {
-  const { isLoggedIn } = useAuth();
-  const loginPage = '/auth/login';
-  const { pathname, search } = useLocation();
-
-  if (!isLoggedIn) {
-    return <Navigate to={`${loginPage}?redirect=${pathname}${search}`} />;
-  }
-  return <>{children}</>;
+  return (
+    <Routes>
+      <Route path="/" element={<TripsPage />} />
+      <Route path="/trips" element={<TripsPage />} />
+      <Route path="/trips/:tripId" element={<TripDetailsPage />} />
+      <Route path="/destinations" element={<DestinationsPage />} />
+      <Route path="/destinations/:destinationId" element={<DestinationDetailsPage />} />
+    </Routes>
+  );
 };
