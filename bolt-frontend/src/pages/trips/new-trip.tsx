@@ -1,24 +1,39 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useTrip } from "@/context/trip-context";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Calendar } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
-import { z } from "zod";
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { useCreateTrip } from '@/adapter/api/useTrips';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowLeft, Calendar } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { Link, useNavigate } from 'react-router-dom';
+import { z } from 'zod';
 
 const tripSchema = z.object({
-  name: z.string().min(3, "Name must be at least 3 characters"),
-  description: z.string().min(10, "Description must be at least 10 characters"),
-  image: z.string().url("Must be a valid URL"),
+  name: z.string().min(3, 'Name must be at least 3 characters'),
+  description: z.string().min(10, 'Description must be at least 10 characters'),
+  imageUrl: z.string().url('Must be a valid URL'),
   startDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
-    message: "Must be a valid date",
+    message: 'Must be a valid date',
   }),
   endDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
-    message: "Must be a valid date",
+    message: 'Must be a valid date',
   }),
   participants: z.string(),
   budget: z.string().transform((val) => Number(val)),
@@ -27,42 +42,56 @@ const tripSchema = z.object({
 type TripFormValues = z.infer<typeof tripSchema>;
 
 const NewTrip = () => {
-  const { addTrip } = useTrip();
+  const { mutateAsync: createTrip } = useCreateTrip();
   const navigate = useNavigate();
+  const { toast } = useToast();
 
   const form = useForm<TripFormValues>({
     resolver: zodResolver(tripSchema),
     defaultValues: {
-      name: "",
-      description: "",
-      image: "",
-      startDate: "",
-      endDate: "",
-      participants: "",
-      budget: "",
+      name: '',
+      description: '',
+      imageUrl: '',
+      startDate: '',
+      endDate: '',
+      participants: '',
+      budget: undefined,
     },
   });
 
-  const onSubmit = (data: TripFormValues) => {
-    const participants = data.participants
-      .split(",")
-      .map((name) => name.trim())
-      .filter((name) => name !== "");
+  const onSubmit = async (data: TripFormValues) => {
+    try {
+      const participants = data.participants
+        .split(',')
+        .map((name) => name.trim())
+        .filter((name) => name !== '')
+        .map((name) => ({ name }));
 
-    addTrip({
-      name: data.name,
-      description: data.description,
-      image: data.image,
-      dateRange: {
+      await createTrip({
+        name: data.name,
+        description: data.description,
+        imageUrl: data.imageUrl,
         startDate: data.startDate,
         endDate: data.endDate,
-      },
-      destinationIds: [],
-      participants,
-      budget: data.budget,
-    });
+        participants,
+        budget: data.budget,
+      });
 
-    navigate("/trips");
+      toast({
+        title: 'Success',
+        description: 'Trip created successfully!',
+      });
+
+      navigate('/trips');
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'An unexpected error occurred';
+      toast({
+        title: 'Error',
+        description: message,
+        variant: 'destructive',
+      });
+    }
   };
 
   return (
@@ -126,7 +155,7 @@ const NewTrip = () => {
 
               <FormField
                 control={form.control}
-                name="image"
+                name="imageUrl"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Cover Image URL</FormLabel>
@@ -187,10 +216,7 @@ const NewTrip = () => {
                   <FormItem>
                     <FormLabel>Participants</FormLabel>
                     <FormControl>
-                      <Input
-                        placeholder="John, Jane, Alex"
-                        {...field}
-                      />
+                      <Input placeholder="John, Jane, Alex" {...field} />
                     </FormControl>
                     <FormDescription>
                       Enter names separated by commas
@@ -207,11 +233,7 @@ const NewTrip = () => {
                   <FormItem>
                     <FormLabel>Budget ($)</FormLabel>
                     <FormControl>
-                      <Input
-                        type="number"
-                        placeholder="5000"
-                        {...field}
-                      />
+                      <Input type="number" placeholder="5000" {...field} />
                     </FormControl>
                     <FormDescription>
                       Estimated total budget for the trip

@@ -1,19 +1,34 @@
-import axios from "axios";
-import { Configuration, TripsApi, DestinationsApi, TripExpensesApi, TripParticipantsApi, TripDestinationsApi } from "./__generated";
-import { useMemo } from "react";
+import axios from 'axios';
+import { useMemo } from 'react';
+import {
+  Configuration,
+  TripsApi,
+  DestinationsApi,
+  TripExpensesApi,
+  TripParticipantsApi,
+  TripDestinationsApi,
+  HealthApi,
+} from './__generated';
+import { API_BASE_URL } from './config';
 
-export function useApiClient() {
+/**
+ * Custom hook to get instances of all the API clients
+ */
+export const useApiClient = () => {
   return useMemo(() => {
-    const basePath = "/api";
-    const axiosInstance = axios.create();
-    const config = new Configuration({ basePath });
+    // Create configuration with base path
+    const config = new Configuration({
+      basePath: API_BASE_URL,
+    });
 
+    // Create API client instances
     return {
-      trips: new TripsApi(config, basePath, axiosInstance),
-      destinations: new DestinationsApi(config, basePath, axiosInstance),
-      expenses: new TripExpensesApi(config, basePath, axiosInstance),
-      participants: new TripParticipantsApi(config, basePath, axiosInstance),
-      tripDestinations: new TripDestinationsApi(config, basePath, axiosInstance),
+      trips: new TripsApi(config),
+      destinations: new DestinationsApi(config),
+      expenses: new TripExpensesApi(config),
+      participants: new TripParticipantsApi(config),
+      tripDestinations: new TripDestinationsApi(config),
+      health: new HealthApi(config),
     };
   }, []);
-}
+};

@@ -1,24 +1,150 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { useTrip } from "@/context/trip-context";
-import { Calendar, Plus, Search, X } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useState } from "react";
-import { format } from "date-fns";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Calendar, Plus, Search, X, Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { format, parseISO } from 'date-fns';
+import { useTrips } from '@/adapter/api';
+import { Trip } from '@/adapter/api/__generated/api';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 
 const Trips = () => {
-  const { trips, destinations, getDestinationsForTrip } = useTrip();
-  const [searchQuery, setSearchQuery] = useState("");
+  const { toast } = useToast();
+  const [searchQuery, setSearchQuery] = useState('');
   const [showSearch, setShowSearch] = useState(false);
+  const { data: trips = [], isLoading, error } = useTrips();
 
-  const filteredTrips = searchQuery
-    ? trips.filter(
-        (trip) =>
-          trip.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          trip.description.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    : trips;
+  // Show toast on error
+  useEffect(() => {
+    if (error) {
+      toast({
+        title: 'Error loading trips',
+        description:
+          error instanceof Error
+            ? error.message
+            : 'An unexpected error occurred',
+        variant: 'destructive',
+      });
+    }
+  }, [error, toast]);
+
+  const filteredTrips =
+    searchQuery && trips
+      ? trips.filter(
+          (trip) =>
+            trip.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            trip.description?.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+      : trips;
+
+  const renderTripCard = (trip: Trip) => {
+    const startDate = trip.startDate ? parseISO(trip.startDate) : null;
+    const endDate = trip.endDate ? parseISO(trip.endDate) : null;
+    const isPast = endDate && endDate < new Date();
+    const destinations = trip.destinations || [];
+
+    return (
+      <Link to={`/trips/${trip.id}`} key={trip.id} className="block group">
+        <Card className="overflow-hidden h-full trip-card-hover">
+          <div className="h-48 overflow-hidden relative">
+            {trip.imageUrl ? (
+              <img
+                src={trip.imageUrl}
+                alt={trip.name}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div className="w-full h-full bg-muted flex items-center justify-center">
+                <Calendar className="h-12 w-12 text-muted-foreground/40" />
+              </div>
+            )}
+            {isPast && (
+              <div className="absolute top-2 right-2 bg-background/80 backdrop-blur-sm text-foreground px-2 py-1 rounded text-xs font-medium">
+                Completed
+              </div>
+            )}
+          </div>
+          <CardContent className="p-4">
+            <h2 className="text-xl font-semibold line-clamp-1">{trip.name}</h2>
+            <p className="text-muted-foreground text-sm line-clamp-2 mt-1 h-10">
+              {trip.description || 'No description'}
+            </p>
+
+            {startDate && endDate && (
+              <div className="flex items-center gap-1 mt-3 text-sm text-muted-foreground">
+                <Calendar className="h-4 w-4 flex-shrink-0" />
+                <span>
+                  {format(startDate, 'MMM d')} -{' '}
+                  {format(endDate, 'MMM d, yyyy')}
+                </span>
+              </div>
+            )}
+
+            {destinations.length > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-medium mb-1">Destinations:</p>
+                <div className="flex flex-wrap gap-1">
+                  {destinations.slice(0, 3).map((destination) => (
+                    <div
+                      key={destination.id}
+                      className="text-xs bg-muted px-2 py-1 rounded-full"
+                    >
+                      {destination.name}
+                    </div>
+                  ))}
+                  {destinations.length > 3 && (
+                    <div className="text-xs bg-muted px-2 py-1 rounded-full">
+                      +{destinations.length - 3} more
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div className="flex justify-between items-center mt-3">
+              <div className="text-sm">
+                {trip.participants?.length || 0}{' '}
+                {trip.participants?.length === 1 ? 'traveler' : 'travelers'}
+              </div>
+              {trip.budget !== undefined && (
+                <div className="text-sm font-medium">
+                  ${(trip.budget / 100).toLocaleString()}
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </Link>
+    );
+  };
+
+  const renderSkeletons = () => {
+    return Array(6)
+      .fill(0)
+      .map((_, index) => (
+        <Card key={index} className="overflow-hidden h-full">
+          <Skeleton className="h-48 w-full" />
+          <CardContent className="p-4">
+            <Skeleton className="h-6 w-3/4 mb-2" />
+            <Skeleton className="h-4 w-full mb-1" />
+            <Skeleton className="h-4 w-2/3" />
+            <div className="mt-3">
+              <Skeleton className="h-4 w-32 mb-2" />
+              <div className="flex gap-1">
+                <Skeleton className="h-6 w-16" />
+                <Skeleton className="h-6 w-16" />
+              </div>
+            </div>
+            <div className="flex justify-between mt-3">
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-4 w-16" />
+            </div>
+          </CardContent>
+        </Card>
+      ));
+  };
 
   return (
     <div className="container py-8 animate-fade-in">
@@ -43,7 +169,7 @@ const Trips = () => {
                 size="icon"
                 className="absolute right-0 top-0"
                 onClick={() => {
-                  setSearchQuery("");
+                  setSearchQuery('');
                   setShowSearch(false);
                 }}
               >
@@ -68,7 +194,11 @@ const Trips = () => {
         </div>
       </div>
 
-      {filteredTrips.length === 0 ? (
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {renderSkeletons()}
+        </div>
+      ) : filteredTrips.length === 0 ? (
         <div className="text-center py-16">
           {searchQuery ? (
             <>
@@ -79,7 +209,7 @@ const Trips = () => {
               <Button
                 variant="outline"
                 onClick={() => {
-                  setSearchQuery("");
+                  setSearchQuery('');
                   setShowSearch(false);
                 }}
               >
@@ -103,80 +233,7 @@ const Trips = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTrips.map((trip) => {
-            const tripDestinations = getDestinationsForTrip(trip.id);
-            const startDate = new Date(trip.dateRange.startDate);
-            const endDate = new Date(trip.dateRange.endDate);
-            const isPast = endDate < new Date();
-
-            return (
-              <Link
-                to={`/trips/${trip.id}`}
-                key={trip.id}
-                className="block group"
-              >
-                <Card className="overflow-hidden h-full trip-card-hover">
-                  <div className="h-48 overflow-hidden relative">
-                    <img
-                      src={trip.image}
-                      alt={trip.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    {isPast && (
-                      <div className="absolute top-2 right-2 bg-background/80 backdrop-blur-sm text-foreground px-2 py-1 rounded text-xs font-medium">
-                        Completed
-                      </div>
-                    )}
-                  </div>
-                  <CardContent className="p-4">
-                    <h2 className="text-xl font-semibold line-clamp-1">
-                      {trip.name}
-                    </h2>
-                    <p className="text-muted-foreground text-sm line-clamp-2 mt-1 h-10">
-                      {trip.description}
-                    </p>
-                    
-                    <div className="flex items-center gap-1 mt-3 text-sm text-muted-foreground">
-                      <Calendar className="h-4 w-4 flex-shrink-0" />
-                      <span>
-                        {format(startDate, "MMM d")} - {format(endDate, "MMM d, yyyy")}
-                      </span>
-                    </div>
-                    
-                    {tripDestinations.length > 0 && (
-                      <div className="mt-3">
-                        <p className="text-xs font-medium mb-1">Destinations:</p>
-                        <div className="flex flex-wrap gap-1">
-                          {tripDestinations.slice(0, 3).map((destination) => (
-                            <div
-                              key={destination.id}
-                              className="text-xs bg-muted px-2 py-1 rounded-full"
-                            >
-                              {destination.name}
-                            </div>
-                          ))}
-                          {tripDestinations.length > 3 && (
-                            <div className="text-xs bg-muted px-2 py-1 rounded-full">
-                              +{tripDestinations.length - 3} more
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-                    
-                    <div className="flex justify-between items-center mt-3">
-                      <div className="text-sm">
-                        {trip.participants.length} {trip.participants.length === 1 ? "traveler" : "travelers"}
-                      </div>
-                      <div className="text-sm font-medium">
-                        ${trip.budget.toLocaleString()}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            );
-          })}
+          {filteredTrips.map(renderTripCard)}
         </div>
       )}
     </div>

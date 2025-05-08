@@ -1,49 +1,62 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useTrip } from "@/context/trip-context";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Calendar } from "lucide-react";
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { z } from "zod";
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { useTripById, useUpdateTrip } from '@/adapter/api/useTrips';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowLeft, Calendar } from 'lucide-react';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { z } from 'zod';
 
 const tripSchema = z.object({
-  name: z.string().min(3, "Name must be at least 3 characters"),
-  description: z.string().min(10, "Description must be at least 10 characters"),
-  image: z.string().url("Must be a valid URL"),
+  name: z.string().min(3, 'Name must be at least 3 characters'),
+  description: z.string().optional(),
+  imageUrl: z.string().url('Must be a valid URL').optional(),
   startDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
-    message: "Must be a valid date",
-  }),
+    message: 'Must be a valid date',
+  }).optional(),
   endDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
-    message: "Must be a valid date",
-  }),
-  participants: z.string(),
-  budget: z.string().transform((val) => Number(val)),
+    message: 'Must be a valid date',
+  }).optional(),
+  budget: z.string().transform((val) => Number(val)).optional(),
 });
 
 type TripFormValues = z.infer<typeof tripSchema>;
 
 const EditTrip = () => {
   const { id } = useParams<{ id: string }>();
-  const { getTrip, updateTrip } = useTrip();
+  const { data: trip } = useTripById(id || '');
+  const { mutateAsync: updateTripMutation } = useUpdateTrip(id || '');
   const navigate = useNavigate();
-
-  const trip = id ? getTrip(id) : undefined;
+  const { toast } = useToast();
 
   const form = useForm<TripFormValues>({
     resolver: zodResolver(tripSchema),
     defaultValues: {
-      name: "",
-      description: "",
-      image: "",
-      startDate: "",
-      endDate: "",
-      participants: "",
-      budget: "",
+      name: '',
+      description: '',
+      imageUrl: '',
+      startDate: '',
+      endDate: '',
+      budget: undefined,
     },
   });
 
@@ -51,39 +64,43 @@ const EditTrip = () => {
     if (trip) {
       form.reset({
         name: trip.name,
-        description: trip.description,
-        image: trip.image,
-        startDate: trip.dateRange.startDate,
-        endDate: trip.dateRange.endDate,
-        participants: trip.participants.join(", "),
-        budget: String(trip.budget),
+        description: trip.description || '',
+        imageUrl: trip.imageUrl || '',
+        startDate: trip.startDate || '',
+        endDate: trip.endDate || '',
+        budget: trip.budget,
       });
-    } else {
-      navigate("/trips");
     }
-  }, [trip, form, navigate]);
+  }, [trip, form]);
 
-  const onSubmit = (data: TripFormValues) => {
-    if (!id) return;
+  const onSubmit = async (data: TripFormValues) => {
+    if (!id || !trip) return;
 
-    const participants = data.participants
-      .split(",")
-      .map((name) => name.trim())
-      .filter((name) => name !== "");
+    try {
+      await updateTripMutation({
+          name: data.name,
+          description: data.description,
+          imageUrl: data.imageUrl,
+          startDate: data.startDate,
+          endDate: data.endDate,
+          budget: data.budget
+      });
 
-    updateTrip(id, {
-      name: data.name,
-      description: data.description,
-      image: data.image,
-      dateRange: {
-        startDate: data.startDate,
-        endDate: data.endDate,
-      },
-      participants,
-      budget: data.budget,
-    });
+      toast({
+        title: 'Success',
+        description: 'Trip updated successfully!',
+      });
 
-    navigate(`/trips/${id}`);
+      navigate(`/trips/${id}`);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'An unexpected error occurred';
+      toast({
+        title: 'Error',
+        description: message,
+        variant: 'destructive',
+      });
+    }
   };
 
   if (!trip) return null;
@@ -130,10 +147,7 @@ const EditTrip = () => {
                   <FormItem>
                     <FormLabel>Description</FormLabel>
                     <FormControl>
-                      <Textarea
-                        className="min-h-[120px]"
-                        {...field}
-                      />
+                      <Textarea className="min-h-[120px]" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -142,7 +156,7 @@ const EditTrip = () => {
 
               <FormField
                 control={form.control}
-                name="image"
+                name="imageUrl"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Cover Image URL</FormLabel>
@@ -192,32 +206,12 @@ const EditTrip = () => {
 
               <FormField
                 control={form.control}
-                name="participants"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Participants</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormDescription>
-                      Enter names separated by commas
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
                 name="budget"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Budget ($)</FormLabel>
                     <FormControl>
-                      <Input
-                        type="number"
-                        {...field}
-                      />
+                      <Input type="number" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

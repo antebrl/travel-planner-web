@@ -1,27 +1,42 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useTrip } from "@/context/trip-context";
-import { format } from "date-fns";
-import { Calendar, Globe, MapPin, Users } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { format } from 'date-fns';
+import { Calendar, Globe, MapPin, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { useTrips } from '@/adapter/api/useTrips';
+import { useDestinations } from '@/adapter/api/useDestinations';
+import { Trip } from '@/adapter/api';
 
 const Dashboard = () => {
-  const { trips, destinations } = useTrip();
-  
+  const { data: trips = [] } = useTrips();
+  const { data: destinations = [] } = useDestinations();
+
   // Get upcoming trips (sorted by start date)
   const upcomingTrips = [...trips]
-    .filter(trip => new Date(trip.dateRange.startDate) > new Date())
-    .sort((a, b) => 
-      new Date(a.dateRange.startDate).getTime() - new Date(b.dateRange.startDate).getTime()
+    .filter(
+      (trip: Trip) => trip.startDate && new Date(trip.startDate) > new Date()
+    )
+    .sort(
+      (a, b) =>
+        new Date(a.startDate || '').getTime() -
+        new Date(b.startDate || '').getTime()
     )
     .slice(0, 3);
-  
+
   // Get popular destinations (those with most trips)
   const popularDestinations = [...destinations]
-    .map(destination => ({
+    .map((destination) => ({
       ...destination,
-      tripCount: trips.filter(trip => trip.destinationIds.includes(destination.id)).length
+      tripCount: trips.filter((trip) =>
+        trip.destinations?.some((dest) => dest.id === destination.id)
+      ).length,
     }))
     .sort((a, b) => b.tripCount - a.tripCount)
     .slice(0, 3);
@@ -30,7 +45,9 @@ const Dashboard = () => {
     <div className="container py-8 animate-fade-in">
       <div className="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight">Travel Dashboard</h1>
+          <h1 className="text-4xl font-bold tracking-tight">
+            Travel Dashboard
+          </h1>
           <p className="text-muted-foreground mt-2">
             Plan, organize, and explore your next adventure
           </p>
@@ -56,7 +73,7 @@ const Dashboard = () => {
             <p className="text-3xl font-bold mt-2">{trips.length}</p>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-2">
@@ -66,7 +83,7 @@ const Dashboard = () => {
             <p className="text-3xl font-bold mt-2">{destinations.length}</p>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-2">
@@ -74,11 +91,16 @@ const Dashboard = () => {
               <p className="text-sm font-medium">Upcoming Trips</p>
             </div>
             <p className="text-3xl font-bold mt-2">
-              {trips.filter(trip => new Date(trip.dateRange.startDate) > new Date()).length}
+              {
+                trips.filter(
+                  (trip) =>
+                    trip.startDate && new Date(trip.startDate) > new Date()
+                ).length
+              }
             </p>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-2">
@@ -86,8 +108,13 @@ const Dashboard = () => {
               <p className="text-sm font-medium">Average Group Size</p>
             </div>
             <p className="text-3xl font-bold mt-2">
-              {trips.length > 0 
-                ? Math.round(trips.reduce((acc, trip) => acc + trip.participants.length, 0) / trips.length) 
+              {trips.length > 0
+                ? Math.round(
+                    trips.reduce(
+                      (acc, trip) => acc + (trip.participants?.length || 0),
+                      0
+                    ) / trips.length
+                  )
                 : 0}
             </p>
           </CardContent>
@@ -113,23 +140,32 @@ const Dashboard = () => {
                   <Card className="overflow-hidden trip-card-hover border-0 shadow-md">
                     <div className="h-40 overflow-hidden">
                       <img
-                        src={trip.image}
+                        src={trip.imageUrl || '/placeholder-trip.jpg'}
                         alt={trip.name}
                         className="w-full h-full object-cover"
                       />
                     </div>
                     <CardContent className="p-4">
-                      <h3 className="font-semibold text-lg line-clamp-1">{trip.name}</h3>
+                      <h3 className="font-semibold text-lg line-clamp-1">
+                        {trip.name}
+                      </h3>
                       <div className="flex items-center mt-2 text-sm text-muted-foreground">
                         <Calendar className="h-4 w-4 mr-1" />
-                        {format(new Date(trip.dateRange.startDate), "MMM d, yyyy")}
+                        {trip.startDate &&
+                          format(new Date(trip.startDate), 'MMM d, yyyy')}
                       </div>
                       <div className="flex items-center justify-between mt-2">
                         <Badge variant="outline" className="text-xs">
-                          {trip.destinationIds.length} {trip.destinationIds.length === 1 ? 'destination' : 'destinations'}
+                          {trip.destinations?.length || 0}{' '}
+                          {(trip.destinations?.length || 0) === 1
+                            ? 'destination'
+                            : 'destinations'}
                         </Badge>
                         <div className="text-sm text-muted-foreground">
-                          {trip.participants.length} {trip.participants.length === 1 ? 'traveler' : 'travelers'}
+                          {trip.participants?.length || 0}{' '}
+                          {(trip.participants?.length || 0) === 1
+                            ? 'traveler'
+                            : 'travelers'}
                         </div>
                       </div>
                     </CardContent>
@@ -139,13 +175,15 @@ const Dashboard = () => {
             </div>
           ) : (
             <div className="text-center py-8">
-              <p className="text-muted-foreground mb-4">No upcoming trips planned yet</p>
+              <p className="text-muted-foreground mb-4">
+                No upcoming trips planned yet
+              </p>
               <Button asChild>
                 <Link to="/trips/new">Plan Your First Trip</Link>
               </Button>
             </div>
           )}
-          
+
           {upcomingTrips.length > 0 && (
             <div className="flex justify-center mt-6">
               <Button variant="outline" asChild>
@@ -171,23 +209,34 @@ const Dashboard = () => {
           {popularDestinations.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {popularDestinations.map((destination) => (
-                <Link key={destination.id} to={`/destinations/${destination.id}`} className="block">
+                <Link
+                  key={destination.id}
+                  to={`/destinations/${destination.id}`}
+                  className="block"
+                >
                   <Card className="overflow-hidden trip-card-hover border-0 shadow-md">
                     <div className="h-40 overflow-hidden">
                       <img
-                        src={destination.images[0]}
+                        src={
+                          destination.images && destination.images.length > 0
+                            ? destination.images[0]
+                            : '/placeholder-destination.jpg'
+                        }
                         alt={destination.name}
                         className="w-full h-full object-cover"
                       />
                     </div>
                     <CardContent className="p-4">
-                      <h3 className="font-semibold text-lg">{destination.name}</h3>
+                      <h3 className="font-semibold text-lg">
+                        {destination.name}
+                      </h3>
                       <p className="text-sm text-muted-foreground line-clamp-2 mt-1">
                         {destination.description}
                       </p>
                       <div className="mt-2">
                         <Badge variant="secondary" className="text-xs">
-                          {destination.tripCount} {destination.tripCount === 1 ? 'trip' : 'trips'}
+                          {destination.tripCount}{' '}
+                          {destination.tripCount === 1 ? 'trip' : 'trips'}
                         </Badge>
                       </div>
                     </CardContent>
@@ -197,13 +246,15 @@ const Dashboard = () => {
             </div>
           ) : (
             <div className="text-center py-8">
-              <p className="text-muted-foreground mb-4">No destinations added yet</p>
+              <p className="text-muted-foreground mb-4">
+                No destinations added yet
+              </p>
               <Button asChild>
                 <Link to="/destinations/new">Add Your First Destination</Link>
               </Button>
             </div>
           )}
-          
+
           {popularDestinations.length > 0 && (
             <div className="flex justify-center mt-6">
               <Button variant="outline" asChild>

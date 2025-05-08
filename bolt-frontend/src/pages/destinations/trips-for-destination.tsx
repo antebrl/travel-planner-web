@@ -1,26 +1,27 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { useTrip } from "@/context/trip-context";
-import { format } from "date-fns";
-import { ArrowLeft, Calendar, Users } from "lucide-react";
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { format } from 'date-fns';
+import { ArrowLeft, Calendar, Users } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { useDestinationById } from '@/adapter/api/useDestinations';
+import { useTrips } from '@/adapter/api/useTrips';
 
 const TripsForDestination = () => {
   const { id } = useParams<{ id: string }>();
-  const { getDestination, getTripsForDestination } = useTrip();
-  const [destination, setDestination] = useState(id ? getDestination(id) : undefined);
+  const { data: destination } = useDestinationById(id || '');
+  const { data: allTrips = [] } = useTrips();
   const [trips, setTrips] = useState<any[]>([]);
 
   useEffect(() => {
-    if (id) {
-      const currentDestination = getDestination(id);
-      if (currentDestination) {
-        setDestination(currentDestination);
-        setTrips(getTripsForDestination(id));
-      }
+    if (destination && allTrips.length > 0) {
+      // Filter trips that contain this destination
+      const tripsWithDestination = allTrips.filter((trip) =>
+        trip.destinations?.some(dest => dest.id === destination.id)
+      );
+      setTrips(tripsWithDestination);
     }
-  }, [id, getDestination, getTripsForDestination]);
+  }, [destination, allTrips]);
 
   if (!destination) {
     return (
@@ -56,9 +57,7 @@ const TripsForDestination = () => {
             This destination hasn't been added to any trips
           </p>
           <Button asChild>
-            <Link to="/trips/new">
-              Plan a Trip Here
-            </Link>
+            <Link to="/trips/new">Plan a Trip Here</Link>
           </Button>
         </div>
       ) : (
@@ -94,18 +93,22 @@ const TripsForDestination = () => {
                     <p className="text-muted-foreground text-sm line-clamp-2 mt-1 h-10">
                       {trip.description}
                     </p>
-                    
+
                     <div className="flex items-center gap-1 mt-3 text-sm text-muted-foreground">
                       <Calendar className="h-4 w-4 flex-shrink-0" />
                       <span>
-                        {format(startDate, "MMM d")} - {format(endDate, "MMM d, yyyy")}
+                        {format(startDate, 'MMM d')} -{' '}
+                        {format(endDate, 'MMM d, yyyy')}
                       </span>
                     </div>
-                    
+
                     <div className="flex justify-between items-center mt-3">
                       <div className="flex items-center text-sm">
                         <Users className="h-4 w-4 mr-1" />
-                        {trip.participants.length} {trip.participants.length === 1 ? "traveler" : "travelers"}
+                        {trip.participants.length}{' '}
+                        {trip.participants.length === 1
+                          ? 'traveler'
+                          : 'travelers'}
                       </div>
                       <div className="text-sm font-medium">
                         ${trip.budget.toLocaleString()}

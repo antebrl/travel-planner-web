@@ -1,85 +1,109 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useTrip } from "@/context/trip-context";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Calendar, MapPin } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
-import { z } from "zod";
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useCreateDestination } from '@/adapter/api/useDestinations';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowLeft, Calendar, MapPin } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { Link, useNavigate } from 'react-router-dom';
+import { z } from 'zod';
+import { useToast } from '@/hooks/use-toast';
 
 const destinationSchema = z.object({
-  name: z.string().min(3, "Name must be at least 3 characters"),
-  description: z.string().min(10, "Description must be at least 10 characters"),
-  images: z.string().refine((val) => val.trim() !== "", {
-    message: "At least one image URL is required",
+  name: z.string().min(3, 'Name must be at least 3 characters'),
+  description: z.string().min(10, 'Description must be at least 10 characters'),
+  images: z.string().refine((val) => val.trim() !== '', {
+    message: 'At least one image URL is required',
   }),
-  activities: z.string().refine((val) => val.trim() !== "", {
-    message: "At least one activity is required",
+  activities: z.string().refine((val) => val.trim() !== '', {
+    message: 'At least one activity is required',
   }),
   startDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
-    message: "Must be a valid date",
+    message: 'Must be a valid date',
   }),
   endDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
-    message: "Must be a valid date",
+    message: 'Must be a valid date',
   }),
   latitude: z.string().refine((val) => !isNaN(Number(val)), {
-    message: "Must be a valid number",
+    message: 'Must be a valid number',
   }),
   longitude: z.string().refine((val) => !isNaN(Number(val)), {
-    message: "Must be a valid number",
+    message: 'Must be a valid number',
   }),
 });
 
 type DestinationFormValues = z.infer<typeof destinationSchema>;
 
 const NewDestination = () => {
-  const { addDestination } = useTrip();
+  const { mutateAsync: createDestination } = useCreateDestination();
   const navigate = useNavigate();
+  const { toast } = useToast();
 
   const form = useForm<DestinationFormValues>({
     resolver: zodResolver(destinationSchema),
     defaultValues: {
-      name: "",
-      description: "",
-      images: "",
-      activities: "",
-      startDate: "",
-      endDate: "",
-      latitude: "",
-      longitude: "",
+      name: '',
+      description: '',
+      images: '',
+      activities: '',
+      startDate: '',
+      endDate: '',
+      latitude: '',
+      longitude: '',
     },
   });
 
-  const onSubmit = (data: DestinationFormValues) => {
-    const images = data.images
-      .split(",")
-      .map((url) => url.trim())
-      .filter((url) => url !== "");
+  const onSubmit = async (data: DestinationFormValues) => {
+    try {
+      const images = data.images
+        .split(',')
+        .map((url) => url.trim())
+        .filter((url) => url !== '');
 
-    const activities = data.activities
-      .split(",")
-      .map((activity) => activity.trim())
-      .filter((activity) => activity !== "");
+      const activities = data.activities
+        .split(',')
+        .map((activity) => activity.trim())
+        .filter((activity) => activity !== '')
+        .map((name) => ({ name })); // Transform strings into Activity objects
 
-    addDestination({
-      name: data.name,
-      description: data.description,
-      images,
-      activities,
-      dateRange: {
-        startDate: data.startDate,
-        endDate: data.endDate,
-      },
-      location: {
-        latitude: Number(data.latitude),
-        longitude: Number(data.longitude),
-      },
-    });
+      await createDestination({
+        name: data.name,
+        description: data.description,
+        images,
+        activities
+      });
 
-    navigate("/destinations");
+      toast({
+        title: 'Success',
+        description: 'Destination created successfully',
+      });
+
+      navigate('/destinations');
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'An unexpected error occurred';
+      toast({
+        title: 'Error',
+        description: message,
+        variant: 'destructive',
+      });
+    }
   };
 
   return (
