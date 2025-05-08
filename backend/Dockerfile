@@ -25,9 +25,12 @@ WORKDIR /app
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules
 COPY package*.json ./
+# migration files
+COPY --from=builder /app/src/config /app/src/config 
+COPY --from=builder /app/drizzle /app/drizzle
 
 # Expose the application port (default 3000)
 EXPOSE 3000
 
 # Command to run the application
-CMD ["node", "dist/src/index.js"]
+CMD npm run db:migrate && node dist/src/index.js
