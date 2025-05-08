@@ -1,0 +1,85 @@
+import { Button } from "./ui/button";
+import { Monitor, Moon, Sun } from "lucide-react";
+import { useColorMode } from "@/providers/ColorModeProvider.tsx";
+import { useAuth } from "@/providers/AuthProvider.tsx";
+import { useNavigate } from "react-router-dom";
+
+const ColorModeToggle = () => {
+  const { colorMode, setColorMode } = useColorMode();
+
+  const toggleColorMode = () => {
+    // Cycle through light -> dark -> system
+    if (colorMode === "light") {
+      setColorMode("dark");
+    } else if (colorMode === "dark") {
+      setColorMode("system");
+    } else {
+      setColorMode("light");
+    }
+  };
+
+  const ColorModeIcon = () => {
+    if (colorMode === "light") {
+      return <Sun className="h-5 w-5" />;
+    } else if (colorMode === "dark") {
+      return <Moon className="h-5 w-5" />;
+    } else {
+      return <Monitor className="h-5 w-5" />;
+    }
+  };
+
+  return (
+    <Button onClick={toggleColorMode} title={`Current mode: ${colorMode}`}>
+      <ColorModeIcon />
+    </Button>
+  );
+};
+export const LoginButton = () => {
+  const {
+    isLoggedIn,
+    actions: { logout },
+  } = useAuth();
+  const navigate = useNavigate();
+  if (isLoggedIn) {
+    return (
+      <Button
+        onClick={() => {
+          logout();
+        }}
+      >
+        Logout
+      </Button>
+    );
+  } else {
+    return (
+      <Button
+        onClick={() => {
+          navigate("/auth/login");
+        }}
+      >
+        Login
+      </Button>
+    );
+  }
+};
+
+export const BaseLayout = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <header className="p-4 bg-accent flex items-center">
+        <a href="/" className="text-xl font-bold">
+          FWE SS25
+        </a>
+        <div className="flex-1"></div>
+
+        <div className="flex gap-4 items-center">
+          <LoginButton />
+          <ColorModeToggle />
+        </div>
+      </header>
+      <main className="flex-1 px-4 py-8 overflow-x-hidden flex flex-col mx-auto max-w-[90rem] w-full">
+        {children}
+      </main>
+    </div>
+  );
+};
