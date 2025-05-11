@@ -1,6 +1,7 @@
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import { Application } from 'express';
+import path from 'path';
 
 export const options: swaggerJsdoc.Options = {
   definition: {
@@ -44,12 +45,21 @@ export const options: swaggerJsdoc.Options = {
     ],
   },
   apis: [
-    './src/routes/health/*.ts',
-    './src/routes/destinations/*.ts',
-    './src/routes/trips/*.ts',
-    './src/validation/body/*.ts',
-    './src/validation/request-parameter.validation.ts',
-    './src/validation/responses.validation.ts',
+    // Dev (TypeScript)
+    path.join(__dirname, 'routes/health/*.ts'),
+    path.join(__dirname, 'routes/destinations/*.ts'),
+    path.join(__dirname, 'routes/trips/*.ts'),
+    path.join(__dirname, 'validation/body/*.ts'),
+    path.join(__dirname, 'validation/request-parameter.validation.ts'),
+    path.join(__dirname, 'validation/responses.validation.ts'),
+
+    // Prod (JavaScript)
+    path.join(__dirname, 'routes/health/*.js'),
+    path.join(__dirname, 'routes/destinations/*.js'),
+    path.join(__dirname, 'routes/trips/*.js'),
+    path.join(__dirname, 'validation/body/*.js'),
+    path.join(__dirname, 'validation/request-parameter.validation.js'),
+    path.join(__dirname, 'validation/responses.validation.js'),
   ],
 };
 
