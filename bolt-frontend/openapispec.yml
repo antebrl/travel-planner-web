@@ -1,0 +1,1072 @@
+openapi: 3.0.0
+info:
+  title: Travel App API
+  version: 1.0.0
+  description: API documentation for the Travel App
+servers:
+  - url: http://localhost:3000/api
+    description: Development server
+tags:
+  - name: Health
+    description: Health check endpoints
+  - name: Destinations
+    description: Destination management endpoints
+  - name: Trips
+    description: Trip management endpoints
+  - name: Trip Destinations
+    description: Trip-destination relationship management endpoints
+  - name: Trip Participants
+    description: Trip-participant relationship management endpoints
+  - name: Trip Expenses
+    description: Trip expense management endpoints
+paths:
+  /health:
+    get:
+      tags:
+        - Health
+      summary: Get Health Status
+      description: Returns the current server date and time.
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  serverTime:
+                    type: string
+                    format: date-time
+                    description: The current date and time on the server.
+                    example: '2025-05-01T16:01:54.123Z'
+  /destinations:
+    get:
+      tags:
+        - Destinations
+      summary: Get All Destinations
+      description: Retrieves a list of all destinations, optionally filtered by name.
+      parameters:
+        - name: search
+          in: query
+          description: Optional. Filter destinations by name.
+          required: false
+          schema:
+            type: string
+        - name: withRelations
+          in: query
+          description: Optional. Include related data (trips). Defaults to true.
+          required: false
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: A list of destinations.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Destination'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      tags:
+        - Destinations
+      summary: Create Destination
+      description: Creates a new travel destination.
+      requestBody:
+        description: Destination object to be created.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DestinationCreate'
+      responses:
+        '201':
+          description: Destination created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Destination'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /destinations/{destinationId}:
+    get:
+      tags:
+        - Destinations
+      summary: Get Destination by ID
+      description: Retrieves a specific destination by its unique identifier.
+      parameters:
+        - $ref: '#/components/parameters/DestinationId'
+        - name: withRelations
+          in: query
+          description: Optional. Include related data (trips). Defaults to true.
+          required: false
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Specific destination details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Destination'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - Destinations
+      summary: Update Destination
+      description: Updates an existing destination. Allows partial updates.
+      parameters:
+        - $ref: '#/components/parameters/DestinationId'
+      requestBody:
+        description: Destination properties to update. All fields are optional.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DestinationUpdate'
+      responses:
+        '200':
+          description: Destination updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Destination'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - Destinations
+      summary: Delete Destination
+      description: Deletes a specific destination by its unique identifier.
+      parameters:
+        - $ref: '#/components/parameters/DestinationId'
+      responses:
+        '204':
+          description: Destination deleted successfully. No content.
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips/{tripId}/destinations:
+    post:
+      tags:
+        - Trip Destinations
+      summary: Add Destination to Trip
+      description: >-
+        Adds a destination to a trip. Can either link an existing destination or
+        create a new one and link it.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      requestBody:
+        description: >-
+          Information to link or create a destination for the trip. Provide
+          *either* `destinationId` *or* the details to create a new destination
+          (`name`, etc.).
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/TripDestinationLinkExisting'
+                - $ref: '#/components/schemas/TripDestinationCreateNew'
+      responses:
+        '201':
+          description: >-
+            Destination added or linked successfully. Returns the
+            TripDestination link details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripDestination'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    get:
+      tags:
+        - Trip Destinations
+      summary: Get all destinations of a trip
+      description: Retrieves all destinations associated with a specific trip.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      responses:
+        '200':
+          description: List of destinations in the trip.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TripDestination'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips/{tripId}/destinations/{destinationId}:
+    get:
+      tags:
+        - Trip Destinations
+      summary: Get Destination in Trip
+      description: >-
+        Retrieves details about a specific destination as it relates to a
+        specific trip (including trip-specific dates).
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/DestinationId'
+      responses:
+        '200':
+          description: Details of the destination within the context of the trip.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripDestination'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - Trip Destinations
+      summary: Update Destination in Trip
+      description: >-
+        Updates the trip-specific details (like start/end dates) for a
+        destination already linked to a trip.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/DestinationId'
+      requestBody:
+        description: Trip-specific dates for the destination. Both fields are optional.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TripDestinationUpdate'
+      responses:
+        '200':
+          description: >-
+            Destination link updated successfully. Returns the updated link
+            details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripDestination'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - Trip Destinations
+      summary: Remove Destination from Trip
+      description: >-
+        Removes the link between a trip and a destination. Does not delete the
+        destination itself.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/DestinationId'
+      responses:
+        '204':
+          description: Destination link removed successfully. No content.
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips/{tripId}/destinations/{destinationId}/weather:
+    get:
+      tags:
+        - Trip Destinations
+      summary: Get Weather for Destination in Trip
+      description: >-
+        Returns weather forecast data for the destination during the trip's
+        specified start and end dates for that destination link.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/DestinationId'
+      responses:
+        '200':
+          description: Weather forecast data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeatherForecast'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips/{tripId}/expenses:
+    get:
+      tags:
+        - Trip Expenses
+      summary: Get Expenses for Trip
+      description: Retrieves all expenses recorded for a specific trip.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      responses:
+        '200':
+          description: A list of expenses for the trip.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Expense'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      tags:
+        - Trip Expenses
+      summary: Create Expense for Trip
+      description: Adds a new expense record to a specific trip.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      requestBody:
+        description: Expense details to be recorded.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseCreate'
+      responses:
+        '201':
+          description: Expense created successfully. Returns the created expense with ID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expense'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips/{tripId}/expenses/{expenseId}:
+    get:
+      tags:
+        - Trip Expenses
+      summary: Get Expense by ID
+      description: Retrieves a specific expense record associated with a trip.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/ExpenseId'
+      responses:
+        '200':
+          description: Specific expense details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expense'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - Trip Expenses
+      summary: Update Expense
+      description: Updates an existing expense record for a trip. Allows partial updates.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/ExpenseId'
+      requestBody:
+        description: Expense properties to update. All fields are optional.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseUpdate'
+      responses:
+        '200':
+          description: Expense updated successfully. Returns the updated expense.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expense'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - Trip Expenses
+      summary: Delete Expense
+      description: Deletes a specific expense record from a trip.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/ExpenseId'
+      responses:
+        '204':
+          description: Expense deleted successfully. No content.
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips/{tripId}/participants:
+    post:
+      tags:
+        - Trip Participants
+      summary: Add Participant to Trip
+      description: Adds a new participant to a specific trip.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      requestBody:
+        description: Participant details to add.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ParticipantCreate'
+      responses:
+        '201':
+          description: >-
+            Participant added successfully. Returns the created participant with
+            ID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Participant'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips/{tripId}/participants/{participantId}:
+    delete:
+      tags:
+        - Trip Participants
+      summary: Remove Participant from Trip
+      description: Removes a specific participant from a specific trip.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/ParticipantId'
+      responses:
+        '204':
+          description: Participant removed successfully. No content.
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips:
+    get:
+      tags:
+        - Trips
+      summary: Get All Trips
+      description: Retrieves a list of trips based on optional filters.
+      parameters:
+        - name: search
+          in: query
+          description: Optional. Filter trips by name.
+          required: false
+          schema:
+            type: string
+        - name: destinationId
+          in: query
+          description: Optional. Filter trips containing this destination UUID.
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: withRelations
+          in: query
+          description: >-
+            Optional. Include related data (destinations, participants,
+            expenses). Defaults to true.
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - name: startDate
+          in: query
+          description: Optional. Filter trips starting on or after this date (YYYY-MM-DD).
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          description: Optional. Filter trips ending on or before this date (YYYY-MM-DD).
+          required: false
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: A list of trips. The structure might vary based on 'withRelations'.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Trip'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      tags:
+        - Trips
+      summary: Create Trip
+      description: Creates a new trip with the provided details.
+      requestBody:
+        description: Trip details to be created.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TripCreate'
+      responses:
+        '201':
+          description: Trip created successfully. Returns the created trip with ID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trip'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trips/{tripId}:
+    get:
+      tags:
+        - Trips
+      summary: Get Trip by ID
+      description: Retrieves a specific trip by its ID.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - name: withRelations
+          in: query
+          description: >-
+            Optional. Include related data (destinations, participants,
+            expenses). Defaults to true.
+          required: false
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Specific trip details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trip'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - Trips
+      summary: Update Trip
+      description: Updates an existing trip. Allows partial updates.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      requestBody:
+        description: Trip properties to update. All fields are optional.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TripUpdate'
+      responses:
+        '200':
+          description: Trip updated successfully. Returns the updated trip.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trip'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - Trips
+      summary: Delete Trip
+      description: Deletes a specific trip and all its associated data.
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      responses:
+        '204':
+          description: Trip deleted successfully. No content.
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+components:
+  schemas:
+    Activity:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the activity.
+          example: Visit the Eiffel Tower
+        address:
+          type: string
+          description: Address or location of the activity (optional).
+          example: Champ de Mars, 5 Av. Anatole France, 75007 Paris, France
+      required:
+        - name
+    DestinationBase:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the destination.
+          example: Paris
+        description:
+          type: string
+          description: Optional description of the destination.
+          example: The capital city of France, known for its art, fashion, and culture.
+        images:
+          type: array
+          items:
+            type: string
+            format: url
+            description: URL of an image representing the destination.
+          description: Optional list of image URLs for the destination.
+          example:
+            - https://example.com/paris1.jpg
+            - https://example.com/paris2.jpg
+        activities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Activity'
+          description: List of activities available at the destination.
+    DestinationCreate:
+      allOf:
+        - $ref: '#/components/schemas/DestinationBase'
+      required:
+        - name
+        - activities
+    DestinationUpdate:
+      allOf:
+        - $ref: '#/components/schemas/DestinationBase'
+    Destination:
+      allOf:
+        - $ref: '#/components/schemas/DestinationBase'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: Unique identifier for the destination.
+              example: a1b2c3d4-e5f6-7890-1234-567890abcdef
+            trips:
+              type: array
+              items:
+                $ref: '#/components/schemas/TripDestination'
+              description: >-
+                List of trips linked to the trip (present if
+                withRelations=true).
+          required:
+            - id
+            - name
+            - activities
+    ExpenseCategory:
+      type: string
+      enum:
+        - transportation
+        - accommodation
+        - food
+        - activities
+        - other
+      description: Category of the expense.
+      example: food
+    ExpenseBase:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name or description of the expense.
+          example: Lunch at Restaurant ABC
+        amount:
+          type: integer
+          format: int64
+          description: Amount of the expense in integer cents.
+          example: 2550
+        category:
+          $ref: '#/components/schemas/ExpenseCategory'
+        date:
+          type: string
+          format: date
+          description: >-
+            Optional date the expense occurred (YYYY-MM-DD). Defaults to current
+            date if omitted on creation.
+          example: '2025-07-20'
+        paidById:
+          type: string
+          format: uuid
+          description: Optional UUID of the trip participant who paid this expense.
+          example: <participant-id>
+    ExpenseCreate:
+      allOf:
+        - $ref: '#/components/schemas/ExpenseBase'
+      required:
+        - name
+        - amount
+        - category
+    ExpenseUpdate:
+      allOf:
+        - $ref: '#/components/schemas/ExpenseBase'
+    Expense:
+      allOf:
+        - $ref: '#/components/schemas/ExpenseBase'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: Unique identifier for the expense record.
+              example: d4e5f6a7-b8c9-0123-4567-890abcdef012
+            tripId:
+              type: string
+              format: uuid
+              description: ID of the trip this expense belongs to.
+          required:
+            - id
+            - name
+            - amount
+            - category
+            - tripId
+    TripDestinationLinkExisting:
+      type: object
+      properties:
+        destinationId:
+          type: string
+          format: uuid
+          description: The UUID of the existing destination to link.
+        startDate:
+          type: string
+          format: date
+          description: >-
+            Optional start date for this destination within the trip
+            (YYYY-MM-DD).
+        endDate:
+          type: string
+          format: date
+          description: Optional end date for this destination within the trip (YYYY-MM-DD).
+      required:
+        - destinationId
+    TripDestinationCreateNew:
+      allOf:
+        - $ref: '#/components/schemas/DestinationCreate'
+        - type: object
+          properties:
+            startDate:
+              type: string
+              format: date
+              description: >-
+                Optional start date for this new destination within the trip
+                (YYYY-MM-DD).
+            endDate:
+              type: string
+              format: date
+              description: >-
+                Optional end date for this new destination within the trip
+                (YYYY-MM-DD).
+      required:
+        - name
+        - activities
+    TripDestinationUpdate:
+      type: object
+      properties:
+        startDate:
+          type: string
+          format: date
+          description: >-
+            Optional updated start date for this destination within the trip
+            (YYYY-MM-DD).
+        endDate:
+          type: string
+          format: date
+          description: >-
+            Optional updated end date for this destination within the trip
+            (YYYY-MM-DD).
+    TripDestination:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the destination itself.
+        name:
+          type: string
+        description:
+          type: string
+        images:
+          type: array
+          items:
+            type: string
+            format: url
+        activities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Activity'
+        tripId:
+          type: string
+          format: uuid
+          description: ID of the trip this destination is linked to.
+        startDate:
+          type: string
+          format: date
+          description: Start date for this destination within the trip (YYYY-MM-DD).
+        endDate:
+          type: string
+          format: date
+          description: End date for this destination within the trip (YYYY-MM-DD).
+      required:
+        - id
+        - name
+        - activities
+        - tripId
+    WeatherForecast:
+      type: object
+      description: >-
+        Placeholder for the structure of weather forecast data. Actual structure
+        depends on the weather service used.
+      properties:
+        summary:
+          type: string
+          example: Partly cloudy
+        temperature:
+          type: number
+          format: float
+          example: 22.5
+        unit:
+          type: string
+          example: Celsius
+        dailyForecasts:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                format: date
+              minTemp:
+                type: number
+                format: float
+              maxTemp:
+                type: number
+                format: float
+              description:
+                type: string
+      example:
+        summary: Mixed conditions over the period
+        temperature: null
+        unit: Celsius
+        dailyForecasts:
+          - date: '2025-07-20'
+            minTemp: 18
+            maxTemp: 25
+            description: Sunny intervals
+          - date: '2025-07-21'
+            minTemp: 19.5
+            maxTemp: 26
+            description: Light rain showers
+    ParticipantBase:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the participant.
+          example: John Doe
+    ParticipantCreate:
+      allOf:
+        - $ref: '#/components/schemas/ParticipantBase'
+      required:
+        - name
+    Participant:
+      allOf:
+        - $ref: '#/components/schemas/ParticipantBase'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: Unique identifier for the participant.
+              example: b2c3d4e5-f6a7-8901-2345-67890abcdef0
+          required:
+            - id
+            - name
+    TripBase:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the trip.
+          example: European Adventure
+        description:
+          type: string
+          description: Optional description of the trip.
+          example: A two-week tour across France and Italy.
+        startDate:
+          type: string
+          format: date
+          description: Optional start date of the trip (YYYY-MM-DD).
+          example: '2025-07-15'
+        endDate:
+          type: string
+          format: date
+          description: Optional end date of the trip (YYYY-MM-DD).
+          example: '2025-07-29'
+        imageUrl:
+          type: string
+          format: url
+          description: Optional URL for a cover image for the trip.
+          example: https://example.com/trip_cover.jpg
+        budget:
+          type: integer
+          format: int64
+          description: Optional total budget for the trip, in integer cents.
+          example: 500000
+    TripCreate:
+      allOf:
+        - $ref: '#/components/schemas/TripBase'
+        - type: object
+          properties:
+            participants:
+              type: array
+              items:
+                $ref: '#/components/schemas/ParticipantCreate'
+              description: Optional list of participants to add initially.
+      required:
+        - name
+    TripUpdate:
+      allOf:
+        - $ref: '#/components/schemas/TripBase'
+    Trip:
+      allOf:
+        - $ref: '#/components/schemas/TripBase'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: Unique identifier for the trip.
+              example: c3d4e5f6-a7b8-9012-3456-7890abcdef01
+            participants:
+              type: array
+              items:
+                $ref: '#/components/schemas/Participant'
+              description: List of participants (present if withRelations=true).
+            destinations:
+              type: array
+              items:
+                $ref: '#/components/schemas/TripDestination'
+              description: >-
+                List of destinations linked to the trip (present if
+                withRelations=true).
+            expenses:
+              type: array
+              items:
+                $ref: '#/components/schemas/Expense'
+              description: List of expenses for the trip (present if withRelations=true).
+          required:
+            - id
+            - name
+    ApiError:
+      type: object
+      properties:
+        message:
+          type: string
+          description: A human-readable error message
+        code:
+          type: string
+          description: An error code that can be used for programmatic handling
+        details:
+          type: string
+          description: Additional details about the error
+      required:
+        - message
+        - code
+  parameters:
+    TripId:
+      name: tripId
+      in: path
+      required: true
+      description: The unique identifier of the trip
+      schema:
+        type: string
+        format: uuid
+    DestinationId:
+      name: destinationId
+      in: path
+      required: true
+      description: The unique identifier of the destination
+      schema:
+        type: string
+        format: uuid
+    ParticipantId:
+      name: participantId
+      in: path
+      required: true
+      description: The unique identifier of the participant
+      schema:
+        type: string
+        format: uuid
+    ExpenseId:
+      name: expenseId
+      in: path
+      required: true
+      description: The unique identifier of the expense
+      schema:
+        type: string
+        format: uuid
+  responses:
+    NotFound:
+      description: The requested resource was not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            message: Resource not found
+            code: NOT_FOUND
+            details: The requested resource does not exist
+    BadRequest:
+      description: The request was invalid or malformed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            message: Invalid request data
+            code: BAD_REQUEST
+            details: The provided data does not match the expected format
+    InternalServerError:
+      description: An unexpected error occurred on the server
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            message: Internal server error
+            code: INTERNAL_SERVER_ERROR
+            details: An unexpected error occurred while processing your request

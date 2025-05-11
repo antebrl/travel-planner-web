@@ -35,15 +35,9 @@ Before you begin, ensure you have the following installed:
 
 ### Run with docker
 
-From your command line:
+Clone the repository and run the application using Docker Compose:
 
 ```bash
-# Clone this repository (replace with the actual repository URL if different)
-$ git clone <your-repository-url>
-
-# Go into the repository
-$ cd travel-app-homework
-
 # Build and run the application using Docker Compose
 $ docker-compose up --build
 ```

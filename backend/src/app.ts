@@ -21,9 +21,24 @@ export class App {
     this._registerErrorHandlers();
   }
 
+  private _registerCors() {
+    this.app.use((req, res, next) => {
+      res.header('Access-Control-Allow-Origin', '*');
+      res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+      res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+      
+      if (req.method === 'OPTIONS') {
+        res.sendStatus(200);
+      } else {
+        next();
+      }
+    });
+  }
+
   private _registerMiddlewares() {
     this.app.use(helmet());
     this.app.use(express.json());
+    this._registerCors();
 
     this.app.use((req, _res, next) => {
       console.info(`New request to ${req.path}`);

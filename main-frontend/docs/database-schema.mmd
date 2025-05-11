@@ -1,0 +1,44 @@
+erDiagram
+    trips {
+        uuid id PK
+        string name
+        text description
+        date start_date
+        date end_date
+        string image_url
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    destinations {
+        uuid id PK
+        string name
+        text description
+        string location
+        date start_date
+        date end_date
+        jsonb activities
+        jsonb images
+        float latitude
+        float longitude
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    trip_participants {
+        uuid id PK
+        uuid trip_id FK
+        string participant_name
+        timestamp created_at
+    }
+
+    trip_destinations {
+        uuid trip_id FK
+        uuid destination_id FK
+        int display_order
+        timestamp created_at
+    }
+
+    trips ||--o{ trip_participants : "has many"
+    trips ||--o{ trip_destinations : "has many"
+    destinations ||--o{ trip_destinations : "belongs to many"
