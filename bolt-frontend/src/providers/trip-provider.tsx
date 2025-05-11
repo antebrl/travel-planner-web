@@ -14,15 +14,7 @@ import {
   useCreateDestination,
   useDeleteDestination,
 } from '@/adapter/api/useDestinations';
-import {
-  Destination,
-  DestinationCreate,
-  DestinationUpdate,
-  Trip,
-  TripCreate,
-  TripDestinationLinkExisting,
-  TripUpdate,
-} from '@/types';
+import { Trip, Destination, TripCreate, TripUpdate, DestinationCreate, DestinationUpdate, TripDestinationLinkExisting } from '@/adapter/api/__generated';
 
 interface TripContextType {
   isLoading: boolean;

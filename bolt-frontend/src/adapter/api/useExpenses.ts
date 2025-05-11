@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ExpenseCreate, ExpenseUpdate } from '@/types';
 import { useApiClient } from './useApiClient';
 import { handleApiError } from './common';
+import { ExpenseCreate, ExpenseUpdate } from './__generated';
 
 // Hook for fetching all expenses of a trip
 export const useExpenses = (tripId: string) => {

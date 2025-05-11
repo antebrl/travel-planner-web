@@ -55,7 +55,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { Destination } from '@/types';
+import { Destination } from '@/adapter/api/__generated';
 
 const TripDetail = () => {
   const { id } = useParams<{ id: string }>();

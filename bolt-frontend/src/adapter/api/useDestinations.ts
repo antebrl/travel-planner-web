@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useApiClient } from './useApiClient';
-import { DestinationCreate, DestinationUpdate } from '@/types';
 import { handleApiError } from './common';
+import { DestinationCreate, DestinationUpdate } from './__generated';
 
 // Hook for fetching all destinations
 export const useDestinations = (search?: string) => {

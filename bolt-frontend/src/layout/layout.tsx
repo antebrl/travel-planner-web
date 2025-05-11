@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { useTheme } from '@/components/theme-provider';
+import { useTheme } from '@/providers/theme-provider';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, Globe, Compass, Home } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -110,7 +110,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         </div>
 
         <div className="flex items-center gap-3">
-
           <nav className="hidden md:flex items-center space-x-2 mr-4">
             {navigation.map((item) => (
               <Link

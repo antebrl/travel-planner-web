@@ -1,11 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useApiClient } from './useApiClient';
-import {
-  TripDestinationCreateNew,
-  TripDestinationLinkExisting,
-  TripDestinationUpdate,
-} from '@/types';
 import { handleApiError } from './common';
+import { TripDestinationCreateNew, TripDestinationLinkExisting, TripDestinationUpdate } from './__generated';
 
 // Hook for fetching all destinations of a trip
 export const useTripDestinations = (tripId: string) => {
