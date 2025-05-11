@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { useMemo } from 'react';
 import {
   Configuration,
@@ -9,7 +8,7 @@ import {
   TripDestinationsApi,
   HealthApi,
 } from './__generated';
-import { API_BASE_URL } from './config';
+import { API_BASE_URL } from './common';
 
 /**
  * Custom hook to get instances of all the API clients

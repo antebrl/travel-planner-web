@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useApiClient } from './useApiClient';
 import { TripCreate, TripUpdate } from '@/types';
-import { handleApiError } from './config';
+import { handleApiError } from './common';
 
 // Hook for fetching all trips
 export const useTrips = () => {

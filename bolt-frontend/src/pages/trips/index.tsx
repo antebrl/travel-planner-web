@@ -5,10 +5,10 @@ import { Calendar, Plus, Search, X, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { format, parseISO } from 'date-fns';
-import { useTrips } from '@/adapter/api';
 import { Trip } from '@/adapter/api/__generated/api';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
+import { useTrips } from '@/adapter/api/useTrips';
 
 const Trips = () => {
   const { toast } = useToast();

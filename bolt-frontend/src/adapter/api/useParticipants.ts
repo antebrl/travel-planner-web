@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useApiClient } from './useApiClient';
 import { ParticipantCreate } from '@/types';
-import { handleApiError } from './config';
+import { handleApiError } from './common';
 
 // Hook for adding a participant to a trip
 export const useAddParticipant = (tripId: string) => {

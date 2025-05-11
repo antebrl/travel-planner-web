@@ -4,10 +4,10 @@ import { Input } from '@/components/ui/input';
 import { MapPin, Plus, Search, X, Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { useDestinations } from '@/adapter/api';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { Destination } from '@/adapter/api/__generated/api';
+import { useDestinations } from '@/adapter/api/useDestinations';
 
 const Destinations = () => {
   const { toast } = useToast();

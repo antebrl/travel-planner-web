@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useTrips } from '@/adapter/api/useTrips';
 import { useDestinations } from '@/adapter/api/useDestinations';
-import { Trip } from '@/adapter/api';
+import { Trip } from '@/adapter/api/__generated';
 
 const Dashboard = () => {
   const { data: trips = [] } = useTrips();

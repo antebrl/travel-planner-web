@@ -5,7 +5,7 @@ import {
   TripDestinationLinkExisting,
   TripDestinationUpdate,
 } from '@/types';
-import { handleApiError } from './config';
+import { handleApiError } from './common';
 
 // Hook for fetching all destinations of a trip
 export const useTripDestinations = (tripId: string) => {
