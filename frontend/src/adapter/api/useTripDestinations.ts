@@ -63,10 +63,15 @@ export const useAddDestinationToTrip = (tripId: string) => {
         throw new Error(handleApiError(error));
       }
     },
-    onSuccess: () => {
+    onSuccess: (_data, payload) => {
       // Invalidate trip destinations and trip data
       queryClient.invalidateQueries({ queryKey: ['tripDestinations', tripId] });
-      queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
+      queryClient.invalidateQueries({ queryKey: ["destinations"] });
+      queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ["trip", tripId] });
+      queryClient.invalidateQueries({
+        queryKey: ["destination", payload.destinationId, { withRelations: true }],
+      });
     },
   });
 };
@@ -95,6 +100,7 @@ export const useCreateDestinationForTrip = (tripId: string) => {
       queryClient.invalidateQueries({ queryKey: ['tripDestinations', tripId] });
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
       queryClient.invalidateQueries({ queryKey: ['destinations'] });
+      queryClient.invalidateQueries({ queryKey: ["trips"] });
     },
   });
 };
@@ -129,6 +135,13 @@ export const useUpdateTripDestination = (
         queryKey: ['tripDestination', tripId, destinationId],
       });
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
+      queryClient.invalidateQueries({
+        queryKey: [
+          "destination",
+          destinationId,
+          { withRelations: true },
+        ],
+      });
     },
   });
 };
@@ -157,7 +170,12 @@ export const useRemoveDestinationFromTrip = (tripId: string) => {
       queryClient.removeQueries({
         queryKey: ['tripDestination', tripId, destinationId],
       });
+      queryClient.invalidateQueries({ queryKey: ["destinations"] });
+      queryClient.invalidateQueries({ queryKey: ["trips"] });
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
+      queryClient.invalidateQueries({
+        queryKey: ["destination", destinationId, { withRelations: true }],
+      });
     },
   });
 };

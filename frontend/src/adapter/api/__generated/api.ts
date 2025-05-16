@@ -104,11 +104,11 @@ export interface Destination {
      */
     'id': string;
     /**
-     * List of trips linked to the trip (present if withRelations=true).
-     * @type {Array<TripDestination>}
+     * List of trips linked to the destination (present if withRelations=true).
+     * @type {Array<DestinationTrip>}
      * @memberof Destination
      */
-    'trips'?: Array<TripDestination>;
+    'trips'?: Array<DestinationTrip>;
 }
 /**
  * 
@@ -171,6 +171,31 @@ export interface DestinationCreate {
      * @memberof DestinationCreate
      */
     'activities': Array<Activity>;
+}
+/**
+ * 
+ * @export
+ * @interface DestinationTrip
+ */
+export interface DestinationTrip {
+    /**
+     * Start date for this destination within the trip (YYYY-MM-DD).
+     * @type {string}
+     * @memberof DestinationTrip
+     */
+    'startDate'?: string;
+    /**
+     * End date for this destination within the trip (YYYY-MM-DD).
+     * @type {string}
+     * @memberof DestinationTrip
+     */
+    'endDate'?: string;
+    /**
+     * 
+     * @type {Trip}
+     * @memberof DestinationTrip
+     */
+    'trip'?: Trip;
 }
 /**
  * 
@@ -612,42 +637,6 @@ export interface TripCreate {
  */
 export interface TripDestination {
     /**
-     * Unique identifier for the destination itself.
-     * @type {string}
-     * @memberof TripDestination
-     */
-    'id': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TripDestination
-     */
-    'name': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TripDestination
-     */
-    'description'?: string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof TripDestination
-     */
-    'images'?: Array<string>;
-    /**
-     * 
-     * @type {Array<Activity>}
-     * @memberof TripDestination
-     */
-    'activities': Array<Activity>;
-    /**
-     * ID of the trip this destination is linked to.
-     * @type {string}
-     * @memberof TripDestination
-     */
-    'tripId': string;
-    /**
      * Start date for this destination within the trip (YYYY-MM-DD).
      * @type {string}
      * @memberof TripDestination
@@ -659,6 +648,12 @@ export interface TripDestination {
      * @memberof TripDestination
      */
     'endDate'?: string;
+    /**
+     * 
+     * @type {Destination}
+     * @memberof TripDestination
+     */
+    'destination': Destination;
 }
 /**
  * 

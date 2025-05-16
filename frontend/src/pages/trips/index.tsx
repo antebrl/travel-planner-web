@@ -1,18 +1,18 @@
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Calendar, Plus, Search, X, Loader2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
-import { format, parseISO } from 'date-fns';
-import { Trip } from '@/adapter/api/__generated/api';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useToast } from '@/hooks/use-toast';
-import { useTrips } from '@/adapter/api/useTrips';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Calendar, Map, Plus, Search, X, Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { format, parseISO } from "date-fns";
+import { Trip } from "@/adapter/api/__generated/api";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
+import { useTrips } from "@/adapter/api/useTrips";
 
 const Trips = () => {
   const { toast } = useToast();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const { data: trips = [], isLoading, error } = useTrips();
 
@@ -20,12 +20,12 @@ const Trips = () => {
   useEffect(() => {
     if (error) {
       toast({
-        title: 'Error loading trips',
+        title: "Error loading trips",
         description:
           error instanceof Error
             ? error.message
-            : 'An unexpected error occurred',
-        variant: 'destructive',
+            : "An unexpected error occurred",
+        variant: "destructive",
       });
     }
   }, [error, toast]);
@@ -57,7 +57,7 @@ const Trips = () => {
               />
             ) : (
               <div className="w-full h-full bg-muted flex items-center justify-center">
-                <Calendar className="h-12 w-12 text-muted-foreground/40" />
+                <Map className="h-12 w-12 text-muted-foreground/40" />
               </div>
             )}
             {isPast && (
@@ -68,30 +68,42 @@ const Trips = () => {
           </div>
           <CardContent className="p-4">
             <h2 className="text-xl font-semibold line-clamp-1">{trip.name}</h2>
-            <p className="text-muted-foreground text-sm line-clamp-2 mt-1 h-10">
-              {trip.description || 'No description'}
+            <p className="text-muted-foreground text-sm line-clamp-2 mt-1">
+              {trip.description || "No description"}
             </p>
 
             {startDate && endDate && (
               <div className="flex items-center gap-1 mt-3 text-sm text-muted-foreground">
                 <Calendar className="h-4 w-4 flex-shrink-0" />
                 <span>
-                  {format(startDate, 'MMM d')} -{' '}
-                  {format(endDate, 'MMM d, yyyy')}
+                  {format(startDate, "MMM d")} -{" "}
+                  {format(endDate, "MMM d, yyyy")}
                 </span>
               </div>
             )}
+
+            <div className="flex justify-between items-center mt-3">
+              <div className="text-sm">
+                {trip.participants?.length || 0}{" "}
+                {trip.participants?.length === 1 ? "traveler" : "travelers"}
+              </div>
+              {trip.budget !== undefined && (
+                <div className="text-sm font-medium">
+                  ${(trip.budget / 100).toLocaleString()}
+                </div>
+              )}
+            </div>
 
             {destinations.length > 0 && (
               <div className="mt-3">
                 <p className="text-xs font-medium mb-1">Destinations:</p>
                 <div className="flex flex-wrap gap-1">
-                  {destinations.slice(0, 3).map((destination) => (
+                  {destinations.slice(0, 3).map((destination, index) => (
                     <div
-                      key={destination.id}
+                      key={index}
                       className="text-xs bg-muted px-2 py-1 rounded-full"
                     >
-                      {destination.name}
+                      {destination.destination.name}
                     </div>
                   ))}
                   {destinations.length > 3 && (
@@ -102,18 +114,6 @@ const Trips = () => {
                 </div>
               </div>
             )}
-
-            <div className="flex justify-between items-center mt-3">
-              <div className="text-sm">
-                {trip.participants?.length || 0}{' '}
-                {trip.participants?.length === 1 ? 'traveler' : 'travelers'}
-              </div>
-              {trip.budget !== undefined && (
-                <div className="text-sm font-medium">
-                  ${(trip.budget / 100).toLocaleString()}
-                </div>
-              )}
-            </div>
           </CardContent>
         </Card>
       </Link>
@@ -169,7 +169,7 @@ const Trips = () => {
                 size="icon"
                 className="absolute right-0 top-0"
                 onClick={() => {
-                  setSearchQuery('');
+                  setSearchQuery("");
                   setShowSearch(false);
                 }}
               >
@@ -209,7 +209,7 @@ const Trips = () => {
               <Button
                 variant="outline"
                 onClick={() => {
-                  setSearchQuery('');
+                  setSearchQuery("");
                   setShowSearch(false);
                 }}
               >

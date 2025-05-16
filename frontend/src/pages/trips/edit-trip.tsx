@@ -51,10 +51,10 @@ const EditTrip = () => {
       form.reset({
         name: trip.name,
         description: trip.description || "",
-        imageUrl: trip.imageUrl || "",
-        startDate: trip.startDate || "",
-        endDate: trip.endDate || "",
-        budget: trip.budget,
+        imageUrl: trip.imageUrl || undefined,
+        startDate: trip.startDate || undefined,
+        endDate: trip.endDate || undefined,
+        budget: trip.budget || undefined,
       });
     }
   }, [trip, form]);

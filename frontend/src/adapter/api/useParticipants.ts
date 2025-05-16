@@ -25,6 +25,7 @@ export const useAddParticipant = (tripId: string) => {
     onSuccess: () => {
       // Invalidate trip data to refresh participants
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
+      queryClient.invalidateQueries({ queryKey: ["trips"] });
     },
   });
 };
@@ -50,6 +51,7 @@ export const useRemoveParticipant = (tripId: string) => {
     onSuccess: () => {
       // Invalidate trip data to refresh participants
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
+      queryClient.invalidateQueries({ queryKey: ["trips"] });
     },
   });
 };
