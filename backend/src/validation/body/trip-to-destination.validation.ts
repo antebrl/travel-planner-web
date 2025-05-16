@@ -23,7 +23,7 @@ import { dateString } from '../zod-helpers.validation';
  *           description: Optional end date for this destination within the trip (YYYY-MM-DD).
  *       required:
  *         - destinationId
- * 
+ *
  *     TripDestinationCreateNew:
  *       allOf:
  *         - $ref: '#/components/schemas/DestinationCreate'
@@ -40,7 +40,7 @@ import { dateString } from '../zod-helpers.validation';
  *       required:
  *         - name
  *         - activities
- * 
+ *
  *     TripDestinationUpdate:
  *       type: object
  *       properties:
@@ -52,45 +52,26 @@ import { dateString } from '../zod-helpers.validation';
  *           type: string
  *           format: date
  *           description: Optional updated end date for this destination within the trip (YYYY-MM-DD).
- * 
+ *
  *     TripDestination:
  *       type: object
  *       properties:
- *         id:
- *           type: string
- *           format: uuid
- *           description: Unique identifier for the destination itself.
- *         name:
- *           type: string
- *         description:
- *           type: string
- *         images:
- *           type: array
- *           items:
- *             type: string
- *             format: url
- *         activities:
- *           type: array
- *           items:
- *             $ref: '#/components/schemas/Activity'
- *         tripId:
- *            type: string
- *            format: uuid
- *            description: ID of the trip this destination is linked to.
  *         startDate:
  *           type: string
  *           format: date
  *           description: Start date for this destination within the trip (YYYY-MM-DD).
+ *           example: '2025-05-15'
  *         endDate:
  *           type: string
  *           format: date
  *           description: End date for this destination within the trip (YYYY-MM-DD).
+ *           example: '2025-05-18'
+ *         destination:
+ *           $ref: '#/components/schemas/Destination'
+ *           description: The destination details.
  *       required:
- *         - id
- *         - name
- *         - activities
- *         - tripId
- * 
+ *         - destination
+ *
  *     WeatherForecast:
  *       type: object
  *       description: Placeholder for the structure of weather forecast data. Actual structure depends on the weather service used.

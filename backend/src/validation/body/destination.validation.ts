@@ -19,7 +19,7 @@ import { destination } from '../../database/schema/destination.schema';
  *           example: Champ de Mars, 5 Av. Anatole France, 75007 Paris, France
  *       required:
  *         - name
- * 
+ *
  *     DestinationBase:
  *       type: object
  *       properties:
@@ -44,18 +44,35 @@ import { destination } from '../../database/schema/destination.schema';
  *           items:
  *             $ref: '#/components/schemas/Activity'
  *           description: List of activities available at the destination.
- * 
+ *
  *     DestinationCreate:
  *       allOf:
  *         - $ref: '#/components/schemas/DestinationBase'
  *       required:
  *         - name
  *         - activities
- * 
+ *
  *     DestinationUpdate:
  *       allOf:
  *         - $ref: '#/components/schemas/DestinationBase'
- * 
+ *
+ *     DestinationTrip:
+ *       type: object
+ *       properties:
+ *         startDate:
+ *           type: string
+ *           format: date
+ *           description: Start date for this destination within the trip (YYYY-MM-DD).
+ *           example: '2025-05-15'
+ *         endDate:
+ *           type: string
+ *           format: date
+ *           description: End date for this destination within the trip (YYYY-MM-DD).
+ *           example: '2025-05-18'
+ *         trip:
+ *           $ref: '#/components/schemas/Trip'
+ *           description: The trip associated with this destination.
+ *
  *     Destination:
  *       allOf:
  *         - $ref: '#/components/schemas/DestinationBase'
@@ -69,8 +86,8 @@ import { destination } from '../../database/schema/destination.schema';
  *             trips:
  *               type: array
  *               items:
- *                 $ref: '#/components/schemas/TripDestination'
- *               description: List of trips linked to the trip (present if withRelations=true).
+ *                 $ref: '#/components/schemas/DestinationTrip'
+ *               description: List of trips linked to the destination (present if withRelations=true).
  *           required:
  *             - id
  *             - name
