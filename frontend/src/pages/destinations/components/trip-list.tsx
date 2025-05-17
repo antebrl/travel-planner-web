@@ -6,13 +6,12 @@ import { DestinationTrip } from "@/adapter/api/__generated/api";
 import { TripCard } from "./trip-card";
 
 interface TripListProps {
-  trips: DestinationTrip[];
-  destinationId: string;
+  destinationTrips: DestinationTrip[];
 }
 
-export const TripList = ({ trips, destinationId }: TripListProps) => {
+export const TripList = ({ destinationTrips }: TripListProps) => {
   // If there are no trips, show a message
-  if (!trips || trips.length === 0) {
+  if (!destinationTrips || destinationTrips.length === 0) {
     return (
       <Card>
         <CardContent className="flex flex-col items-center justify-center py-12">
@@ -29,23 +28,13 @@ export const TripList = ({ trips, destinationId }: TripListProps) => {
     );
   }
   return (
-    <>
-      {" "}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-        {trips.map((destinationTrip) => (
-          <TripCard
-            key={destinationTrip.trip?.id}
-            destinationTrip={destinationTrip}
-          />
-        ))}
-      </div>
-      <div className="flex justify-center mt-4">
-        <Button variant="outline" asChild>
-          <Link to={`/destinations/${destinationId}/trips`}>
-            View All Trips
-          </Link>
-        </Button>
-      </div>
-    </>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+      {destinationTrips.map((destinationTrip) => (
+        <TripCard
+          key={destinationTrip.trip?.id}
+          destinationTrip={destinationTrip}
+        />
+      ))}
+    </div>
   );
 };

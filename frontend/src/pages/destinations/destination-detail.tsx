@@ -189,45 +189,6 @@ const DestinationDetail = () => {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <LayoutList className="h-5 w-5" />
-                  Activities
-                </CardTitle>
-                <CardDescription>
-                  Things to do in {destination.name}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {destination.activities && destination.activities.length > 0 ? (
-                  <ul className="space-y-2">
-                    {destination.activities.map((activity, index) => (
-                      <li key={index} className="flex items-start gap-3">
-                        <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-sm flex-shrink-0 mt-0.5">
-                          {index + 1}
-                        </div>
-                        <span>
-                          {typeof activity === "object"
-                            ? activity.name
-                            : activity}
-                        </span>
-                        {activity.address && (
-                          <span className="text-sm text-muted-foreground ml-2">
-                            - {activity.address}
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-muted-foreground">
-                    No activities listed for this destination.
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-
             <Tabs defaultValue="trips">
               <TabsList className="w-full">
                 <TabsTrigger value="trips" className="flex-1">
@@ -241,7 +202,7 @@ const DestinationDetail = () => {
               </TabsList>{" "}
               <TabsContent value="trips">
                 {" "}
-                <TripList trips={trips} destinationId={destination.id} />
+                <TripList destinationTrips={trips} />
               </TabsContent>{" "}
               {hasImages && (
                 <TabsContent value="images">
@@ -282,23 +243,39 @@ const DestinationDetail = () => {
 
             <Card>
               <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
+                <CardTitle className="flex items-center gap-2">
+                  <LayoutList className="h-5 w-5" />
+                  Activities
+                </CardTitle>
+                <CardDescription>
+                  Things to do in {destination.name}
+                </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-2">
-                <Button className="w-full" asChild>
-                  <Link to="/trips/new">Plan a Trip Here</Link>
-                </Button>
-                <Button variant="outline" className="w-full" asChild>
-                  <Link to={`/destinations/${destination.id}/edit`}>
-                    Edit Destination
-                  </Link>
-                </Button>{" "}
-                {hasTrips && (
-                  <Button variant="secondary" className="w-full" asChild>
-                    <Link to={`/destinations/${destination.id}/trips`}>
-                      View Related Trips
-                    </Link>
-                  </Button>
+              <CardContent>
+                {destination.activities && destination.activities.length > 0 ? (
+                  <ul className="space-y-2">
+                    {destination.activities.map((activity, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-sm flex-shrink-0 mt-0.5">
+                          {index + 1}
+                        </div>
+                        <span>
+                          {typeof activity === "object"
+                            ? activity.name
+                            : activity}
+                        </span>
+                        {activity.address && (
+                          <span className="text-sm text-muted-foreground ml-2">
+                            - {activity.address}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-muted-foreground">
+                    No activities listed for this destination.
+                  </p>
                 )}
               </CardContent>
             </Card>

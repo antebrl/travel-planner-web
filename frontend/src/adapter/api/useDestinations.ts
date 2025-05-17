@@ -92,6 +92,8 @@ export const useUpdateDestination = (id: string) => {
       queryClient.setQueryData(["destination", id], data);
       // Also invalidate the list query
       queryClient.invalidateQueries({ queryKey: ["destinations"] });
+      // Ensure we refetch the trip data to get fresh data from the server
+      queryClient.invalidateQueries({ queryKey: ["destination", id] });
     },
   });
 };

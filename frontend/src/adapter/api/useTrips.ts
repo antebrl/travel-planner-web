@@ -4,14 +4,25 @@ import { handleApiError } from './common';
 import { TripCreate, TripUpdate } from './__generated';
 
 // Hook for fetching all trips
-export const useTrips = () => {
+export const useTrips = (filters?: {
+  search?: string;
+  destinationId?: string;
+  startDate?: string;
+  endDate?: string;
+}) => {
   const apiClient = useApiClient();
 
   return useQuery({
-    queryKey: ['trips'],
+    queryKey: ['trips', filters],
     queryFn: async () => {
       try {
-        const response = await apiClient.trips.tripsGet();
+        const response = await apiClient.trips.tripsGet(
+          filters?.search,
+          filters?.destinationId,
+          true,
+          filters?.startDate,
+          filters?.endDate
+        );
         return response.data;
       } catch (error) {
         throw new Error(handleApiError(error));

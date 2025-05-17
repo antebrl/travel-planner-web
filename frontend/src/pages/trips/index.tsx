@@ -1,43 +1,84 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Calendar, Map, Plus, Search, X, Loader2 } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { format, parseISO } from "date-fns";
-import { Trip } from "@/adapter/api/__generated/api";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useToast } from "@/hooks/use-toast";
-import { useTrips } from "@/adapter/api/useTrips";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Calendar, Map, Plus, Search, X, Filter } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { format, parseISO } from 'date-fns';
+import { Trip } from '@/adapter/api/__generated/api';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
+import { useTrips } from '@/adapter/api/useTrips';
+import FilterDialog from './components/filter-dialog';
 
 const Trips = () => {
   const { toast } = useToast();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
   const [showSearch, setShowSearch] = useState(false);
-  const { data: trips = [], isLoading, error } = useTrips();
+  const [showFilter, setShowFilter] = useState(false);
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
+
+  // Get filter values from URL
+  const filters = {
+    search: searchParams.get('search') || undefined,
+    destinationId: searchParams.get('destinationId') || undefined,
+    startDate: searchParams.get('startDate') || undefined,
+    endDate: searchParams.get('endDate') || undefined,
+  };
+
+  const { data: trips = [], isLoading, error } = useTrips(filters);
 
   // Show toast on error
   useEffect(() => {
     if (error) {
       toast({
-        title: "Error loading trips",
+        title: 'Error loading trips',
         description:
           error instanceof Error
             ? error.message
-            : "An unexpected error occurred",
-        variant: "destructive",
+            : 'An unexpected error occurred',
+        variant: 'destructive',
       });
     }
   }, [error, toast]);
 
-  const filteredTrips =
-    searchQuery && trips
-      ? trips.filter(
-          (trip) =>
-            trip.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            trip.description?.toLowerCase().includes(searchQuery.toLowerCase())
-        )
-      : trips;
+  // Update URL when search changes
+  const updateSearchParams = (newParams: Record<string, string | undefined>) => {
+    const params = new URLSearchParams(searchParams);
+    Object.entries(newParams).forEach(([key, value]) => {
+      if (value) {
+        params.set(key, value);
+      } else {
+        params.delete(key);
+      }
+    });
+    setSearchParams(params);
+  };
+
+  const handleSearchChange = (query: string) => {
+    setSearchQuery(query);
+    updateSearchParams({ search: query || undefined });
+  };
+
+  const handleFilterApply = (newFilters: {
+    destinationId?: string;
+    startDate?: string;
+    endDate?: string;
+  }) => {
+    updateSearchParams({
+      ...newFilters,
+      search: searchQuery || undefined,
+    });
+  };
+
+  const clearAllFilters = () => {
+    setSearchQuery('');
+    setShowSearch(false);
+    setSearchParams(new URLSearchParams());
+  };
+
+  const hasActiveFilters =
+    filters.destinationId || filters.startDate || filters.endDate;
 
   const renderTripCard = (trip: Trip) => {
     const startDate = trip.startDate ? parseISO(trip.startDate) : null;
@@ -69,23 +110,23 @@ const Trips = () => {
           <CardContent className="p-4">
             <h2 className="text-xl font-semibold line-clamp-1">{trip.name}</h2>
             <p className="text-muted-foreground text-sm line-clamp-2 mt-1">
-              {trip.description || "No description"}
+              {trip.description || 'No description'}
             </p>
 
             {startDate && endDate && (
               <div className="flex items-center gap-1 mt-3 text-sm text-muted-foreground">
                 <Calendar className="h-4 w-4 flex-shrink-0" />
                 <span>
-                  {format(startDate, "MMM d")} -{" "}
-                  {format(endDate, "MMM d, yyyy")}
+                  {format(startDate, 'MMM d')} -{' '}
+                  {format(endDate, 'MMM d, yyyy')}
                 </span>
               </div>
             )}
 
             <div className="flex justify-between items-center mt-3">
               <div className="text-sm">
-                {trip.participants?.length || 0}{" "}
-                {trip.participants?.length === 1 ? "traveler" : "travelers"}
+                {trip.participants?.length || 0}{' '}
+                {trip.participants?.length === 1 ? 'traveler' : 'travelers'}
               </div>
               {trip.budget !== undefined && (
                 <div className="text-sm font-medium">
@@ -161,7 +202,7 @@ const Trips = () => {
               <Input
                 placeholder="Search trips..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 className="w-full"
               />
               <Button
@@ -169,7 +210,7 @@ const Trips = () => {
                 size="icon"
                 className="absolute right-0 top-0"
                 onClick={() => {
-                  setSearchQuery("");
+                  handleSearchChange('');
                   setShowSearch(false);
                 }}
               >
@@ -185,6 +226,14 @@ const Trips = () => {
               <Search className="h-4 w-4" />
             </Button>
           )}
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setShowFilter(true)}
+            className={hasActiveFilters ? 'bg-primary/10' : ''}
+          >
+            <Filter className="h-4 w-4" />
+          </Button>
           <Button asChild>
             <Link to="/trips/new">
               <Plus className="h-4 w-4 mr-2" />
@@ -194,26 +243,31 @@ const Trips = () => {
         </div>
       </div>
 
+      <FilterDialog
+        open={showFilter}
+        onOpenChange={setShowFilter}
+        filters={{
+          destinationId: filters.destinationId,
+          startDate: filters.startDate,
+          endDate: filters.endDate,
+        }}
+        onApplyFilters={handleFilterApply}
+      />
+
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {renderSkeletons()}
         </div>
-      ) : filteredTrips.length === 0 ? (
+      ) : trips.length === 0 ? (
         <div className="text-center py-16">
-          {searchQuery ? (
+          {searchQuery || hasActiveFilters ? (
             <>
               <p className="text-xl font-medium mb-2">No trips found</p>
               <p className="text-muted-foreground mb-4">
-                Try adjusting your search criteria
+                Try adjusting your search criteria or filters
               </p>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSearchQuery("");
-                  setShowSearch(false);
-                }}
-              >
-                Clear Search
+              <Button variant="outline" onClick={clearAllFilters}>
+                Clear All Filters
               </Button>
             </>
           ) : (
@@ -233,7 +287,7 @@ const Trips = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTrips.map(renderTripCard)}
+          {trips.map(renderTripCard)}
         </div>
       )}
     </div>

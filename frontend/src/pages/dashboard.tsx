@@ -4,15 +4,15 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { format } from 'date-fns';
-import { Calendar, Globe, MapPin, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { useTrips } from '@/adapter/api/useTrips';
-import { useDestinations } from '@/adapter/api/useDestinations';
-import { Trip } from '@/adapter/api/__generated';
+} from "@/components/ui/card";
+import { format } from "date-fns";
+import { Calendar, Globe, MapPin, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useTrips } from "@/adapter/api/useTrips";
+import { useDestinations } from "@/adapter/api/useDestinations";
+import { Trip } from "@/adapter/api/__generated";
 
 const Dashboard = () => {
   const { data: trips = [] } = useTrips();
@@ -25,18 +25,15 @@ const Dashboard = () => {
     )
     .sort(
       (a, b) =>
-        new Date(a.startDate || '').getTime() -
-        new Date(b.startDate || '').getTime()
+        new Date(a.startDate || "").getTime() -
+        new Date(b.startDate || "").getTime()
     )
     .slice(0, 3);
-
   // Get popular destinations (those with most trips)
   const popularDestinations = [...destinations]
     .map((destination) => ({
       ...destination,
-      tripCount: trips.filter((trip) =>
-        trip.destinations?.some((dest) => dest.id === destination.id)
-      ).length,
+      tripCount: destination.trips?.length || 0,
     }))
     .sort((a, b) => b.tripCount - a.tripCount)
     .slice(0, 3);
@@ -140,7 +137,7 @@ const Dashboard = () => {
                   <Card className="overflow-hidden trip-card-hover border-0 shadow-md">
                     <div className="h-40 overflow-hidden">
                       <img
-                        src={trip.imageUrl || '/placeholder-trip.jpg'}
+                        src={trip.imageUrl || "/placeholder-trip.jpg"}
                         alt={trip.name}
                         className="w-full h-full object-cover"
                       />
@@ -152,20 +149,20 @@ const Dashboard = () => {
                       <div className="flex items-center mt-2 text-sm text-muted-foreground">
                         <Calendar className="h-4 w-4 mr-1" />
                         {trip.startDate &&
-                          format(new Date(trip.startDate), 'MMM d, yyyy')}
+                          format(new Date(trip.startDate), "MMM d, yyyy")}
                       </div>
                       <div className="flex items-center justify-between mt-2">
                         <Badge variant="outline" className="text-xs">
-                          {trip.destinations?.length || 0}{' '}
+                          {trip.destinations?.length || 0}{" "}
                           {(trip.destinations?.length || 0) === 1
-                            ? 'destination'
-                            : 'destinations'}
+                            ? "destination"
+                            : "destinations"}
                         </Badge>
                         <div className="text-sm text-muted-foreground">
-                          {trip.participants?.length || 0}{' '}
+                          {trip.participants?.length || 0}{" "}
                           {(trip.participants?.length || 0) === 1
-                            ? 'traveler'
-                            : 'travelers'}
+                            ? "traveler"
+                            : "travelers"}
                         </div>
                       </div>
                     </CardContent>
@@ -220,7 +217,7 @@ const Dashboard = () => {
                         src={
                           destination.images && destination.images.length > 0
                             ? destination.images[0]
-                            : '/placeholder-destination.jpg'
+                            : "/placeholder-destination.jpg"
                         }
                         alt={destination.name}
                         className="w-full h-full object-cover"
@@ -235,8 +232,8 @@ const Dashboard = () => {
                       </p>
                       <div className="mt-2">
                         <Badge variant="secondary" className="text-xs">
-                          {destination.tripCount}{' '}
-                          {destination.tripCount === 1 ? 'trip' : 'trips'}
+                          {destination.tripCount}{" "}
+                          {destination.tripCount === 1 ? "trip" : "trips"}
                         </Badge>
                       </div>
                     </CardContent>

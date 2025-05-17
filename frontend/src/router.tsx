@@ -3,7 +3,6 @@ import Destinations from "@/pages/destinations";
 import DestinationDetail from "@/pages/destinations/destination-detail";
 import EditDestination from "@/pages/destinations/edit-destination";
 import NewDestination from "@/pages/destinations/new-destination";
-import TripsForDestination from "@/pages/destinations/trips-for-destination";
 import NotFound from "@/pages/not-found";
 import Trips from "@/pages/trips";
 import EditTrip from "@/pages/trips/edit-trip";
@@ -52,10 +51,6 @@ const router = createBrowserRouter([
       {
         path: "/destinations/:id/edit",
         element: <EditDestination />,
-      },
-      {
-        path: "/destinations/:id/trips",
-        element: <TripsForDestination />,
       },
       {
         path: "*",
