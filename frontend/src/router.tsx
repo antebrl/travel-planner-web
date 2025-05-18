@@ -1,13 +1,13 @@
 import Dashboard from '@/pages/dashboard';
 import Destinations from '@/pages/destinations';
-import DestinationDetail from '@/pages/destinations/destination-detail';
+import DestinationDetails from '@/pages/destinations/destination-details';
 import EditDestination from '@/pages/destinations/edit-destination';
 import NewDestination from '@/pages/destinations/new-destination';
 import NotFound from '@/pages/not-found';
 import Trips from '@/pages/trips';
 import EditTrip from '@/pages/trips/edit-trip';
 import NewTrip from '@/pages/trips/new-trip';
-import TripDetail from '@/pages/trips/trip-detail';
+import TripDetails from '@/pages/trips/trip-details';
 import { createBrowserRouter } from 'react-router-dom';
 import Layout from '@/layout/layout';
 import { Outlet } from 'react-router-dom';
@@ -34,7 +34,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/trips/:id',
-        element: <TripDetail />,
+        element: <TripDetails />,
       },
       {
         path: '/trips/:id/edit',
@@ -50,7 +50,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/destinations/:id',
-        element: <DestinationDetail />,
+        element: <DestinationDetails />,
       },
       {
         path: '/destinations/:id/edit',

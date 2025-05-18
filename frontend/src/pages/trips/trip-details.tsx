@@ -48,7 +48,7 @@ import { Badge } from '@/components/ui/badge';
 import TripDestinationDialog from '@/pages/trips/components/trip-destination-dialog';
 import { TripDestination } from '@/adapter/api/__generated';
 
-const TripDetail = () => {
+const TripDetails = () => {
   const { id } = useParams<{ id: string }>();
   const { data: trip, error } = useTripById(id || '');
   const { mutateAsync: deleteTripMutation } = useDeleteTrip();
@@ -515,4 +515,4 @@ const TripDetail = () => {
   );
 };
 
-export default TripDetail;
+export default TripDetails;

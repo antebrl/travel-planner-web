@@ -40,7 +40,6 @@
 ### Prerequisites
 
 - Node.js and pnpm
-- PostgreSQL
 - Docker
 
 **Get a API Key** <br>

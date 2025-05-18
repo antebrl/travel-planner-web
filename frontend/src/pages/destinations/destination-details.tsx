@@ -36,7 +36,7 @@ import {
 import { TripList } from './components/trip-list';
 import { HeroImageGallery, PhotoGallery } from './components/photo-gallery';
 
-const DestinationDetail = () => {
+const DestinationDetails = () => {
   const { id } = useParams<{ id: string }>();
   const { data: destination, error } = useDestinationById(id || '', true); // Explicitly request relations
   const { mutateAsync: deleteDestinationMutation } = useDeleteDestination();
@@ -297,4 +297,4 @@ const DestinationDetail = () => {
   );
 };
 
-export default DestinationDetail;
+export default DestinationDetails;
