@@ -43,7 +43,7 @@
 - Docker
 
 **Get a API Key** <br>
-If you want to test the [Freestyle Task #2](#freestyle-task-2) weather api integration, you need to provide an api-key in the [docker-compose.yml](/docker-compose.yml) as `WEATHER_API_KEY`.
+If you want to test the [Freestyle Task #2](#freestyle-task-2) weather api integration, you need to provide an api-key in the [docker-compose.yml](./docker-compose.yml) as `WEATHER_API_KEY`.
 
 Please sign up for a free api-key at [VisualCrossing API Sign-Up](https://www.visualcrossing.com/sign-up/). You can copy your api-key if you are signed in at [VisualCrossing API account page](https://www.visualcrossing.com/account/).
 
@@ -89,8 +89,8 @@ pnpm start
 
 ## Project Structure
 The project is orgonazied similar to the demo-project of this course. I adjusted some parts to have a more maintainable structure:
-- [id-param.middleware.ts](/src/middleware/id-param.middleware.ts): Middleware to validate the id-params of the request. This avoids redundant code in the controller.
-- [request-parameter.validation.ts](/src/validation/request-parameter.validation.ts): Validation utilities for query parameters that can be reused across controllers.
+- [id-param.middleware.ts](./src/middleware/id-param.middleware.ts): Middleware to validate the id-params of the request. This avoids redundant code in the controller.
+- [request-parameter.validation.ts](./src/validation/request-parameter.validation.ts): Validation utilities for query parameters that can be reused across controllers.
 - split up `/validation` into subdirectories to better organize validation logic and improve code reusability.
 - split up `/routes` into subdirectories to better organize validation logic and improve code reusability.
 - implemented swagger annotations directly in the code.
@@ -200,7 +200,7 @@ Base URL for all trip-related endpoints
 
 You can explore and test the API using the Swagger UI at: http://localhost:3000/api-docs
 
-A [Postman Collection](/docs/FWE-Travel-Homework.postman_collection.json) is also available for manual testing the API.
+A [Postman Collection](./docs/FWE-Travel-Homework.postman_collection.json) is also available for manual testing the API.
 
 ### Automated Testing
 
@@ -209,13 +209,13 @@ This project utilizes a comprehensive suite of service-level (black-box) tests t
 The tests are organized by feature area:
 
 - **Trip Management:**
-  - Core CRUD operations for trips ([`trip.api.spec.ts`](/backend/test/trip.api.spec.ts))
-  - Managing trip participants ([`trip-participant.api.spec.ts`](/backend/test/trip-participant.api.spec.ts))
-  - Managing expenses within trips ([`expense.api.spec.ts`](/backend/test/expense.api.spec.ts))
-  - Associating destinations with trips ([`trip-to-destination.api.spec.ts`](/backend/test/trip-to-destination.api.spec.ts))
-  - Weather forecast integration for destinations (using mocked API) ([`destination-weather.api.spec.ts`](/backend/test/destination-weather.api.spec.ts))
-- **Destination Management:** Core CRUD operations for destinations ([`destination.api.spec.ts`](/backend/test/destination.api.spec.ts))
-- **API Health:** Verifying the health check endpoint ([`health.api.spec.ts`](/backend/test/health.api.spec.ts))
+  - Core CRUD operations for trips ([`trip.api.spec.ts`](./test/trip.api.spec.ts))
+  - Managing trip participants ([`trip-participant.api.spec.ts`](./test/trip-participant.api.spec.ts))
+  - Managing expenses within trips ([`expense.api.spec.ts`](./test/expense.api.spec.ts))
+  - Associating destinations with trips ([`trip-to-destination.api.spec.ts`](./test/trip-to-destination.api.spec.ts))
+  - Weather forecast integration for destinations (using mocked API) ([`destination-weather.api.spec.ts`](./test/destination-weather.api.spec.ts))
+- **Destination Management:** Core CRUD operations for destinations ([`destination.api.spec.ts`](./test/destination.api.spec.ts))
+- **API Health:** Verifying the health check endpoint ([`health.api.spec.ts`](./test/health.api.spec.ts))
 
 ### Test Coverage
 
@@ -256,7 +256,7 @@ The trip management system was extended with expense management functionality. T
 
 ### Integration
 
-A new schema ([expense.schema.ts](/src/database/schema/expense.schema.ts)) was created for the expense management functionality. This schema defines the structure of the expense data:
+A new schema ([expense.schema.ts](./src/database/schema/expense.schema.ts)) was created for the expense management functionality. This schema defines the structure of the expense data:
 
 ```
 - tripId: string (UUID, required, must be a trip)
@@ -267,8 +267,8 @@ A new schema ([expense.schema.ts](/src/database/schema/expense.schema.ts)) was c
 - paidById: string (UUID, optional, must be a participant in the trip)
 ```
 
-A new repository ([expense.repository.ts](/src/database/repository/expense.repository.ts)) was created for the expense management functionality. This repository handles all database operations related to expenses, including creating, updating, deleting, and retrieving expenses.
-The repository is used in the expense controller ([expense.controller.ts](/src/controller/expense.controller.ts)) to handle incoming requests and interact with the database.
+A new repository ([expense.repository.ts](./src/database/repository/expense.repository.ts)) was created for the expense management functionality. This repository handles all database operations related to expenses, including creating, updating, deleting, and retrieving expenses.
+The repository is used in the expense controller ([expense.controller.ts](./src/controller/expense.controller.ts)) to handle incoming requests and interact with the database.
 
 ### API Endpoints
 
@@ -356,15 +356,17 @@ The repository is used in the expense controller ([expense.controller.ts](/src/c
   - Free tier includes 1000 tokens a day.
   - Easy to use and well-documented API.
 
+To test this, refer to [Get API-Key section](../README.md#prerequisites) in the main README file. You need to provide an API key in the [docker-compose.yml](../docker-compose.yml) as `WEATHER_API_KEY`.
+
 > **Note**
 >
-> To test this, refer to [Get API-Key section](../README.md#prerequisites) in the main README file. You need to provide an API key in the [docker-compose.yml](../docker-compose.yml) as `WEATHER_API_KEY`.
->
 > To avoid being rate-limited, please do not select large date ranges for your destinations in trips.
+>
+> Also make sure the name of the destination is matching a real location e.g. a city like "Paris" or "Berlin". The name of the destination is used to fetch the weather data for simplicity.
 
 ### Integration
 
-A new repository ([weather.repository.ts](/src/database/repository/weather.repository.ts)) was created for the weather API integration to handle fetching the weather api with `(location, startDate, endDate)` parameters. The repository is used in the trip controller ([trip.controller.ts](/src/controller/trip.controller.ts)) to fetch the weather data. The trip controller therefore
+A new repository ([weather.repository.ts](./src/database/repository/weather.repository.ts)) was created for the weather API integration to handle fetching the weather api with `(location, startDate, endDate)` parameters. The repository is used in the trip controller ([trip.controller.ts](./src/controller/trip.controller.ts)) to fetch the weather data. The trip controller therefore
 
 1. validates the request
 2. retrieves the start- and end-date and the location (for simplicity, the location is the destination name) of the destination

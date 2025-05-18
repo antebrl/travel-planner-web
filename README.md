@@ -35,7 +35,7 @@ Before you begin, ensure you have the following installed:
 - [Docker](https://www.docker.com/products/docker-desktop/) (including Docker Compose)
 
 **Get a API Key** <br>
-If you want to test the [Freestyle Task #2](#freestyle-task-2) weather api integration, you need to provide an api-key in the [docker-compose.yml](/docker-compose.yml) as `WEATHER_API_KEY`.
+If you want to test the [Freestyle Task #2](#freestyle-task-2) weather api integration, you need to provide an api-key in the [docker-compose.yml](./docker-compose.yml) as `WEATHER_API_KEY`.
 
 Please sign up for a free api-key at [VisualCrossing API Sign-Up](https://www.visualcrossing.com/sign-up/). You can copy your api-key if you are signed in at [VisualCrossing API account page](https://www.visualcrossing.com/account/).
 
