@@ -48,7 +48,7 @@ const TripDestinationDialog = ({
   // Fetch trip destinations
   const { data: tripData } = useTripDestinations(tripId);
 
-  if (error || !allDestinations?.length) {
+  if (open && (error || !allDestinations?.length)) {
     navigate('/destinations', { replace: true });
   }
 
