@@ -24,11 +24,11 @@ export const WeatherForecastPopup = ({
   onOpenChange,
 }: WeatherForecastPopupProps) => {
   const { toast } = useToast();
-  const { data: weatherData, error, isLoading } = useTripDestinationWeather(
-    tripId,
-    destinationId,
-    open,
-  );
+  const {
+    data: weatherData,
+    error,
+    isLoading,
+  } = useTripDestinationWeather(tripId, destinationId, open);
 
   // Show toast on error
   useEffect(() => {
