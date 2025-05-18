@@ -211,7 +211,16 @@ const NewTrip = () => {
                   <FormItem>
                     <FormLabel>Budget ($)</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="5000" {...field} />
+                      <Input
+                        type="number"
+                        placeholder="5000"
+                        {...field}
+                        value={field.value ? field.value / 100 : ''}
+                        onChange={(e) => {
+                          const value = e.target.value ? Math.round(parseFloat(e.target.value) * 100) : undefined;
+                          field.onChange(value);
+                        }}
+                      />
                     </FormControl>
                     <FormDescription>
                       Estimated total budget for the trip

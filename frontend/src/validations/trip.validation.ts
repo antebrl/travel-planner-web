@@ -4,10 +4,10 @@ import { dateString, numericString, urlString } from "./zod-helpers.validation";
 // Accept both string and number types for budget
 const budget = z
   .union([
-    numericString.refine((val) => val > 0, {
-      message: "Budget must be positive",
+    numericString.refine((val) => val > 0 && Number.isInteger(val), {
+      message: "Budget must be a positive integer",
     }),
-    z.number().positive("Budget must be positive"),
+    z.number().int("Budget must be an integer").positive("Budget must be positive"),
   ])
   .optional();
 

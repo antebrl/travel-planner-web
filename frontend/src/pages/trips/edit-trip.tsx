@@ -201,7 +201,15 @@ const EditTrip = () => {
                   <FormItem>
                     <FormLabel>Budget ($)</FormLabel>
                     <FormControl>
-                      <Input type="number" {...field} />
+                      <Input
+                        type="number"
+                        {...field}
+                        value={field.value ? field.value / 100 : ''}
+                        onChange={(e) => {
+                          const value = e.target.value ? Math.round(parseFloat(e.target.value) * 100) : undefined;
+                          field.onChange(value);
+                        }}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

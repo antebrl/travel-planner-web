@@ -297,11 +297,11 @@ const TripDetail = () => {
           <CardContent className="space-y-4">
             <div>
               <p className="font-semibold">Total Budget:</p>
-              <p>${totalBudget.toFixed(2)}</p>
+              <p>${(totalBudget / 100).toFixed(2)}</p>
             </div>
             <div>
               <p className="font-semibold">Total Expenses:</p>
-              <p>${totalExpenses.toFixed(2)}</p>
+              <p>${(totalExpenses / 100).toFixed(2)}</p>
             </div>
             <div>
               <p className="font-semibold">Remaining Budget:</p>
@@ -310,7 +310,7 @@ const TripDetail = () => {
                   remainingBudget < 0 ? "text-red-500" : "text-green-500"
                 }
               >
-                ${remainingBudget.toFixed(2)}
+                ${(remainingBudget / 100).toFixed(2)}
               </p>
             </div>
             <Progress

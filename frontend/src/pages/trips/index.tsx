@@ -130,7 +130,7 @@ const Trips = () => {
               </div>
               {trip.budget !== undefined && (
                 <div className="text-sm font-medium">
-                  ${(trip.budget / 100).toLocaleString()}
+                  ${(trip.budget / 100).toFixed(2)}
                 </div>
               )}
             </div>
