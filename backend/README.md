@@ -20,9 +20,14 @@
 ## Features
 
 - CRUD operations for trips and destinations
-- Search functionality for trips by name or date
-- Ability to add/remove destinations to/from trips
-- View all trips containing a specific destination
+- Search functionality for trips by name or date (`GET /api/trips` with query parameters)
+- Ability to add/remove destinations to/from trips (CRUD)
+- View all trips containing a specific destination (`GET /api/trips` with `destinationId` query parameter)
+- View all destinations of a specific trip (`GET /api/trips/:tripId/destinations`)
+- Add/remove participants to/from trips
+- CRUD operations for trip expenses
+- Weather API integration for trip destinations
+---
 - Comprehensive test coverage
 - Input validation and error handling
 
