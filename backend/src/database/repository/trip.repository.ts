@@ -183,6 +183,20 @@ export class TripRepository {
     destinationId: string,
     destinationInTrip: DestinationInTrip,
   ) {
+    // Check if there are any properties to update
+    if (Object.keys(destinationInTrip).length === 0) {
+      const [current] = await this.database
+        .select()
+        .from(tripsToDestinations)
+        .where(
+          and(
+            eq(tripsToDestinations.tripId, tripId),
+            eq(tripsToDestinations.destinationId, destinationId),
+          ),
+        );
+      return current;
+    }
+
     const [updatedDestination] = await this.database
       .update(tripsToDestinations)
       .set(destinationInTrip)
