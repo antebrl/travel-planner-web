@@ -843,50 +843,51 @@ components:
       required:
         - destination
     WeatherForecast:
-      type: object
-      description: >-
-        Placeholder for the structure of weather forecast data. Actual structure
-        depends on the weather service used.
-      properties:
-        summary:
-          type: string
-          example: Partly cloudy
-        temperature:
-          type: number
-          format: float
-          example: 22.5
-        unit:
-          type: string
-          example: Celsius
-        dailyForecasts:
-          type: array
-          items:
-            type: object
-            properties:
-              date:
-                type: string
-                format: date
-              minTemp:
-                type: number
-                format: float
-              maxTemp:
-                type: number
-                format: float
-              description:
-                type: string
+      type: array
+      description: Weather forecast data for multiple days
+      items:
+        type: object
+        properties:
+          datetime:
+            type: string
+            format: date
+            description: The date of the forecast in YYYY-MM-DD format
+          tempmax:
+            type: number
+            format: float
+            description: Maximum temperature for the day
+          tempmin:
+            type: number
+            format: float
+            description: Minimum temperature for the day
+          temp:
+            type: number
+            format: float
+            description: Average temperature for the day
+          conditions:
+            type: string
+            description: Weather conditions description
+          icon:
+            type: string
+            description: Icon code for the weather condition
+          source:
+            type: string
+            description: Source of the forecast data
       example:
-        summary: Mixed conditions over the period
-        temperature: null
-        unit: Celsius
-        dailyForecasts:
-          - date: '2025-07-20'
-            minTemp: 18
-            maxTemp: 25
-            description: Sunny intervals
-          - date: '2025-07-21'
-            minTemp: 19.5
-            maxTemp: 26
-            description: Light rain showers
+        - datetime: '2025-05-19'
+          tempmax: 22.7
+          tempmin: 11.3
+          temp: 17.5
+          conditions: Partially cloudy
+          icon: partly-cloudy-day
+          source: fcst
+        - datetime: '2025-05-20'
+          tempmax: 23.9
+          tempmin: 12.4
+          temp: 18
+          conditions: Partially cloudy
+          icon: partly-cloudy-day
+          source: fcst
     ParticipantBase:
       type: object
       properties:
