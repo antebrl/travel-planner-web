@@ -219,6 +219,8 @@ _(Coverage reports can be found in the `coverage/` directory after running the c
 
 ### Running Tests
 
+Make sure to copy the `.env.example` file to `.env` and update the values before running the tests! Otherwise, the tests will fail.
+
 ```bash
 # Install dependencies
 pnpm install
