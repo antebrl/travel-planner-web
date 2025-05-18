@@ -22,15 +22,16 @@ export class CombinedTripRoutes {
   private initializeRoutes(): void {
     // Initialize all trip-related routes
     const tripsRoutes = new TripsRoutes(this.tripController);
-    const tripDestinationRoutes = new TripDestinationRoutes(this.tripController);
-    const tripParticipantRoutes = new TripParticipantRoutes(this.tripController);
+    const tripDestinationRoutes = new TripDestinationRoutes(
+      this.tripController,
+    );
+    const tripParticipantRoutes = new TripParticipantRoutes(
+      this.tripController,
+    );
     const tripExpenseRoutes = new TripExpenseRoutes(this.expenseController);
 
     // Mount idParam-check middleware
-    this.router.use(
-      '/:tripId',
-      this.idParamMiddleware.checkTripId,
-    );
+    this.router.use('/:tripId', this.idParamMiddleware.checkTripId);
     this.router.use(
       '/:tripId/destinations/:destinationId',
       this.idParamMiddleware.checkDestinationInTrip,
@@ -50,4 +51,4 @@ export class CombinedTripRoutes {
   public getRouter(): Router {
     return this.router;
   }
-} 
+}

@@ -4,9 +4,7 @@ import { TripController } from '../../controller/trip.controller';
 export class TripParticipantRoutes {
   private router: Router;
 
-  constructor(
-    private readonly tripController: TripController
-  ) {
+  constructor(private readonly tripController: TripController) {
     this.router = Router({ mergeParams: true });
     this.initializeRoutes();
   }
@@ -74,4 +72,4 @@ export class TripParticipantRoutes {
   public getRouter(): Router {
     return this.router;
   }
-} 
+}

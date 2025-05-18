@@ -1,10 +1,5 @@
 import { relations } from 'drizzle-orm';
-import {
-  jsonb,
-  pgTable,
-  text,
-  varchar,
-} from 'drizzle-orm/pg-core';
+import { jsonb, pgTable, text, varchar } from 'drizzle-orm/pg-core';
 import { tripsToDestinations } from './trip-to-destination.schema';
 import { commonSchema } from './common.schema';
 

@@ -385,7 +385,9 @@ describe('Trip-to-Destination API Integration Tests', () => {
 
     it('should return 404 for non-existent trip', async () => {
       const nonExistentId = '00000000-0000-0000-0000-000000000000';
-      const response = await api.get(`/api/trips/${nonExistentId}/destinations`);
+      const response = await api.get(
+        `/api/trips/${nonExistentId}/destinations`,
+      );
 
       expect(response.status).toBe(404);
     });

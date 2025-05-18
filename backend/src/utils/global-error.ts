@@ -20,6 +20,14 @@ export function globalErrorHandler(
     return;
   }
 
+  // Handle database connection errors
+  if ('code' in err && err.code === 'ECONNREFUSED') {
+    res.status(503).json({
+      errors: ['Database service is currently unavailable'],
+    });
+    return;
+  }
+
   console.error('Unhandled error:', err);
 
   // Default error response

@@ -16,17 +16,17 @@ export class DestinationRepository {
         : undefined,
       with: includeRelations
         ? {
-          trips: {
-            columns: {
-              //Ignore duplicate fields
-              tripId: false,
-              destinationId: false,
+            trips: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+                destinationId: false,
+              },
+              with: {
+                trip: true,
+              },
             },
-            with: {
-              trip: true,
-            },
-          },
-        }
+          }
         : undefined,
     });
   }
@@ -36,17 +36,17 @@ export class DestinationRepository {
       where: eq(destination.id, id),
       with: includeRelations
         ? {
-          trips: {
-            columns: {
-              //Ignore duplicate fields
-              tripId: false,
-              destinationId: false,
+            trips: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+                destinationId: false,
+              },
+              with: {
+                trip: true,
+              },
             },
-            with: {
-              trip: true,
-            },
-          },
-        }
+          }
         : undefined,
     });
   }

@@ -5,9 +5,7 @@ import { IdParamMiddleware } from '../../middleware/id-param.middleware';
 export class TripsRoutes {
   private router: Router;
 
-  constructor(
-    private readonly tripController: TripController
-  ) {
+  constructor(private readonly tripController: TripController) {
     this.router = Router();
     this.initializeRoutes();
   }
@@ -199,4 +197,4 @@ export class TripsRoutes {
   public getRouter(): Router {
     return this.router;
   }
-} 
+}

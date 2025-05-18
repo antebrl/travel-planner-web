@@ -14,13 +14,13 @@ import { dateString } from '../zod-helpers.validation';
  *           type: string
  *           description: Name of the participant.
  *           example: John Doe
- * 
+ *
  *     ParticipantCreate:
  *       allOf:
  *        - $ref: '#/components/schemas/ParticipantBase'
  *       required:
  *         - name
- * 
+ *
  *     Participant:
  *       allOf:
  *        - $ref: '#/components/schemas/ParticipantBase'
@@ -34,7 +34,7 @@ import { dateString } from '../zod-helpers.validation';
  *          required:
  *            - id
  *            - name
- * 
+ *
  *     TripBase:
  *       type: object
  *       properties:
@@ -66,7 +66,7 @@ import { dateString } from '../zod-helpers.validation';
  *           format: int64
  *           description: Optional total budget for the trip, in integer cents.
  *           example: 500000
- * 
+ *
  *     TripCreate:
  *       allOf:
  *         - $ref: '#/components/schemas/TripBase'
@@ -79,11 +79,11 @@ import { dateString } from '../zod-helpers.validation';
  *               description: Optional list of participants to add initially.
  *       required:
  *         - name
- * 
+ *
  *     TripUpdate:
  *       allOf:
  *         - $ref: '#/components/schemas/TripBase'
- * 
+ *
  *     Trip:
  *       allOf:
  *         - $ref: '#/components/schemas/TripBase'

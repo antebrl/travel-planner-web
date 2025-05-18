@@ -49,7 +49,9 @@ export class DestinationRoutes {
      */
     this.router.get(
       '/',
-      this.destinationController.getDestinations.bind(this.destinationController),
+      this.destinationController.getDestinations.bind(
+        this.destinationController,
+      ),
     );
 
     /**
@@ -80,7 +82,9 @@ export class DestinationRoutes {
      */
     this.router.post(
       '/',
-      this.destinationController.createDestination.bind(this.destinationController),
+      this.destinationController.createDestination.bind(
+        this.destinationController,
+      ),
     );
 
     // Middleware to check destination ID
@@ -119,7 +123,9 @@ export class DestinationRoutes {
      */
     this.router.get(
       '/:destinationId',
-      this.destinationController.getDestinationById.bind(this.destinationController),
+      this.destinationController.getDestinationById.bind(
+        this.destinationController,
+      ),
     );
 
     /**
@@ -154,7 +160,9 @@ export class DestinationRoutes {
      */
     this.router.put(
       '/:destinationId',
-      this.destinationController.updateDestination.bind(this.destinationController),
+      this.destinationController.updateDestination.bind(
+        this.destinationController,
+      ),
     );
 
     /**
@@ -176,11 +184,13 @@ export class DestinationRoutes {
      */
     this.router.delete(
       '/:destinationId',
-      this.destinationController.deleteDestination.bind(this.destinationController),
+      this.destinationController.deleteDestination.bind(
+        this.destinationController,
+      ),
     );
   }
 
   public getRouter(): Router {
     return this.router;
   }
-} 
+}

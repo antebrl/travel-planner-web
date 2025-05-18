@@ -1,13 +1,4 @@
-import {
-  and,
-  desc,
-  eq,
-  gte,
-  ilike,
-  inArray,
-  lte,
-  SQL,
-} from 'drizzle-orm';
+import { and, desc, eq, gte, ilike, inArray, lte, SQL } from 'drizzle-orm';
 import type { Database } from '..';
 import { CreateTrip, UpdateTrip } from '../../validation/body/trip.validation';
 import { trip } from '../schema/trip.schema';
@@ -21,7 +12,7 @@ import {
 } from '../../validation/body/trip-to-destination.validation';
 
 export class TripRepository {
-  constructor(private readonly database: Database) { }
+  constructor(private readonly database: Database) {}
 
   async queryTrips(options: TripQuery) {
     const whereConditions: SQL[] = [];
@@ -53,23 +44,23 @@ export class TripRepository {
       where: whereConditions.length > 0 ? and(...whereConditions) : undefined,
       with: options.withRelations
         ? {
-          destinations: {
-            columns: {
-              //Ignore duplicate fields
-              tripId: false,
-              destinationId: false,
+            destinations: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+                destinationId: false,
+              },
+              with: {
+                destination: true,
+              },
             },
-            with: {
-              destination: true,
+            participants: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+              },
             },
-          },
-          participants: {
-            columns: {
-              //Ignore duplicate fields
-              tripId: false,
-            },
-          },
-        }
+          }
         : undefined,
       orderBy: [desc(trip.startDate)],
     });
@@ -80,23 +71,23 @@ export class TripRepository {
       where: eq(trip.id, id),
       with: includeRelations
         ? {
-          destinations: {
-            columns: {
-              //Ignore duplicate fields
-              tripId: false,
-              destinationId: false,
+            destinations: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+                destinationId: false,
+              },
+              with: {
+                destination: true,
+              },
             },
-            with: {
-              destination: true,
+            participants: {
+              columns: {
+                //Ignore duplicate fields
+                tripId: false,
+              },
             },
-          },
-          participants: {
-            columns: {
-              //Ignore duplicate fields
-              tripId: false,
-            },
-          },
-        }
+          }
         : undefined,
     });
   }

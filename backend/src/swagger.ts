@@ -67,4 +67,4 @@ const specs = swaggerJsdoc(options);
 
 export function setupSwagger(app: Application): void {
   app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
-} 
+}

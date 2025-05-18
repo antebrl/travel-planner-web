@@ -1,7 +1,6 @@
 import { tripParticipant } from '../src/database/schema/trip-participant.schema';
 import { TestApi } from './helpers/api';
 
-
 type Participant = typeof tripParticipant.$inferSelect;
 
 describe('Trip Participant API Integration Tests', () => {

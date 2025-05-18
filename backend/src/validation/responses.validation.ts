@@ -12,7 +12,7 @@
  *             message: "Resource not found"
  *             code: "NOT_FOUND"
  *             details: "The requested resource does not exist"
- * 
+ *
  *     BadRequest:
  *       description: The request was invalid or malformed
  *       content:
@@ -23,7 +23,7 @@
  *             message: "Invalid request data"
  *             code: "BAD_REQUEST"
  *             details: "The provided data does not match the expected format"
- * 
+ *
  *     InternalServerError:
  *       description: An unexpected error occurred on the server
  *       content:
@@ -34,7 +34,7 @@
  *             message: "Internal server error"
  *             code: "INTERNAL_SERVER_ERROR"
  *             details: "An unexpected error occurred while processing your request"
- * 
+ *
  *   schemas:
  *     ApiError:
  *       type: object
@@ -51,4 +51,4 @@
  *       required:
  *         - message
  *         - code
- */ 
+ */

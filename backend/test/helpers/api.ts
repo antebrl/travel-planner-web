@@ -62,9 +62,16 @@ export class TestApi {
     );
 
     // Create routes
-    const destinationRoutes = new DestinationRoutes(destinationController, idParamMiddleware);
+    const destinationRoutes = new DestinationRoutes(
+      destinationController,
+      idParamMiddleware,
+    );
     const healthRoutes = new HealthRoutes(healthController);
-    const combinedTripRoutes = new CombinedTripRoutes(tripController, expenseController, idParamMiddleware);
+    const combinedTripRoutes = new CombinedTripRoutes(
+      tripController,
+      expenseController,
+      idParamMiddleware,
+    );
 
     // Create app
     const app = new App(destinationRoutes, healthRoutes, combinedTripRoutes);

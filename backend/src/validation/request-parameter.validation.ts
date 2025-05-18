@@ -13,7 +13,7 @@ import { dateString } from './zod-helpers.validation';
  *       schema:
  *         type: string
  *         format: uuid
- * 
+ *
  *     DestinationId:
  *       name: destinationId
  *       in: path
@@ -22,7 +22,7 @@ import { dateString } from './zod-helpers.validation';
  *       schema:
  *         type: string
  *         format: uuid
- * 
+ *
  *     ParticipantId:
  *       name: participantId
  *       in: path
@@ -31,7 +31,7 @@ import { dateString } from './zod-helpers.validation';
  *       schema:
  *         type: string
  *         format: uuid
- * 
+ *
  *     ExpenseId:
  *       name: expenseId
  *       in: path
@@ -40,7 +40,7 @@ import { dateString } from './zod-helpers.validation';
  *       schema:
  *         type: string
  *         format: uuid
- */ 
+ */
 
 export const withRelationsQuerySchema = z.preprocess(
   (val) => val === 'true' || val === undefined || val === '',

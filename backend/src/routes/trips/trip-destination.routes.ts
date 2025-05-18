@@ -5,9 +5,7 @@ import { IdParamMiddleware } from '../../middleware/id-param.middleware';
 export class TripDestinationRoutes {
   private router: Router;
 
-  constructor(
-    private readonly tripController: TripController
-  ) {
+  constructor(private readonly tripController: TripController) {
     this.router = Router({ mergeParams: true });
     this.initializeRoutes();
   }
@@ -190,11 +188,13 @@ export class TripDestinationRoutes {
      */
     this.router.get(
       '/:destinationId/weather',
-      this.tripController.getWeatherForDestinationInTrip.bind(this.tripController),
+      this.tripController.getWeatherForDestinationInTrip.bind(
+        this.tripController,
+      ),
     );
   }
 
   public getRouter(): Router {
     return this.router;
   }
-} 
+}

@@ -40,4 +40,4 @@ export class HealthRoutes {
   public getRouter(): Router {
     return this.router;
   }
-} 
+}

@@ -16,7 +16,7 @@ import { dateString } from '../zod-helpers.validation';
  *         - other
  *       description: Category of the expense.
  *       example: food
- * 
+ *
  *     ExpenseBase:
  *       type: object
  *       properties:
@@ -41,7 +41,7 @@ import { dateString } from '../zod-helpers.validation';
  *           format: uuid
  *           description: Optional UUID of the trip participant who paid this expense.
  *           example: '<participant-id>'
- * 
+ *
  *     ExpenseCreate:
  *       allOf:
  *         - $ref: '#/components/schemas/ExpenseBase'
@@ -49,11 +49,11 @@ import { dateString } from '../zod-helpers.validation';
  *         - name
  *         - amount
  *         - category
- * 
+ *
  *     ExpenseUpdate:
  *       allOf:
  *         - $ref: '#/components/schemas/ExpenseBase'
- * 
+ *
  *     Expense:
  *       allOf:
  *         - $ref: '#/components/schemas/ExpenseBase'

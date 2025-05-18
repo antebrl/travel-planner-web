@@ -25,7 +25,7 @@ export class TripController {
     private readonly tripRepository: TripRepository,
     private readonly destinationRepository: DestinationRepository,
     private readonly weatherRepository: WeatherRepository,
-  ) { }
+  ) {}
 
   async getTrips(req: Request, res: Response): Promise<void> {
     const tripQuery: TripQuery = getTripsSchema.parse(req.query);
@@ -192,7 +192,8 @@ export class TripController {
   async getDestinationsInTrip(req: Request, res: Response): Promise<void> {
     const tripId = req.params.tripId;
 
-    const destinations = await this.tripRepository.getDestinationsInTrip(tripId);
+    const destinations =
+      await this.tripRepository.getDestinationsInTrip(tripId);
     res.status(200).send(destinations);
   }
 

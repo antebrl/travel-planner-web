@@ -79,9 +79,16 @@ export function initializeDependencyInjection() {
 
   // Initialize routes
   DI.routes = {
-    destination: new DestinationRoutes(DI.controllers.destination, DI.middlewares.idParamMiddleware),
+    destination: new DestinationRoutes(
+      DI.controllers.destination,
+      DI.middlewares.idParamMiddleware,
+    ),
     health: new HealthRoutes(DI.controllers.health),
-    trip: new CombinedTripRoutes(DI.controllers.trip, DI.controllers.expense, DI.middlewares.idParamMiddleware),
+    trip: new CombinedTripRoutes(
+      DI.controllers.trip,
+      DI.controllers.expense,
+      DI.middlewares.idParamMiddleware,
+    ),
   };
 
   // Initialize app

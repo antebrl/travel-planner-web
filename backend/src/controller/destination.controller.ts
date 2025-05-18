@@ -18,8 +18,10 @@ export class DestinationController {
       req.query.withRelations,
     );
 
-    const destinations =
-      await this.destinationRepository.getDestinations(search, withRelations);
+    const destinations = await this.destinationRepository.getDestinations(
+      search,
+      withRelations,
+    );
     res.send(destinations);
   }
 
@@ -29,8 +31,10 @@ export class DestinationController {
       req.query.withRelations,
     );
 
-    const destination =
-      await this.destinationRepository.getDestinationById(destinationId, withRelations);
+    const destination = await this.destinationRepository.getDestinationById(
+      destinationId,
+      withRelations,
+    );
     res.send(destination);
   }
 

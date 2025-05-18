@@ -6,9 +6,7 @@ import { ExpenseController } from '../../controller/expense.controller';
 export class TripExpenseRoutes {
   private router: Router;
 
-  constructor(
-    private readonly expenseController: ExpenseController,
-  ) {
+  constructor(private readonly expenseController: ExpenseController) {
     this.router = Router({ mergeParams: true });
     this.initializeRoutes();
   }
@@ -167,4 +165,4 @@ export class TripExpenseRoutes {
   public getRouter(): Router {
     return this.router;
   }
-} 
+}
