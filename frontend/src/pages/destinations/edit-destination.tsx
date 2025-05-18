@@ -39,15 +39,6 @@ const EditDestination = () => {
   const { mutateAsync: updateDestination } = useUpdateDestination(id || '');
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  if (error || !destination) {
-    navigate('/not-found', {
-      replace: true,
-      state: { message: 'Destination not found' },
-    });
-    return null;
-  }
-
   const form = useForm<UpdateDestinationFormValues>({
     resolver: zodResolver(updateDestinationSchema),
     defaultValues: {
@@ -57,6 +48,16 @@ const EditDestination = () => {
       activities: [],
     },
   });
+
+  useEffect(() => {
+    if (error || !destination) {
+      navigate('/not-found', {
+        replace: true,
+        state: { message: 'Destination not found' },
+      });
+    }
+  }, [error, destination, navigate]);
+
   useEffect(() => {
     if (destination) {
       form.reset({
@@ -65,11 +66,9 @@ const EditDestination = () => {
         images: destination.images || [],
         activities: destination.activities || [],
       });
-    } else if (id) {
-      // Only navigate if we have an ID but no destination data
-      // This prevents unnecessary navigation when the data is still loading
     }
-  }, [destination, form, navigate, id]);
+  }, [destination, form]);
+
   const onSubmit = async (data: UpdateDestinationFormValues) => {
     if (!id) return;
 
@@ -98,7 +97,7 @@ const EditDestination = () => {
     }
   };
 
-  if (!destination) return null;
+  if (error || !destination) return null;
 
   return (
     <div className="container py-8 animate-fade-in">

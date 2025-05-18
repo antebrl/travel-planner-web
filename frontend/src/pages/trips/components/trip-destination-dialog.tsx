@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Destination } from '@/adapter/api/__generated';
+import { Destination, TripDestination } from '@/adapter/api/__generated';
 import { useState, useEffect, useMemo } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -56,7 +56,7 @@ const TripDestinationDialog = ({
 
     // Extract destination IDs that are already in the trip
     const tripDestIds = new Set(
-      tripData.map((dest: any) => dest.destination.id),
+      tripData.map((dest: TripDestination) => dest.destination.id),
     );
 
     // Return destinations not in the trip

@@ -8,7 +8,7 @@ export interface GenericItem {
   id?: string | number;
   name: string;
   value?: string;
-  [key: string]: any; // Allow for additional properties
+  [key: string]: unknown; // Allow for additional properties
 }
 
 interface GenericItemListProps {

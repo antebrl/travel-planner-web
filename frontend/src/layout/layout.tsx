@@ -1,10 +1,10 @@
 import { Button } from '@/components/ui/button';
-import { useTheme } from '@/providers/theme-provider';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, Globe, Compass, Home } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
+import { useTheme } from '@/hooks/use-theme';
 
 interface LayoutProps {
   children: React.ReactNode;

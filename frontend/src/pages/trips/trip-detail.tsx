@@ -46,6 +46,7 @@ import { DestinationCard } from './components/destination-card';
 
 import { Badge } from '@/components/ui/badge';
 import TripDestinationDialog from '@/pages/trips/components/trip-destination-dialog';
+import { TripDestination } from '@/adapter/api/__generated';
 
 const TripDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -369,7 +370,7 @@ const TripDetail = () => {
             {trip.destinations && trip.destinations.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {' '}
-                {trip.destinations.map((tripDest: any) => {
+                {trip.destinations.map((tripDest: TripDestination) => {
                   return (
                     <DestinationCard
                       key={tripDest.destination.id}

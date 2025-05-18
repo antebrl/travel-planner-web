@@ -97,7 +97,7 @@ export const ImageList: React.FC<ImageListProps> = ({ value, onChange }) => {
     try {
       new URL(url);
       return true;
-    } catch (e) {
+    } catch {
       return 'Please enter a valid URL';
     }
   };

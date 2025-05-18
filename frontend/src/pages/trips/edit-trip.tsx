@@ -34,15 +34,6 @@ const EditTrip = () => {
   const { mutateAsync: updateTripMutation } = useUpdateTrip(id || '');
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  if (error || !trip) {
-    navigate('/not-found', {
-      replace: true,
-      state: { message: 'Trip not found' },
-    });
-    return null;
-  }
-
   const form = useForm<UpdateTripFormValues>({
     resolver: zodResolver(updateTripSchema),
     defaultValues: {
@@ -54,6 +45,15 @@ const EditTrip = () => {
       budget: undefined,
     },
   });
+
+  useEffect(() => {
+    if (error || !trip) {
+      navigate('/not-found', {
+        replace: true,
+        state: { message: 'Trip not found' },
+      });
+    }
+  }, [error, trip, navigate]);
 
   useEffect(() => {
     if (trip) {
@@ -97,6 +97,8 @@ const EditTrip = () => {
       });
     }
   };
+
+  if (error || !trip) return null;
 
   return (
     <div className="container py-8 animate-fade-in">

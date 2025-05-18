@@ -9,6 +9,8 @@ interface TripDestinationCardProps {
 }
 
 export const TripCard = ({ destinationTrip }: TripDestinationCardProps) => {
+  const location = useLocation();
+
   // Use trip object from destinationTrip
   const trip = destinationTrip.trip;
 
@@ -16,7 +18,6 @@ export const TripCard = ({ destinationTrip }: TripDestinationCardProps) => {
   if (!trip) return null;
 
   const tripId = trip.id;
-  const location = useLocation();
 
   // Create a state parameter to know where we came from
   const backToPath = encodeURIComponent(location.pathname);
