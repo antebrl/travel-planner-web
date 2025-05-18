@@ -6,7 +6,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { format } from "date-fns";
-import { Calendar, Globe, MapPin, Users } from "lucide-react";
+import { Calendar, Globe, MapPin, Users, Map, Compass } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -134,11 +134,11 @@ const Dashboard = () => {
             <p className="text-3xl font-bold mt-2">
               {trips.length > 0
                 ? Math.round(
-                    trips.reduce(
-                      (acc, trip) => acc + (trip.participants?.length || 0),
-                      0
-                    ) / trips.length
-                  )
+                  trips.reduce(
+                    (acc, trip) => acc + (trip.participants?.length || 0),
+                    0
+                  ) / trips.length
+                )
                 : 0}
             </p>
           </CardContent>
@@ -163,11 +163,17 @@ const Dashboard = () => {
                 <Link key={trip.id} to={`/trips/${trip.id}`} className="block">
                   <Card className="overflow-hidden trip-card-hover border-0 shadow-md">
                     <div className="h-40 overflow-hidden">
-                      <img
-                        src={trip.imageUrl || "/placeholder-trip.jpg"}
-                        alt={trip.name}
-                        className="w-full h-full object-cover"
-                      />
+                      {trip.imageUrl ? (
+                        <img
+                          src={trip.imageUrl}
+                          alt={trip.name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-muted flex items-center justify-center">
+                          <Map className="h-12 w-12 text-muted-foreground/40" />
+                        </div>
+                      )}
                     </div>
                     <CardContent className="p-4">
                       <h3 className="font-semibold text-lg line-clamp-1">
@@ -240,15 +246,17 @@ const Dashboard = () => {
                 >
                   <Card className="overflow-hidden trip-card-hover border-0 shadow-md">
                     <div className="h-40 overflow-hidden">
-                      <img
-                        src={
-                          destination.images && destination.images.length > 0
-                            ? destination.images[0]
-                            : "/placeholder-destination.jpg"
-                        }
-                        alt={destination.name}
-                        className="w-full h-full object-cover"
-                      />
+                      {destination.images && destination.images.length > 0 ? (
+                        <img
+                          src={destination.images[0]}
+                          alt={destination.name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-muted flex items-center justify-center">
+                          <Compass className="h-12 w-12 text-muted-foreground/40" />
+                        </div>
+                      )}
                     </div>
                     <CardContent className="p-4">
                       <h3 className="font-semibold text-lg">
