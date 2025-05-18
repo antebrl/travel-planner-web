@@ -54,7 +54,7 @@ const TripDetails = () => {
   const [searchParams] = useSearchParams();
 
   const { id } = useParams<{ id: string }>();
-  const { data: trip, error } = useTripById(id || '');
+  const { data: trip, error, isLoading } = useTripById(id || '');
   const { mutateAsync: deleteTripMutation } = useDeleteTrip();
   const queryClient = useQueryClient();
 
@@ -78,7 +78,7 @@ const TripDetails = () => {
     endDate?: string;
   }>({});
 
-  if (isDeleting) return null;
+  if (isDeleting || isLoading) return null;
 
   if (error || !trip) {
     navigate('/not-found', {

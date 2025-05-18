@@ -48,17 +48,8 @@ Please sign up for a free api-key at [VisualCrossing API Sign-Up](https://www.vi
 
 ### Running the Frontend
 
-Development mode with hot reload:
-
 ```bash
 pnpm run dev
-```
-
-Production mode:
-
-```bash
-pnpm run build
-pnpm start
 ```
 
 ## Features and Routes

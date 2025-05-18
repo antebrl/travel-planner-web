@@ -42,13 +42,13 @@ const DestinationDetails = () => {
   const { toast } = useToast();
 
   const { id } = useParams<{ id: string }>();
-  const { data: destination, error } = useDestinationById(id || '', true); // Explicitly request relations
+  const { data: destination, error, isLoading } = useDestinationById(id || '', true); // Explicitly request relations
   const { mutateAsync: deleteDestinationMutation } = useDeleteDestination();
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  if (isDeleting) return null;
+  if (isDeleting || isLoading) return null;
 
   if (error || !destination) {
     navigate('/not-found', {
