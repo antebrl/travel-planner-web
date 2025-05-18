@@ -69,6 +69,10 @@ pnpm test
 pnpm run test:coverage
 ```
 
+## Lint
+
+## Format
+
 ## API Reference
 You can explore and test the API using the Swagger UI at: http://localhost:3000/api-docs
 

@@ -1,6 +1,4 @@
 import { Router } from 'express';
-import { TripController } from '../../controller/trip.controller';
-import { IdParamMiddleware } from '../../middleware/id-param.middleware';
 import { ExpenseController } from '../../controller/expense.controller';
 
 export class TripExpenseRoutes {
