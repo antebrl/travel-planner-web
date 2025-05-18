@@ -1,6 +1,21 @@
-# Travel Planner Backend
+<h1 align="center">
+  <br>
+  Backend
+  <br>
+</h1>
 
-This is the backend service for the Travel Planner application, built with Node.js, TypeScript, Express, and PostgreSQL using Drizzle ORM.
+<h4 align="center">This is the backend service for the Travel Planner application, built with Node.js, TypeScript, Express, and PostgreSQL using Drizzle ORM.</h4>
+
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#run">Run without docker</a> •
+  <a href="#project-structure">Project Structure</a> •
+  <a href="#api-reference">Short API Reference</a> •
+  <a href="#testing">Testing</a> •
+  <a href="#linting-and-formatting">Linting and Formatting</a> •
+  <a href="#freestyle-task-1">Freestyle Task #1</a> •
+  <a href="#freestyle-task-2">Freestyle Task #2</a>
+</p>
 
 ## Features
 
@@ -11,24 +26,33 @@ This is the backend service for the Travel Planner application, built with Node.
 - Comprehensive test coverage
 - Input validation and error handling
 
-## Getting Started
+## Run
 
 > **Note**: It is preferred to run the project using the [docker-compose](../docker-compose.yml) file, which will set up the database and run the application (frontend + backend) in a containerized environment.
 >
-> This guide will also cover running the application locally without Docker.
+> This section will cover running the application locally without Docker.
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- PostgreSQL (v12 or higher)
-- Docker (optional, for running tests)
+- Node.js and pnpm
+- PostgreSQL
+- Docker
+
+**Get a API Key** <br>
+If you want to test the [Freestyle Task #2](#freestyle-task-2) weather api integration, you need to provide an api-key in the [docker-compose.yml](/docker-compose.yml) as `WEATHER_API_KEY`.
+
+Please sign up for a free api-key at [VisualCrossing API Sign-Up](https://www.visualcrossing.com/sign-up/). You can copy your api-key if you are signed in at [VisualCrossing API account page](https://www.visualcrossing.com/account/).
+
+> **Note**
+>
+> The free api-key will be limited. To avoid being rate-limited, please do not select large date ranges for your destinations in trips.
 
 ### Installation
 
 1. Clone the repository
 2. Install dependencies:
    ```bash
-   npm install
+   pnpm install
    ```
 3. Copy `.env.example` to `.env` and update the values:
    ```bash
@@ -41,7 +65,7 @@ This is the backend service for the Travel Planner application, built with Node.
 2. Update the `DATABASE_URL` in your `.env` file
 3. Run migrations:
    ```bash
-   npm run db:migrate
+   pnpm run db:migrate
    ```
 
 ### Running the Application
@@ -59,30 +83,47 @@ pnpm run build
 pnpm start
 ```
 
-### Running Tests
+## Project Structure
+The project is orgonazied similar to the demo-project of this course. I adjusted some parts to have a more maintainable structure:
+- [id-param.middleware.ts](/src/middleware/id-param.middleware.ts): Middleware to validate the id-params of the request. This avoids redundant code in the controller.
+- [request-parameter.validation.ts](/src/validation/request-parameter.validation.ts): Validation utilities for query parameters that can be reused across controllers.
+- split up `/validation` into subdirectories to better organize validation logic and improve code reusability.
+- split up `/routes` into subdirectories to better organize validation logic and improve code reusability.
+- implemented swagger annotations directly in the code.
 
-```bash
-# Run all tests
-pnpm test
-
-# Run tests with coverage
-pnpm run test:coverage
 ```
-
-## Lint
-
-## Format
+src/
+├── config/               # Application configuration files
+│                         # Contains environment and database configurations
+│
+├── controller/           # API endpoint controllers
+│                         # Handles HTTP requests and orchestrates business logic
+│
+├── database/             # Database related code
+│   ├── repository/       # Data access layer with database operations
+│   │                     # Includes repositories for trips, destinations, expenses, and weather API
+│   │
+│   └── schema/           # Database schema definitions using Drizzle ORM
+│                         # Defines tables, relationships, and data structures
+│
+├── middleware/           # Express middleware functions
+│                         # Contains middleware for validation of ids to avoid redundant code
+│
+├── routes/               # API route definitions
+│   ├── destinations/     # Destination-related routes
+│   ├── health/           # Health check endpoint routes
+│   └── trips/            # Trip management routes, including nested resources
+│                         # (participants, expenses, destinations)
+│
+├── utils/                # Utility and helper functions
+│                         # Contains error handling and common helper functions
+│
+└── validation/           # Request validation schemas and logic
+    └── body/             # Input payload validation schemas
+                          # Ensures proper data format and constraints
+```
 
 ## API Reference
-You can explore and test the API using the Swagger UI at: http://localhost:3000/api-docs
-
-To generate the [openapispec.yml](/docs/openapispec.yml) file, run the following command:
-```bash
-pnpm run generate:api-docs
-```
-This will create or update the OpenAPI specification based on the source code annotations.
-
-A [Postman Collection](/docs/FWE-Travel-Homework.postman_collection.json) is also available for manual testing or importing into Postman.
 
 ### Destinations
 
@@ -148,19 +189,195 @@ Base URL for all trip-related endpoints
 - `PUT /:expenseId` - Update an expense
 - `DELETE /:expenseId` - Delete an expense
 
-## Project Structure
+
+## Testing
+
+### Manual Testing
+
+You can explore and test the API using the Swagger UI at: http://localhost:3000/api-docs
+
+A [Postman Collection](/docs/FWE-Travel-Homework.postman_collection.json) is also available for manual testing the API.
+
+### Automated Testing
+
+This project utilizes a comprehensive suite of service-level (black-box) tests to verify the API's behavior and ensure it meets business requirements. These tests interact with the API endpoints externally, simulating real-world usage.
+
+The tests are organized by feature area:
+
+- **Trip Management:**
+  - Core CRUD operations for trips ([`trip.api.spec.ts`](/backend/test/trip.api.spec.ts))
+  - Managing trip participants ([`trip-participant.api.spec.ts`](/backend/test/trip-participant.api.spec.ts))
+  - Managing expenses within trips ([`expense.api.spec.ts`](/backend/test/expense.api.spec.ts))
+  - Associating destinations with trips ([`trip-to-destination.api.spec.ts`](/backend/test/trip-to-destination.api.spec.ts))
+  - Weather forecast integration for destinations (using mocked API) ([`destination-weather.api.spec.ts`](/backend/test/destination-weather.api.spec.ts))
+- **Destination Management:** Core CRUD operations for destinations ([`destination.api.spec.ts`](/backend/test/destination.api.spec.ts))
+- **API Health:** Verifying the health check endpoint ([`health.api.spec.ts`](/backend/test/health.api.spec.ts))
+
+### Test Coverage
+
+We aim for high test coverage to maintain code quality and confidence in changes. Current coverage stands at:
+
+- **Line Coverage:** `~94%`
+- **Branch Coverage:** `~89%`
+
+_(Coverage reports can be found in the `coverage/` directory after running the coverage command.)_
+
+### Running Tests
+
+```bash
+# Install dependencies
+pnpm install
+
+# Run all tests
+pnpm test
+
+# Run tests with coverage
+pnpm run test:coverage
+```
+
+## Linting and Formatting
+This project uses ESLint and Prettier for code linting and formatting. To ensure consistent code quality, run the following commands:
+
+```bash
+# Lint the code
+pnpm run lint
+
+# Format the code
+pnpm run format:fix
+```
+
+## Freestyle Task #1
+
+The trip management system was extended with expense management functionality. This allows users to track expenses associated with their trips, including the ability to add, update, and delete expenses.
+
+### Integration
+
+A new schema ([expense.schema.ts](/src/database/schema/expense.schema.ts)) was created for the expense management functionality. This schema defines the structure of the expense data:
 
 ```
-src/
-├── app.ts                 # Express app setup
-├── index.ts              # Application entry point
-├── config/               # Configuration files
-├── controller/           # Route controllers
-├── database/
-│   ├── repository/      # Database repositories
-│   └── schema/          # Database schema definitions
-├── middleware/           # Express middlewares
-├── routes/              # Route definitions
-├── utils/               # Utility functions
-└── validation/          # Input validation schemas
+- tripId: string (UUID, required, must be a trip)
+- name: string (required)
+- amount: number (integer, cents, required)
+- category: string (Enum: 'transportation', 'accommodation', 'food', 'activities', 'other', required)
+- date: string (YYYY-MM-DD, optional)
+- paidById: string (UUID, optional, must be a participant in the trip)
 ```
+
+A new repository ([expense.repository.ts](/src/database/repository/expense.repository.ts)) was created for the expense management functionality. This repository handles all database operations related to expenses, including creating, updating, deleting, and retrieving expenses.
+The repository is used in the expense controller ([expense.controller.ts](/src/controller/expense.controller.ts)) to handle incoming requests and interact with the database.
+
+### API Endpoints
+
+#### Get Expenses for Trip
+
+```http
+  GET /api/trips/:tripId/expenses
+```
+
+| Parameter | Type     | Description                     |
+| :-------- | :------- | :------------------------------ |
+| `tripId`  | `string` | **Required**. UUID of the trip. |
+
+#### Create Expense for Trip
+
+```http
+  POST /api/trips/:tripId/expenses
+```
+
+| Parameter | Type     | Description                     |
+| :-------- | :------- | :------------------------------ |
+| `tripId`  | `string` | **Required**. UUID of the trip. |
+
+**Body:**
+
+```json
+{
+  "name": "string",
+  "amount": "number (integer, cents)",
+  "category": "string (Enum: 'transportation', 'accommodation', 'food', 'activities', 'other')",
+  "date": "string (YYYY-MM-DD, optional)",
+  "paidById": "string (UUID, optional, must be a participant in the trip)"
+}
+```
+
+#### Get Expense by ID
+
+```http
+  GET /api/trips/:tripId/expenses/:expenseId
+```
+
+| Parameter   | Type     | Description                        |
+| :---------- | :------- | :--------------------------------- |
+| `tripId`    | `string` | **Required**. UUID of the trip.    |
+| `expenseId` | `string` | **Required**. UUID of the expense. |
+
+#### Update Expense
+
+```http
+  PUT /api/trips/:tripId/expenses/:expenseId
+```
+
+| Parameter   | Type     | Description                        |
+| :---------- | :------- | :--------------------------------- |
+| `tripId`    | `string` | **Required**. UUID of the trip.    |
+| `expenseId` | `string` | **Required**. UUID of the expense. |
+
+**Body:** (Partial `Create Expense` object)
+
+```json
+{
+  "name": "string (optional)",
+  "amount": "number (integer, cents, optional)",
+  "category": "string (Enum, optional)",
+  "date": "string (YYYY-MM-DD, optional)",
+  "paidById": "string (UUID, optional)"
+}
+```
+
+#### Delete Expense
+
+```http
+  DELETE /api/trips/:tripId/expenses/:expenseId
+```
+
+| Parameter   | Type     | Description                        |
+| :---------- | :------- | :--------------------------------- |
+| `tripId`    | `string` | **Required**. UUID of the trip.    |
+| `expenseId` | `string` | **Required**. UUID of the expense. |
+
+## Freestyle Task #2
+
+- **Weather API**: Integrated a weather API to fetch and display weather information for trip destinations. The API of choice is [VisualCrossing](https://www.visualcrossing.com/) for following reasons:
+  - Long-term weather forecasts (historic stats and forecast) with date selection. Most API providers do not support this.
+  - Free tier includes 1000 tokens a day.
+  - Easy to use and well-documented API.
+
+> **Note**
+>
+> To test this, refer to [Get API-Key section](../README.md#prerequisites) in the main README file. You need to provide an API key in the [docker-compose.yml](../docker-compose.yml) as `WEATHER_API_KEY`.
+>
+> To avoid being rate-limited, please do not select large date ranges for your destinations in trips.
+
+### Integration
+
+A new repository ([weather.repository.ts](/src/database/repository/weather.repository.ts)) was created for the weather API integration to handle fetching the weather api with `(location, startDate, endDate)` parameters. The repository is used in the trip controller ([trip.controller.ts](/src/controller/trip.controller.ts)) to fetch the weather data. The trip controller therefore
+
+1. validates the request
+2. retrieves the start- and end-date and the location (for simplicity, the location is the destination name) of the destination
+3. calls the weather repository to get the weather data
+4. catches potential errors with the weather API and returns the weather data to the client.
+
+### API Endpoints
+
+The weather API is integrated into the trip management system, allowing users to fetch weather data for their trip destinations.
+
+```http
+  GET /api/trips/:tripId/destinations/:destinationId/weather
+```
+
+| Parameter       | Type     | Description                            |
+| :-------------- | :------- | :------------------------------------- |
+| `tripId`        | `string` | **Required**. UUID of the trip.        |
+| `destinationId` | `string` | **Required**. UUID of the destination. |
+
+Returns weather forecast data for the destination during the trip's specified start and end dates for that destination. Requires `startDate` and `endDate` to be set for the destination within the trip.
