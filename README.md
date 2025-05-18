@@ -154,6 +154,10 @@ The repository is used in the expense controller ([expense.controller.ts](backen
   - Free tier includes 1000 tokens a day.
   - Easy to use and well-documented API.
 
+### GET API-Key
+https://www.visualcrossing.com/sign-up/
+https://www.visualcrossing.com/account/
+
 > **Note**
 >
 > A limited API key is provided in the `docker-compose.yml` file. To avoid exceeding the free tier limit, please do not select large date ranges for your trips.

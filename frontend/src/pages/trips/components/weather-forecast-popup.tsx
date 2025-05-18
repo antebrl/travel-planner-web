@@ -7,6 +7,8 @@ import {
 import { useTripDestinationWeather } from '@/adapter/api/useTripDestinations';
 import { format } from 'date-fns';
 import { Loader2 } from 'lucide-react';
+import { useEffect } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 interface WeatherForecastPopupProps {
   tripId: string;
@@ -21,10 +23,26 @@ export const WeatherForecastPopup = ({
   open,
   onOpenChange,
 }: WeatherForecastPopupProps) => {
-  const { data: weatherData, isLoading } = useTripDestinationWeather(
+  const { toast } = useToast();
+  const { data: weatherData, error, isLoading } = useTripDestinationWeather(
     tripId,
     destinationId,
+    open,
   );
+
+  // Show toast on error
+  useEffect(() => {
+    if (error) {
+      toast({
+        title: 'Error loading trips',
+        description:
+          error instanceof Error
+            ? error.message
+            : 'An unexpected error occurred',
+        variant: 'destructive',
+      });
+    }
+  }, [error, toast]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

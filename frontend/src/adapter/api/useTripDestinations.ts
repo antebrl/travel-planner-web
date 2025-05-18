@@ -194,6 +194,7 @@ export const useRemoveDestinationFromTrip = (tripId: string) => {
 export const useTripDestinationWeather = (
   tripId: string,
   destinationId: string,
+  enabled: boolean = true,
 ) => {
   const apiClient = useApiClient();
 
@@ -211,7 +212,7 @@ export const useTripDestinationWeather = (
         throw new Error(handleApiError(error));
       }
     },
-    enabled: !!tripId && !!destinationId,
+    enabled: enabled && !!tripId && !!destinationId,
     staleTime: 1000 * 60 * 30, // Weather data is fresh for 30 minutes
   });
 };

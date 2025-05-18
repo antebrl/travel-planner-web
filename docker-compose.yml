@@ -27,8 +27,8 @@ services:
     environment:
       DATABASE_URL: postgresql://travel_db_user:securePassword123!@fwe-travel-db:5432/travel_database
       PORT: 3000
-      # This API-key is limited in usage and only for testing purposes.
-      WEATHER_API_KEY: JG297JDEHRGWEMC5WPNMZDPJY
+      # Get your free (limited) API-Key here: https://www.visualcrossing.com/sign-up/
+      WEATHER_API_KEY: your_weather_api_key_here
     depends_on:
       fwe-travel-db:
         condition: service_healthy
