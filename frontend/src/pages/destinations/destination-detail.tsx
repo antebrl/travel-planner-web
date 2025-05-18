@@ -38,16 +38,22 @@ import { HeroImageGallery, PhotoGallery } from "./components/photo-gallery";
 
 const DestinationDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: destination } = useDestinationById(id || "", true); // Explicitly request relations
+  const { data: destination, error } = useDestinationById(id || "", true); // Explicitly request relations
   const { mutateAsync: deleteDestinationMutation } = useDeleteDestination();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
 
-  if (!destination) {
+  if (isDeleting) return null;
+
+  if (error || !destination) {
+    navigate("/not-found", { replace: true, state: { message: "Destination not found" } });
     return null;
-  } // Get trips from destination.trips instead of filtering allTrips
+  }
+
+  // Get trips from destination.trips instead of filtering allTrips
   const trips = destination.trips || [];
 
   // Simple check if there are trips
@@ -55,6 +61,7 @@ const DestinationDetail = () => {
 
   const handleDelete = async () => {
     try {
+      setIsDeleting(true);
       await deleteDestinationMutation(destination.id);
       navigate("/destinations");
       toast({
@@ -93,32 +100,32 @@ const DestinationDetail = () => {
               to={decodeURIComponent(
                 searchParams.get("back") || "/destinations"
               )}
-              className="text-white bg-black/30 p-2 rounded-full hover:bg-black/50 transition-colors"
+              className="text-white bg-black/30 p-2 rounded-full hover:bg-black/50 transition-colors inline-flex items-center justify-center"
             >
               <ArrowLeft className="h-5 w-5" />
             </Link>
           ) : (
             <Link
               to="/destinations"
-              className="text-white bg-black/30 p-2 rounded-full hover:bg-black/50 transition-colors"
+              className="text-white bg-black/30 p-2 rounded-full hover:bg-black/50 transition-colors inline-flex items-center justify-center"
             >
               <ArrowLeft className="h-5 w-5" />
             </Link>
           )}
-        </div>{" "}
+        </div>
         {hasImages && (
           <HeroImageGallery
             images={destination.images || []}
             currentIndex={currentImageIndex}
             onImageChange={setCurrentImageIndex}
           />
-        )}
+        )}{" "}
         <div className="container relative h-full flex flex-col justify-end pb-8">
           <div className="flex flex-col-reverse sm:flex-row sm:items-end sm:justify-between gap-4">
-            <div>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-md">
+            <div className="pl-4">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-md mb-3">
                 {destination.name}
-              </h1>{" "}
+              </h1>
               <div className="flex flex-wrap gap-2 mt-2">
                 {hasTrips && (
                   <Badge variant="secondary" className="bg-white/80 text-black">
@@ -128,10 +135,11 @@ const DestinationDetail = () => {
               </div>
             </div>
             <div className="flex gap-2">
+              {" "}
               <Button
                 asChild
                 variant="outline"
-                className="bg-white/80 hover:bg-white"
+                className="bg-white/80 hover:bg-white text-black"
               >
                 <Link to={`/destinations/${destination.id}/edit`}>
                   <Edit className="h-4 w-4 mr-2" />

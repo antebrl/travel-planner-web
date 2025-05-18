@@ -49,7 +49,7 @@ import TripDestinationDialog from "@/pages/trips/components/trip-destination-dia
 
 const TripDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: trip } = useTripById(id || "");
+  const { data: trip, error } = useTripById(id || "");
   const { mutateAsync: deleteTripMutation } = useDeleteTrip();
   const queryClient = useQueryClient();
   // Trip destination mutation hooks
@@ -59,6 +59,7 @@ const TripDetail = () => {
     useState(false);
   const [isAddDestinationDialogOpen, setIsAddDestinationDialogOpen] =
     useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [dialogData, setDialogData] = useState<{
     destinationId?: string;
     startDate?: string;
@@ -73,7 +74,10 @@ const TripDetail = () => {
   const removeParticipant = useRemoveParticipant(id || ""); // No need to fetch and filter destinations here anymore,
   // this is handled by the TripDestinationDialog component
 
-  if (!trip) {
+  if (isDeleting) return null;
+
+  if (error || !trip) {
+    navigate("/not-found", { replace: true, state: { message: "Trip not found" } });
     return null;
   }
 
@@ -81,6 +85,7 @@ const TripDetail = () => {
     if (!trip?.id) return;
 
     try {
+      setIsDeleting(true);
       await deleteTripMutation(trip.id);
       navigate("/trips");
       toast({
@@ -247,33 +252,37 @@ const TripDetail = () => {
             <CardTitle>Trip Details</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div>
-              <p className="font-semibold">Date Range:</p>
-              <p>
-                {startDate.toLocaleDateString()} to{" "}
-                {endDate.toLocaleDateString()} ({duration} days)
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold">Status:</p>
-              <div className="flex gap-2">
-                {isPast && (
-                  <Badge variant="outline" className="bg-gray-100">
-                    Past
-                  </Badge>
-                )}
-                {isUpcoming && (
-                  <Badge variant="outline" className="bg-blue-100">
-                    Upcoming
-                  </Badge>
-                )}
-                {isOngoing && (
-                  <Badge variant="outline" className="bg-green-100">
-                    Ongoing
-                  </Badge>
-                )}
-              </div>
-            </div>
+            {trip.startDate && trip.endDate && (
+              <>
+                <div>
+                  <p className="font-semibold">Date Range:</p>
+                  <p>
+                    {startDate.toLocaleDateString()} to{" "}
+                    {endDate.toLocaleDateString()} ({duration} days)
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold">Status:</p>
+                  <div className="flex gap-2">
+                    {isPast && (
+                      <Badge variant="outline" className="bg-gray-100">
+                        Past
+                      </Badge>
+                    )}
+                    {isUpcoming && (
+                      <Badge variant="outline" className="bg-blue-100">
+                        Upcoming
+                      </Badge>
+                    )}
+                    {isOngoing && (
+                      <Badge variant="outline" className="bg-green-100">
+                        Ongoing
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
             <div>
               <p className="font-semibold">Description:</p>
               <p>{trip.description || "No description provided."}</p>
@@ -310,8 +319,8 @@ const TripDetail = () => {
                 remainingBudget < 0
                   ? "bg-red-100"
                   : remainingBudget < totalBudget * 0.2
-                  ? "bg-yellow-100"
-                  : "bg-green-100"
+                    ? "bg-yellow-100"
+                    : "bg-green-100"
               }
             />
           </CardContent>
@@ -362,6 +371,7 @@ const TripDetail = () => {
                     <DestinationCard
                       key={tripDest.destination.id}
                       tripDestination={tripDest}
+                      tripId={id || ""}
                       onUpdateDates={(destinationId) => {
                         setDialogData({
                           destinationId: destinationId,

@@ -21,7 +21,7 @@ export const TripList = ({ destinationTrips }: TripListProps) => {
             This destination hasn't been added to any trips yet
           </p>
           <Button asChild>
-            <Link to="/trips/new">Create New Trip</Link>
+            <Link to="/trips">Goto trips</Link>
           </Button>
         </CardContent>
       </Card>

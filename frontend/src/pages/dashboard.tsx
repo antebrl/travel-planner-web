@@ -13,10 +13,37 @@ import { Badge } from "@/components/ui/badge";
 import { useTrips } from "@/adapter/api/useTrips";
 import { useDestinations } from "@/adapter/api/useDestinations";
 import { Trip } from "@/adapter/api/__generated";
+import { useEffect } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const Dashboard = () => {
-  const { data: trips = [] } = useTrips();
-  const { data: destinations = [] } = useDestinations();
+  const { toast } = useToast();
+  const { data: trips = [], error: tripsError } = useTrips();
+  const { data: destinations = [], error: destinationsError } = useDestinations();
+
+  // Show toast on error
+  useEffect(() => {
+    if (tripsError) {
+      toast({
+        title: 'Error loading trips',
+        description:
+          tripsError instanceof Error
+            ? tripsError.message
+            : 'An unexpected error occurred',
+        variant: 'destructive',
+      });
+    }
+    if (destinationsError) {
+      toast({
+        title: 'Error loading destinations',
+        description:
+          destinationsError instanceof Error
+            ? destinationsError.message
+            : 'An unexpected error occurred',
+        variant: 'destructive',
+      });
+    }
+  }, [tripsError, destinationsError, toast]);
 
   // Get upcoming trips (sorted by start date)
   const upcomingTrips = [...trips]

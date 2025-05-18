@@ -93,6 +93,7 @@ export const useUpdateTrip = (id: string) => {
       
       // Ensure we refetch the trip data to get fresh data from the server
       queryClient.invalidateQueries({ queryKey: ['trip', id] });
+      queryClient.invalidateQueries({ queryKey: ['destination'], exact: false });
     },
   });
 };
@@ -115,7 +116,11 @@ export const useDeleteTrip = () => {
       // Remove from cache
       queryClient.removeQueries({ queryKey: ['trip', id] });
       // Invalidate and refetch trips query
-      queryClient.invalidateQueries({ queryKey: ['trips'] });
+      queryClient.invalidateQueries({ queryKey: ["trip", id] });
+      //For simplicity: invalidate all trips, as they could contain this destination
+      queryClient.invalidateQueries({ queryKey: ['destination'], exact: false });
+      queryClient.invalidateQueries({ queryKey: ["destinations"] });
+      queryClient.invalidateQueries({ queryKey: ["trips"] });
     },
   });
 };

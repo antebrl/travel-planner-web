@@ -30,10 +30,16 @@ import {
 
 const EditTrip = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: trip } = useTripById(id || "");
+  const { data: trip, error } = useTripById(id || "");
   const { mutateAsync: updateTripMutation } = useUpdateTrip(id || "");
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  if (error || !trip) {
+    navigate("/not-found", { replace: true, state: { message: "Trip not found" } });
+    return null;
+  }
+
   const form = useForm<UpdateTripFormValues>({
     resolver: zodResolver(updateTripSchema),
     defaultValues: {
@@ -88,8 +94,6 @@ const EditTrip = () => {
       });
     }
   };
-
-  if (!trip) return null;
 
   return (
     <div className="container py-8 animate-fade-in">

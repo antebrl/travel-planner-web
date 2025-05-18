@@ -142,6 +142,9 @@ export const useUpdateTripDestination = (
           { withRelations: true },
         ],
       });
+      queryClient.invalidateQueries({
+        queryKey: ['tripDestinationWeather', tripId, destinationId],
+      });
     },
   });
 };
@@ -175,6 +178,9 @@ export const useRemoveDestinationFromTrip = (tripId: string) => {
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
       queryClient.invalidateQueries({
         queryKey: ["destination", destinationId, { withRelations: true }],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['tripDestinationWeather', tripId, destinationId],
       });
     },
   });

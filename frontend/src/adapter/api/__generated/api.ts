@@ -792,66 +792,53 @@ export interface TripUpdate {
 export type TripsTripIdDestinationsPostRequest = TripDestinationCreateNew | TripDestinationLinkExisting;
 
 /**
- * Placeholder for the structure of weather forecast data. Actual structure depends on the weather service used.
- * @export
- * @interface WeatherForecast
- */
-export interface WeatherForecast {
-    /**
-     * 
-     * @type {string}
-     * @memberof WeatherForecast
-     */
-    'summary'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof WeatherForecast
-     */
-    'temperature'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof WeatherForecast
-     */
-    'unit'?: string;
-    /**
-     * 
-     * @type {Array<WeatherForecastDailyForecastsInner>}
-     * @memberof WeatherForecast
-     */
-    'dailyForecasts'?: Array<WeatherForecastDailyForecastsInner>;
-}
-/**
  * 
  * @export
- * @interface WeatherForecastDailyForecastsInner
+ * @interface WeatherForecastInner
  */
-export interface WeatherForecastDailyForecastsInner {
+export interface WeatherForecastInner {
     /**
-     * 
+     * The date of the forecast in YYYY-MM-DD format
      * @type {string}
-     * @memberof WeatherForecastDailyForecastsInner
+     * @memberof WeatherForecastInner
      */
-    'date'?: string;
+    'datetime'?: string;
     /**
-     * 
+     * Maximum temperature for the day
      * @type {number}
-     * @memberof WeatherForecastDailyForecastsInner
+     * @memberof WeatherForecastInner
      */
-    'minTemp'?: number;
+    'tempmax'?: number;
     /**
-     * 
+     * Minimum temperature for the day
      * @type {number}
-     * @memberof WeatherForecastDailyForecastsInner
+     * @memberof WeatherForecastInner
      */
-    'maxTemp'?: number;
+    'tempmin'?: number;
     /**
-     * 
+     * Average temperature for the day
+     * @type {number}
+     * @memberof WeatherForecastInner
+     */
+    'temp'?: number;
+    /**
+     * Weather conditions description
      * @type {string}
-     * @memberof WeatherForecastDailyForecastsInner
+     * @memberof WeatherForecastInner
      */
-    'description'?: string;
+    'conditions'?: string;
+    /**
+     * Icon code for the weather condition
+     * @type {string}
+     * @memberof WeatherForecastInner
+     */
+    'icon'?: string;
+    /**
+     * Source of the forecast data
+     * @type {string}
+     * @memberof WeatherForecastInner
+     */
+    'source'?: string;
 }
 
 /**
@@ -1666,7 +1653,7 @@ export const TripDestinationsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async tripsTripIdDestinationsDestinationIdWeatherGet(tripId: string, destinationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WeatherForecast>> {
+        async tripsTripIdDestinationsDestinationIdWeatherGet(tripId: string, destinationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<WeatherForecastInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tripsTripIdDestinationsDestinationIdWeatherGet(tripId, destinationId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TripDestinationsApi.tripsTripIdDestinationsDestinationIdWeatherGet']?.[localVarOperationServerIndex]?.url;
@@ -1751,7 +1738,7 @@ export const TripDestinationsApiFactory = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        tripsTripIdDestinationsDestinationIdWeatherGet(tripId: string, destinationId: string, options?: RawAxiosRequestConfig): AxiosPromise<WeatherForecast> {
+        tripsTripIdDestinationsDestinationIdWeatherGet(tripId: string, destinationId: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<WeatherForecastInner>> {
             return localVarFp.tripsTripIdDestinationsDestinationIdWeatherGet(tripId, destinationId, options).then((request) => request(axios, basePath));
         },
         /**

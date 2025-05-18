@@ -38,6 +38,7 @@ export const createTripSchema = z
     },
     {
       message: "End date must be after start date",
+      path: ["endDate"],
     }
   );
 
@@ -60,6 +61,7 @@ export const updateTripSchema = z
     },
     {
       message: "End date must be after start date",
+      path: ["endDate"],
     }
   );
 

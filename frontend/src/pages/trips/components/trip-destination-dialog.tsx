@@ -18,6 +18,7 @@ import {
   useTripDestinations,
 } from "@/adapter/api/useTripDestinations";
 import { useDestinations } from "@/adapter/api/useDestinations";
+import { useNavigate } from "react-router";
 
 interface TripDestinationDialogProps {
   open: boolean;
@@ -40,9 +41,14 @@ const TripDestinationDialog = ({
   onSuccess,
 }: TripDestinationDialogProps) => {
   // Fetch all destinations
-  const { data: allDestinations = [] } = useDestinations();
+  const { data: allDestinations = [], error } = useDestinations();
   // Fetch trip destinations
   const { data: tripData } = useTripDestinations(tripId);
+  const navigate = useNavigate();
+
+  if (error || !allDestinations?.length) {
+    navigate("/destinations", { replace: true });
+  }
 
   // Filter to get only destinations not in the trip
   const availableDestinations = useMemo(() => {
@@ -114,6 +120,15 @@ const TripDestinationDialog = ({
       toast({
         title: "Error",
         description: "Please select a destination",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (destinationDates.startDate && destinationDates.endDate && new Date(destinationDates.endDate) < new Date(destinationDates.startDate)) {
+      toast({
+        title: "Error",
+        description: "End date must be after start date",
         variant: "destructive",
       });
       return;
@@ -243,8 +258,8 @@ const TripDestinationDialog = ({
             {isSubmitting
               ? "Saving..."
               : mode === "add"
-              ? "Add Destination"
-              : "Update Dates"}
+                ? "Add Destination"
+                : "Update Dates"}
           </Button>
         </DialogFooter>
       </DialogContent>

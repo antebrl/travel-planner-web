@@ -35,10 +35,16 @@ import {
 
 const EditDestination = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: destination } = useDestinationById(id || "");
+  const { data: destination, error } = useDestinationById(id || "");
   const { mutateAsync: updateDestination } = useUpdateDestination(id || "");
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  if (error || !destination) {
+    navigate("/not-found", { replace: true, state: { message: "Destination not found" } });
+    return null;
+  }
+
   const form = useForm<UpdateDestinationFormValues>({
     resolver: zodResolver(updateDestinationSchema),
     defaultValues: {

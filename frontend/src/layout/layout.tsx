@@ -143,7 +143,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       </main>
 
       <footer className="border-t py-6 md:py-0">
-        <div className="container flex flex-col md:flex-row items-center justify-between py-4 md:h-16 gap-4">
+        <div className="container flex flex-col md:flex-row items-center justify-between p-4 md:h-16 gap-4">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} TravelPlanner. All rights reserved.
           </p>
