@@ -30,9 +30,11 @@ import {
 } from '@/validations/destination.validation';
 
 const NewDestination = () => {
-  const { mutateAsync: createDestination } = useCreateDestination();
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  const { mutateAsync: createDestination } = useCreateDestination();
+
   const form = useForm<CreateDestinationFormValues>({
     resolver: zodResolver(createDestinationSchema),
     defaultValues: {
@@ -42,6 +44,7 @@ const NewDestination = () => {
       activities: [],
     },
   });
+
   const onSubmit = async (data: CreateDestinationFormValues) => {
     try {
       await createDestination({

@@ -1,19 +1,21 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { MapPin, Plus, Search, X, Compass } from 'lucide-react';
+import { Plus, Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { Destination } from '@/adapter/api/__generated/api';
 import { useDestinations } from '@/adapter/api/useDestinations';
+import { DestinationCard } from './components/destination-card';
 
 const Destinations = () => {
   const { toast } = useToast();
+
+  const { data: destinations = [], isLoading, error } = useDestinations();
+
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearch, setShowSearch] = useState(false);
-  const { data: destinations = [], isLoading, error } = useDestinations();
 
   // Show toast on error
   useEffect(() => {
@@ -29,6 +31,7 @@ const Destinations = () => {
     }
   }, [error, toast]);
 
+  // Filter destinations based on search query
   const filteredDestinations =
     searchQuery && destinations
       ? destinations.filter(
@@ -41,78 +44,6 @@ const Destinations = () => {
               .includes(searchQuery.toLowerCase()),
         )
       : destinations;
-
-  const renderDestinationCard = (destination: Destination) => {
-    const tripsCount = destination.trips?.length || 0;
-
-    return (
-      <Link
-        to={`/destinations/${destination.id}`}
-        key={destination.id}
-        className="block group"
-      >
-        <Card className="overflow-hidden h-full trip-card-hover">
-          <div className="h-48 overflow-hidden relative">
-            {destination.images && destination.images.length > 0 ? (
-              <img
-                src={destination.images[0]}
-                alt={destination.name}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="w-full h-full bg-muted flex items-center justify-center">
-                <Compass className="h-12 w-12 text-muted-foreground/40" />
-              </div>
-            )}
-          </div>
-          <CardContent className="p-4">
-            <h2 className="text-xl font-semibold flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-primary" />
-              {destination.name}
-            </h2>
-            <p className="text-muted-foreground text-sm line-clamp-2 mt-1 h-10">
-              {destination.description || 'No description available'}
-            </p>
-
-            {destination.activities && destination.activities.length > 0 && (
-              <div className="mt-3">
-                <p className="text-xs font-medium mb-1">Activities:</p>
-                <div className="flex flex-wrap gap-1">
-                  {destination.activities.slice(0, 3).map((activity, index) => (
-                    <div
-                      key={index}
-                      className="text-xs bg-muted px-2 py-1 rounded-full"
-                    >
-                      {activity.name}
-                    </div>
-                  ))}
-                  {destination.activities.length > 3 && (
-                    <div className="text-xs bg-muted px-2 py-1 rounded-full">
-                      +{destination.activities.length - 3} more
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            <div className="mt-3 flex justify-between items-center">
-              <span className="text-sm text-muted-foreground">
-                {tripsCount} {tripsCount === 1 ? 'trip' : 'trips'}
-              </span>
-
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-primary hover:text-primary hover:bg-primary/10"
-              >
-                View Details
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </Link>
-    );
-  };
 
   const renderSkeletons = () => {
     return Array(6)
@@ -233,7 +164,9 @@ const Destinations = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredDestinations.map(renderDestinationCard)}
+          {filteredDestinations.map((destination) => (
+            <DestinationCard key={destination.id} destination={destination} />
+          ))}
         </div>
       )}
     </div>

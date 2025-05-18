@@ -34,11 +34,13 @@ import {
 } from '@/validations/destination.validation';
 
 const EditDestination = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
   const { id } = useParams<{ id: string }>();
   const { data: destination, error } = useDestinationById(id || '');
   const { mutateAsync: updateDestination } = useUpdateDestination(id || '');
-  const navigate = useNavigate();
-  const { toast } = useToast();
+
   const form = useForm<UpdateDestinationFormValues>({
     resolver: zodResolver(updateDestinationSchema),
     defaultValues: {
@@ -58,6 +60,7 @@ const EditDestination = () => {
     }
   }, [error, destination, navigate]);
 
+  // Populate form with destination data
   useEffect(() => {
     if (destination) {
       form.reset({

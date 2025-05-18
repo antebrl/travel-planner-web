@@ -29,11 +29,13 @@ import {
 } from '@/validations/trip.validation';
 
 const EditTrip = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
   const { id } = useParams<{ id: string }>();
   const { data: trip, error } = useTripById(id || '');
   const { mutateAsync: updateTripMutation } = useUpdateTrip(id || '');
-  const navigate = useNavigate();
-  const { toast } = useToast();
+
   const form = useForm<UpdateTripFormValues>({
     resolver: zodResolver(updateTripSchema),
     defaultValues: {
@@ -46,6 +48,7 @@ const EditTrip = () => {
     },
   });
 
+  // Redirect to not found page if trip is not found
   useEffect(() => {
     if (error || !trip) {
       navigate('/not-found', {
@@ -55,6 +58,7 @@ const EditTrip = () => {
     }
   }, [error, trip, navigate]);
 
+  // Populate form with trip data
   useEffect(() => {
     if (trip) {
       form.reset({

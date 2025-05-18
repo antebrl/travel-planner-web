@@ -3,7 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DestinationTrip } from '@/adapter/api/__generated/api';
-import { TripCard } from './trip-card';
+import { DestinationTripCard } from './destination-trip-card';
 
 interface TripListProps {
   destinationTrips: DestinationTrip[];
@@ -27,10 +27,11 @@ export const TripList = ({ destinationTrips }: TripListProps) => {
       </Card>
     );
   }
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
       {destinationTrips.map((destinationTrip) => (
-        <TripCard
+        <DestinationTripCard
           key={destinationTrip.trip?.id}
           destinationTrip={destinationTrip}
         />

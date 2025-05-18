@@ -57,6 +57,7 @@ const Dashboard = () => {
         new Date(b.startDate || '').getTime(),
     )
     .slice(0, 3);
+
   // Get popular destinations (those with most trips)
   const popularDestinations = [...destinations]
     .map((destination) => ({

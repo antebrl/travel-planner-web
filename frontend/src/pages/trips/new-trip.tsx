@@ -30,9 +30,11 @@ import {
 } from '@/validations/trip.validation';
 
 const NewTrip = () => {
-  const { mutateAsync: createTrip } = useCreateTrip();
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  const { mutateAsync: createTrip } = useCreateTrip();
+
   const form = useForm<CreateTripFormValues>({
     resolver: zodResolver(createTripSchema),
     defaultValues: {
@@ -45,6 +47,7 @@ const NewTrip = () => {
       budget: undefined,
     },
   });
+
   const onSubmit = async (data: CreateTripFormValues) => {
     try {
       await createTrip({

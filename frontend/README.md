@@ -7,14 +7,14 @@
 <h4 align="center">This is the frontend service for the Travel Planner application, built with TypeScript, React, Vite, Tailwind and Shadcn.</h4>
 
 <p align="center">
-  <a href="#run">Run without docker</a> •
+  <a href="#run-without-docker-compose">Run without docker-compose</a> •
   <a href="#features-and-routes">Features and Routes</a> •
   <a href="#project-structure">Project Structure</a> •
   <a href="#linting-and-formatting">Linting and Formatting</a> •
   <a href="#future-improvements">Future Improvements</a>
 </p>
 
-## Run
+## Run without docker-compose
 > **Note**
 >
 > It is preferred to run the project using the [docker-compose](../docker-compose.yml) file, which will set up the database and run the application (frontend + backend) in a containerized environment.
@@ -117,7 +117,7 @@ To test this, refer to [Get API-Key section](../README.md#prerequisites) in the 
 >
 > To avoid being rate-limited, please do not select large date ranges for your destinations in trips.
 >
-> Also make sure the name of the destination is matching a real location e.g. a city like "Paris" or "Berlin". The name of the destination is used to fetch the weather data for simplicity.
+> **Important**: Also make sure the name of the destination is matching a real location e.g. a city like "Paris" or "Berlin". The name of the destination is used to fetch the weather data for simplicity.
 
 ---
 ### `/trips/:id/edit` - [Edit Trip](./src/pages/trips/edit-trip.tsx)

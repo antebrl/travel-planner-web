@@ -14,7 +14,7 @@ interface DestinationCardProps {
   onRemoveDestination?: (destinationId: string) => void;
 }
 
-export const DestinationCard = ({
+export const TripDestinationCard = ({
   tripDestination,
   tripId,
   onUpdateDates,
@@ -22,6 +22,7 @@ export const DestinationCard = ({
 }: DestinationCardProps) => {
   const { destination, startDate, endDate } = tripDestination;
   const location = useLocation();
+
   const [showWeather, setShowWeather] = useState(false);
 
   if (!destination) return null;

@@ -42,19 +42,30 @@ import { useRemoveDestinationFromTrip } from '@/adapter/api/useTripDestinations'
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Edit, Globe, Plus, Trash, Users, X } from 'lucide-react';
 
-import { DestinationCard } from './components/destination-card';
+import { TripDestinationCard } from './components/trip-destination-card';
 
 import { Badge } from '@/components/ui/badge';
 import TripDestinationDialog from '@/pages/trips/components/trip-destination-dialog';
 import { TripDestination } from '@/adapter/api/__generated';
 
 const TripDetails = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const [searchParams] = useSearchParams();
+
   const { id } = useParams<{ id: string }>();
   const { data: trip, error } = useTripById(id || '');
   const { mutateAsync: deleteTripMutation } = useDeleteTrip();
   const queryClient = useQueryClient();
+
   // Trip destination mutation hooks
   const removeDestination = useRemoveDestinationFromTrip(id || '');
+
+  // Participant mutation hooks
+  const addParticipant = useAddParticipant(id || '');
+  const removeParticipant = useRemoveParticipant(id || '');
+
+  // State
   const [newParticipantName, setNewParticipantName] = useState('');
   const [isAddParticipantDialogOpen, setIsAddParticipantDialogOpen] =
     useState(false);
@@ -66,14 +77,6 @@ const TripDetails = () => {
     startDate?: string;
     endDate?: string;
   }>({});
-  const navigate = useNavigate();
-  const { toast } = useToast();
-  const [searchParams] = useSearchParams();
-
-  // Participant mutation hooks
-  const addParticipant = useAddParticipant(id || '');
-  const removeParticipant = useRemoveParticipant(id || ''); // No need to fetch and filter destinations here anymore,
-  // this is handled by the TripDestinationDialog component
 
   if (isDeleting) return null;
 
@@ -154,7 +157,6 @@ const TripDetails = () => {
     }
   };
 
-  // The destination management functionality has been moved to the TripDestinationDialog component
   const handleRemoveDestination = async (destinationId: string) => {
     if (!id) return;
 
@@ -372,7 +374,7 @@ const TripDetails = () => {
                 {' '}
                 {trip.destinations.map((tripDest: TripDestination) => {
                   return (
-                    <DestinationCard
+                    <TripDestinationCard
                       key={tripDest.destination.id}
                       tripDestination={tripDest}
                       tripId={id || ''}

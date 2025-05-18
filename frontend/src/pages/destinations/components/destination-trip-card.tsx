@@ -8,7 +8,9 @@ interface TripDestinationCardProps {
   destinationTrip: DestinationTrip;
 }
 
-export const TripCard = ({ destinationTrip }: TripDestinationCardProps) => {
+export const DestinationTripCard = ({
+  destinationTrip,
+}: TripDestinationCardProps) => {
   const location = useLocation();
 
   // Use trip object from destinationTrip

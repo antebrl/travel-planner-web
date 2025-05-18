@@ -24,6 +24,7 @@ export const WeatherForecastPopup = ({
   onOpenChange,
 }: WeatherForecastPopupProps) => {
   const { toast } = useToast();
+
   const {
     data: weatherData,
     error,

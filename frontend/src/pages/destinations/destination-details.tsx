@@ -37,14 +37,16 @@ import { TripList } from './components/trip-list';
 import { HeroImageGallery, PhotoGallery } from './components/photo-gallery';
 
 const DestinationDetails = () => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { toast } = useToast();
+
   const { id } = useParams<{ id: string }>();
   const { data: destination, error } = useDestinationById(id || '', true); // Explicitly request relations
   const { mutateAsync: deleteDestinationMutation } = useDeleteDestination();
+
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const navigate = useNavigate();
-  const { toast } = useToast();
-  const [searchParams] = useSearchParams();
 
   if (isDeleting) return null;
 

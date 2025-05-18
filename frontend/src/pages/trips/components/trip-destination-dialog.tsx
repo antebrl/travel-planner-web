@@ -40,11 +40,13 @@ const TripDestinationDialog = ({
   initialDates = { startDate: '', endDate: '' },
   onSuccess,
 }: TripDestinationDialogProps) => {
+  const navigate = useNavigate();
+
   // Fetch all destinations
   const { data: allDestinations = [], error } = useDestinations();
+
   // Fetch trip destinations
   const { data: tripData } = useTripDestinations(tripId);
-  const navigate = useNavigate();
 
   if (error || !allDestinations?.length) {
     navigate('/destinations', { replace: true });
