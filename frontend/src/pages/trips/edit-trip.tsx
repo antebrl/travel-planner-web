@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -13,38 +13,41 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import { useTripById, useUpdateTrip } from "@/adapter/api/useTrips";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Calendar } from "lucide-react";
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { Link, useNavigate, useParams } from "react-router-dom";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { useTripById, useUpdateTrip } from '@/adapter/api/useTrips';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowLeft, Calendar } from 'lucide-react';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   UpdateTripFormValues,
   updateTripSchema,
-} from "@/validations/trip.validation";
+} from '@/validations/trip.validation';
 
 const EditTrip = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: trip, error } = useTripById(id || "");
-  const { mutateAsync: updateTripMutation } = useUpdateTrip(id || "");
+  const { data: trip, error } = useTripById(id || '');
+  const { mutateAsync: updateTripMutation } = useUpdateTrip(id || '');
   const navigate = useNavigate();
   const { toast } = useToast();
 
   if (error || !trip) {
-    navigate("/not-found", { replace: true, state: { message: "Trip not found" } });
+    navigate('/not-found', {
+      replace: true,
+      state: { message: 'Trip not found' },
+    });
     return null;
   }
 
   const form = useForm<UpdateTripFormValues>({
     resolver: zodResolver(updateTripSchema),
     defaultValues: {
-      name: "",
-      description: "",
+      name: '',
+      description: '',
       imageUrl: undefined,
       startDate: undefined,
       endDate: undefined,
@@ -56,7 +59,7 @@ const EditTrip = () => {
     if (trip) {
       form.reset({
         name: trip.name,
-        description: trip.description || "",
+        description: trip.description || '',
         imageUrl: trip.imageUrl || undefined,
         startDate: trip.startDate || undefined,
         endDate: trip.endDate || undefined,
@@ -79,18 +82,18 @@ const EditTrip = () => {
       });
 
       toast({
-        title: "Success",
-        description: "Trip updated successfully!",
+        title: 'Success',
+        description: 'Trip updated successfully!',
       });
 
       navigate(`/trips/${id}`);
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   };
@@ -206,7 +209,9 @@ const EditTrip = () => {
                         {...field}
                         value={field.value ? field.value / 100 : ''}
                         onChange={(e) => {
-                          const value = e.target.value ? Math.round(parseFloat(e.target.value) * 100) : undefined;
+                          const value = e.target.value
+                            ? Math.round(parseFloat(e.target.value) * 100)
+                            : undefined;
                           field.onChange(value);
                         }}
                       />

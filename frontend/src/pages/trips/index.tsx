@@ -16,7 +16,9 @@ const Trips = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [showSearch, setShowSearch] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
+  const [searchQuery, setSearchQuery] = useState(
+    searchParams.get('search') || '',
+  );
 
   // Get filter values from URL
   const filters = {
@@ -43,7 +45,9 @@ const Trips = () => {
   }, [error, toast]);
 
   // Update URL when search changes
-  const updateSearchParams = (newParams: Record<string, string | undefined>) => {
+  const updateSearchParams = (
+    newParams: Record<string, string | undefined>,
+  ) => {
     const params = new URLSearchParams(searchParams);
     Object.entries(newParams).forEach(([key, value]) => {
       if (value) {

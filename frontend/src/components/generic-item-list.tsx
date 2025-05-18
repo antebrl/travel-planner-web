@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { X, Plus } from "lucide-react";
-import { Badge } from "./ui/badge";
+import React, { useState } from 'react';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { X, Plus } from 'lucide-react';
+import { Badge } from './ui/badge';
 
 export interface GenericItem {
   id?: string | number;
@@ -17,7 +17,7 @@ interface GenericItemListProps {
   namePlaceholder: string;
   valuePlaceholder?: string;
   showValueInput?: boolean;
-  valueType?: "text" | "url";
+  valueType?: 'text' | 'url';
   maxDisplayLength?: number;
   validateValue?: (value: string) => boolean | string;
 }
@@ -26,32 +26,32 @@ export const GenericItemList: React.FC<GenericItemListProps> = ({
   items,
   onChange,
   namePlaceholder,
-  valuePlaceholder = "",
+  valuePlaceholder = '',
   showValueInput = false,
-  valueType = "text",
+  valueType = 'text',
   maxDisplayLength = 30,
   validateValue,
 }) => {
-  const [newItemName, setNewItemName] = useState("");
-  const [newItemValue, setNewItemValue] = useState("");
+  const [newItemName, setNewItemName] = useState('');
+  const [newItemValue, setNewItemValue] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
   const addItem = () => {
-    if (newItemName.trim() === "") return;
+    if (newItemName.trim() === '') return;
 
     // Validate the main field if validation function is provided
     if (validateValue) {
       const validationResult = validateValue(newItemName.trim());
       if (validationResult !== true) {
         setValidationError(
-          typeof validationResult === "string"
+          typeof validationResult === 'string'
             ? validationResult
-            : "Invalid value"
+            : 'Invalid value',
         );
         return;
       }
     }
 
-    if (showValueInput && newItemValue.trim() !== "") {
+    if (showValueInput && newItemValue.trim() !== '') {
       // We could add additional validation for the value field if needed in the future
     }
 
@@ -61,13 +61,13 @@ export const GenericItemList: React.FC<GenericItemListProps> = ({
       name: newItemName.trim(),
     };
 
-    if (showValueInput && newItemValue.trim() !== "") {
+    if (showValueInput && newItemValue.trim() !== '') {
       newItem.value = newItemValue.trim();
     }
 
     onChange([...items, newItem]);
-    setNewItemName("");
-    setNewItemValue("");
+    setNewItemName('');
+    setNewItemValue('');
   };
 
   const removeItem = (index: number) => {
@@ -77,7 +77,7 @@ export const GenericItemList: React.FC<GenericItemListProps> = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
+    if (e.key === 'Enter') {
       e.preventDefault();
       addItem();
     }
@@ -102,14 +102,14 @@ export const GenericItemList: React.FC<GenericItemListProps> = ({
 
   return (
     <div className="space-y-3">
-      {" "}
+      {' '}
       <div className="flex flex-wrap gap-2">
         {items.map((item, index) => (
           <Badge
             key={index}
             variant={`default`}
             className={`py-1.5 px-3 bg-primary/80 hover:bg-primary/80 ${
-              showValueInput ? "items-start" : "items-center"
+              showValueInput ? 'items-start' : 'items-center'
             }`}
           >
             {displayValue(item)}
@@ -123,7 +123,7 @@ export const GenericItemList: React.FC<GenericItemListProps> = ({
           </Badge>
         ))}
       </div>
-      <div className={`flex ${showValueInput ? "flex-col" : ""} gap-2`}>
+      <div className={`flex ${showValueInput ? 'flex-col' : ''} gap-2`}>
         <div className="flex gap-2 w-full">
           <Input
             value={newItemName}
@@ -155,7 +155,7 @@ export const GenericItemList: React.FC<GenericItemListProps> = ({
               onKeyDown={handleKeyDown}
               placeholder={valuePlaceholder}
               type={valueType}
-              className={`flex-1 ${validationError ? "border-red-500" : ""}`}
+              className={`flex-1 ${validationError ? 'border-red-500' : ''}`}
             />
             <Button
               type="button"

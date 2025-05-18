@@ -4,22 +4,23 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { format } from "date-fns";
-import { Calendar, Globe, MapPin, Users, Map, Compass } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useTrips } from "@/adapter/api/useTrips";
-import { useDestinations } from "@/adapter/api/useDestinations";
-import { Trip } from "@/adapter/api/__generated";
-import { useEffect } from "react";
-import { useToast } from "@/hooks/use-toast";
+} from '@/components/ui/card';
+import { format } from 'date-fns';
+import { Calendar, Globe, MapPin, Users, Map, Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { useTrips } from '@/adapter/api/useTrips';
+import { useDestinations } from '@/adapter/api/useDestinations';
+import { Trip } from '@/adapter/api/__generated';
+import { useEffect } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 const Dashboard = () => {
   const { toast } = useToast();
   const { data: trips = [], error: tripsError } = useTrips();
-  const { data: destinations = [], error: destinationsError } = useDestinations();
+  const { data: destinations = [], error: destinationsError } =
+    useDestinations();
 
   // Show toast on error
   useEffect(() => {
@@ -48,12 +49,12 @@ const Dashboard = () => {
   // Get upcoming trips (sorted by start date)
   const upcomingTrips = [...trips]
     .filter(
-      (trip: Trip) => trip.startDate && new Date(trip.startDate) > new Date()
+      (trip: Trip) => trip.startDate && new Date(trip.startDate) > new Date(),
     )
     .sort(
       (a, b) =>
-        new Date(a.startDate || "").getTime() -
-        new Date(b.startDate || "").getTime()
+        new Date(a.startDate || '').getTime() -
+        new Date(b.startDate || '').getTime(),
     )
     .slice(0, 3);
   // Get popular destinations (those with most trips)
@@ -118,7 +119,7 @@ const Dashboard = () => {
               {
                 trips.filter(
                   (trip) =>
-                    trip.startDate && new Date(trip.startDate) > new Date()
+                    trip.startDate && new Date(trip.startDate) > new Date(),
                 ).length
               }
             </p>
@@ -134,11 +135,11 @@ const Dashboard = () => {
             <p className="text-3xl font-bold mt-2">
               {trips.length > 0
                 ? Math.round(
-                  trips.reduce(
-                    (acc, trip) => acc + (trip.participants?.length || 0),
-                    0
-                  ) / trips.length
-                )
+                    trips.reduce(
+                      (acc, trip) => acc + (trip.participants?.length || 0),
+                      0,
+                    ) / trips.length,
+                  )
                 : 0}
             </p>
           </CardContent>
@@ -182,20 +183,20 @@ const Dashboard = () => {
                       <div className="flex items-center mt-2 text-sm text-muted-foreground">
                         <Calendar className="h-4 w-4 mr-1" />
                         {trip.startDate &&
-                          format(new Date(trip.startDate), "MMM d, yyyy")}
+                          format(new Date(trip.startDate), 'MMM d, yyyy')}
                       </div>
                       <div className="flex items-center justify-between mt-2">
                         <Badge variant="outline" className="text-xs">
-                          {trip.destinations?.length || 0}{" "}
+                          {trip.destinations?.length || 0}{' '}
                           {(trip.destinations?.length || 0) === 1
-                            ? "destination"
-                            : "destinations"}
+                            ? 'destination'
+                            : 'destinations'}
                         </Badge>
                         <div className="text-sm text-muted-foreground">
-                          {trip.participants?.length || 0}{" "}
+                          {trip.participants?.length || 0}{' '}
                           {(trip.participants?.length || 0) === 1
-                            ? "traveler"
-                            : "travelers"}
+                            ? 'traveler'
+                            : 'travelers'}
                         </div>
                       </div>
                     </CardContent>
@@ -267,8 +268,8 @@ const Dashboard = () => {
                       </p>
                       <div className="mt-2">
                         <Badge variant="secondary" className="text-xs">
-                          {destination.tripCount}{" "}
-                          {destination.tripCount === 1 ? "trip" : "trips"}
+                          {destination.tripCount}{' '}
+                          {destination.tripCount === 1 ? 'trip' : 'trips'}
                         </Badge>
                       </div>
                     </CardContent>

@@ -1,21 +1,21 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
-import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Calendar, Edit, Trash, LayoutList } from "lucide-react";
-import { useState } from "react";
+import { useToast } from '@/hooks/use-toast';
+import { ArrowLeft, Calendar, Edit, Trash, LayoutList } from 'lucide-react';
+import { useState } from 'react';
 import {
   Link,
   useNavigate,
   useParams,
   useSearchParams,
-} from "react-router-dom";
+} from 'react-router-dom';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,19 +26,19 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
+} from '@/components/ui/alert-dialog';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Badge } from '@/components/ui/badge';
 import {
   useDestinationById,
   useDeleteDestination,
-} from "@/adapter/api/useDestinations";
-import { TripList } from "./components/trip-list";
-import { HeroImageGallery, PhotoGallery } from "./components/photo-gallery";
+} from '@/adapter/api/useDestinations';
+import { TripList } from './components/trip-list';
+import { HeroImageGallery, PhotoGallery } from './components/photo-gallery';
 
 const DestinationDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: destination, error } = useDestinationById(id || "", true); // Explicitly request relations
+  const { data: destination, error } = useDestinationById(id || '', true); // Explicitly request relations
   const { mutateAsync: deleteDestinationMutation } = useDeleteDestination();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -49,7 +49,10 @@ const DestinationDetail = () => {
   if (isDeleting) return null;
 
   if (error || !destination) {
-    navigate("/not-found", { replace: true, state: { message: "Destination not found" } });
+    navigate('/not-found', {
+      replace: true,
+      state: { message: 'Destination not found' },
+    });
     return null;
   }
 
@@ -63,18 +66,18 @@ const DestinationDetail = () => {
     try {
       setIsDeleting(true);
       await deleteDestinationMutation(destination.id);
-      navigate("/destinations");
+      navigate('/destinations');
       toast({
-        title: "Success",
-        description: "Destination deleted successfully!",
+        title: 'Success',
+        description: 'Destination deleted successfully!',
       });
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   }; // Check if the destination has images array and it's not empty
@@ -89,16 +92,16 @@ const DestinationDetail = () => {
       <div
         className="relative h-[50vh] bg-cover bg-center mb-6"
         style={{
-          backgroundImage: currentImage ? `url(${currentImage})` : "none",
-          backgroundColor: !currentImage ? "#f0f0f0" : undefined,
+          backgroundImage: currentImage ? `url(${currentImage})` : 'none',
+          backgroundColor: !currentImage ? '#f0f0f0' : undefined,
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-transparent"></div>{" "}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-transparent"></div>{' '}
         <div className="absolute top-4 left-4 z-10">
-          {searchParams.has("back") ? (
+          {searchParams.has('back') ? (
             <Link
               to={decodeURIComponent(
-                searchParams.get("back") || "/destinations"
+                searchParams.get('back') || '/destinations',
               )}
               className="text-white bg-black/30 p-2 rounded-full hover:bg-black/50 transition-colors inline-flex items-center justify-center"
             >
@@ -119,7 +122,7 @@ const DestinationDetail = () => {
             currentIndex={currentImageIndex}
             onImageChange={setCurrentImageIndex}
           />
-        )}{" "}
+        )}{' '}
         <div className="container relative h-full flex flex-col justify-end pb-8">
           <div className="flex flex-col-reverse sm:flex-row sm:items-end sm:justify-between gap-4">
             <div className="pl-4">
@@ -129,13 +132,13 @@ const DestinationDetail = () => {
               <div className="flex flex-wrap gap-2 mt-2">
                 {hasTrips && (
                   <Badge variant="secondary" className="bg-white/80 text-black">
-                    {trips.length} {trips.length === 1 ? "Trip" : "Trips"}
+                    {trips.length} {trips.length === 1 ? 'Trip' : 'Trips'}
                   </Badge>
                 )}
               </div>
             </div>
             <div className="flex gap-2">
-              {" "}
+              {' '}
               <Button
                 asChild
                 variant="outline"
@@ -191,7 +194,7 @@ const DestinationDetail = () => {
               <CardContent className="space-y-6">
                 <div>
                   <p className="text-muted-foreground">
-                    {destination.description || "No description available."}
+                    {destination.description || 'No description available.'}
                   </p>
                 </div>
               </CardContent>
@@ -207,11 +210,11 @@ const DestinationDetail = () => {
                     Photo Gallery
                   </TabsTrigger>
                 )}
-              </TabsList>{" "}
+              </TabsList>{' '}
               <TabsContent value="trips">
-                {" "}
+                {' '}
                 <TripList destinationTrips={trips} />
-              </TabsContent>{" "}
+              </TabsContent>{' '}
               {hasImages && (
                 <TabsContent value="images">
                   <PhotoGallery
@@ -233,16 +236,16 @@ const DestinationDetail = () => {
               <CardContent>
                 <div className="space-y-4">
                   <div className="bg-muted rounded-md p-3">
-                    {" "}
+                    {' '}
                     <p className="text-sm font-medium">
-                      Destination in {trips.length}{" "}
-                      {trips.length === 1 ? "trip" : "trips"}
+                      Destination in {trips.length}{' '}
+                      {trips.length === 1 ? 'trip' : 'trips'}
                     </p>
                     <div className="flex items-center gap-2 mt-1 text-sm">
                       <Calendar className="h-4 w-4 text-primary" />
                       {hasTrips
-                        ? "See trip details for visit dates"
-                        : "Not added to any trips yet"}
+                        ? 'See trip details for visit dates'
+                        : 'Not added to any trips yet'}
                     </div>
                   </div>
                 </div>
@@ -268,7 +271,7 @@ const DestinationDetail = () => {
                           {index + 1}
                         </div>
                         <span>
-                          {typeof activity === "object"
+                          {typeof activity === 'object'
                             ? activity.name
                             : activity}
                         </span>

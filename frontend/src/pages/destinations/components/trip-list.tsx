@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Globe } from "lucide-react";
-import { Link } from "react-router-dom";
-import { DestinationTrip } from "@/adapter/api/__generated/api";
-import { TripCard } from "./trip-card";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Globe } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { DestinationTrip } from '@/adapter/api/__generated/api';
+import { TripCard } from './trip-card';
 
 interface TripListProps {
   destinationTrips: DestinationTrip[];

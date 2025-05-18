@@ -38,7 +38,7 @@ const Destinations = () => {
               .includes(searchQuery.toLowerCase()) ||
             destination.description
               ?.toLowerCase()
-              .includes(searchQuery.toLowerCase())
+              .includes(searchQuery.toLowerCase()),
         )
       : destinations;
 

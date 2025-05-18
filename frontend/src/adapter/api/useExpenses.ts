@@ -11,9 +11,8 @@ export const useExpenses = (tripId: string) => {
     queryKey: ['expenses', tripId],
     queryFn: async () => {
       try {
-        const response = await apiClient.expenses.tripsTripIdExpensesGet(
-          tripId
-        );
+        const response =
+          await apiClient.expenses.tripsTripIdExpensesGet(tripId);
         return response.data;
       } catch (error) {
         throw new Error(handleApiError(error));
@@ -34,7 +33,7 @@ export const useExpense = (tripId: string, expenseId: string) => {
         const response =
           await apiClient.expenses.tripsTripIdExpensesExpenseIdGet(
             tripId,
-            expenseId
+            expenseId,
           );
         return response.data;
       } catch (error) {
@@ -56,7 +55,7 @@ export const useCreateExpense = (tripId: string) => {
       try {
         const response = await apiClient.expenses.tripsTripIdExpensesPost(
           tripId,
-          expense
+          expense,
         );
         return response.data;
       } catch (error) {
@@ -84,7 +83,7 @@ export const useUpdateExpense = (tripId: string, expenseId: string) => {
           await apiClient.expenses.tripsTripIdExpensesExpenseIdPut(
             tripId,
             expenseId,
-            update
+            update,
           );
         return response.data;
       } catch (error) {
@@ -112,7 +111,7 @@ export const useDeleteExpense = (tripId: string) => {
       try {
         await apiClient.expenses.tripsTripIdExpensesExpenseIdDelete(
           tripId,
-          expenseId
+          expenseId,
         );
         return expenseId;
       } catch (error) {

@@ -1,5 +1,5 @@
-import React from "react";
-import { GenericItemList, GenericItem } from "./generic-item-list";
+import React from 'react';
+import { GenericItemList, GenericItem } from './generic-item-list';
 
 // Activity List Component
 export interface Activity {
@@ -19,7 +19,7 @@ export const ActivityList: React.FC<ActivityListProps> = ({
   const mapToGenericItems = (activities: Activity[]): GenericItem[] => {
     return activities.map((activity) => ({
       name: activity.name,
-      value: activity.address || "",
+      value: activity.address || '',
     }));
   };
 
@@ -98,7 +98,7 @@ export const ImageList: React.FC<ImageListProps> = ({ value, onChange }) => {
       new URL(url);
       return true;
     } catch (e) {
-      return "Please enter a valid URL";
+      return 'Please enter a valid URL';
     }
   };
 

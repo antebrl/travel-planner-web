@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -6,13 +6,13 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useDestinations } from "@/adapter/api/useDestinations";
-import { Destination } from "@/adapter/api/__generated";
-import { Calendar } from "lucide-react";
-import { useEffect, useState } from "react";
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useDestinations } from '@/adapter/api/useDestinations';
+import { Destination } from '@/adapter/api/__generated';
+import { Calendar } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 interface FilterDialogProps {
   open: boolean;
@@ -77,7 +77,7 @@ const FilterDialog = ({
             </Label>
             <select
               id="destination"
-              value={localFilters.destinationId || ""}
+              value={localFilters.destinationId || ''}
               onChange={(e) =>
                 setLocalFilters({
                   ...localFilters,
@@ -103,7 +103,7 @@ const FilterDialog = ({
               <Input
                 id="startDate"
                 type="date"
-                value={localFilters.startDate || ""}
+                value={localFilters.startDate || ''}
                 onChange={(e) =>
                   setLocalFilters({
                     ...localFilters,
@@ -123,7 +123,7 @@ const FilterDialog = ({
               <Input
                 id="endDate"
                 type="date"
-                value={localFilters.endDate || ""}
+                value={localFilters.endDate || ''}
                 onChange={(e) =>
                   setLocalFilters({
                     ...localFilters,

@@ -50,8 +50,11 @@ export const HeroImageGallery = ({
       {images.map((_, index) => (
         <button
           key={index}
-          className={`w-3 h-3 rounded-full transition-colors ${index === currentIndex ? "bg-white" : "bg-white/50 hover:bg-white/80"
-            }`}
+          className={`w-3 h-3 rounded-full transition-colors ${
+            index === currentIndex
+              ? 'bg-white'
+              : 'bg-white/50 hover:bg-white/80'
+          }`}
           onClick={() => onImageChange(index)}
           aria-label={`Go to image ${index + 1}`}
         />

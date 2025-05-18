@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "format:fix": "prettier --write \"src/**/*.{ts,tsx}\"",
     "generate:api": "openapi-generator-cli generate -i ../backend/docs/openapispec.yml -g typescript-axios -o src/adapter/api/__generated --skip-validate-spec && rimraf src/api/__generated/git_push.sh"
   },
   "dependencies": {
@@ -77,6 +78,7 @@
     "eslint-plugin-react-refresh": "^0.4.12",
     "globals": "^15.9.0",
     "postcss": "^8.4.47",
+    "prettier": "^3.5.3",
     "tailwindcss": "^3.4.13",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.7.0",

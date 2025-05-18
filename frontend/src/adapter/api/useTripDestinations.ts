@@ -1,7 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useApiClient } from './useApiClient';
 import { handleApiError } from './common';
-import { TripDestinationCreateNew, TripDestinationLinkExisting, TripDestinationUpdate } from './__generated';
+import {
+  TripDestinationCreateNew,
+  TripDestinationLinkExisting,
+  TripDestinationUpdate,
+} from './__generated';
 
 // Hook for fetching all destinations of a trip
 export const useTripDestinations = (tripId: string) => {
@@ -33,7 +37,7 @@ export const useTripDestination = (tripId: string, destinationId: string) => {
         const response =
           await apiClient.tripDestinations.tripsTripIdDestinationsDestinationIdGet(
             tripId,
-            destinationId
+            destinationId,
           );
         return response.data;
       } catch (error) {
@@ -56,7 +60,7 @@ export const useAddDestinationToTrip = (tripId: string) => {
         const response =
           await apiClient.tripDestinations.tripsTripIdDestinationsPost(
             tripId,
-            payload
+            payload,
           );
         return response.data;
       } catch (error) {
@@ -66,11 +70,15 @@ export const useAddDestinationToTrip = (tripId: string) => {
     onSuccess: (_data, payload) => {
       // Invalidate trip destinations and trip data
       queryClient.invalidateQueries({ queryKey: ['tripDestinations', tripId] });
-      queryClient.invalidateQueries({ queryKey: ["destinations"] });
-      queryClient.invalidateQueries({ queryKey: ["trips"] });
-      queryClient.invalidateQueries({ queryKey: ["trip", tripId] });
+      queryClient.invalidateQueries({ queryKey: ['destinations'] });
+      queryClient.invalidateQueries({ queryKey: ['trips'] });
+      queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
       queryClient.invalidateQueries({
-        queryKey: ["destination", payload.destinationId, { withRelations: true }],
+        queryKey: [
+          'destination',
+          payload.destinationId,
+          { withRelations: true },
+        ],
       });
     },
   });
@@ -88,7 +96,7 @@ export const useCreateDestinationForTrip = (tripId: string) => {
         const response =
           await apiClient.tripDestinations.tripsTripIdDestinationsPost(
             tripId,
-            payload
+            payload,
           );
         return response.data;
       } catch (error) {
@@ -100,7 +108,7 @@ export const useCreateDestinationForTrip = (tripId: string) => {
       queryClient.invalidateQueries({ queryKey: ['tripDestinations', tripId] });
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
       queryClient.invalidateQueries({ queryKey: ['destinations'] });
-      queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ['trips'] });
     },
   });
 };
@@ -108,7 +116,7 @@ export const useCreateDestinationForTrip = (tripId: string) => {
 // Hook for updating a destination within a trip
 export const useUpdateTripDestination = (
   tripId: string,
-  destinationId: string
+  destinationId: string,
 ) => {
   const queryClient = useQueryClient();
   const apiClient = useApiClient();
@@ -121,7 +129,7 @@ export const useUpdateTripDestination = (
           await apiClient.tripDestinations.tripsTripIdDestinationsDestinationIdPut(
             tripId,
             destinationId,
-            update
+            update,
           );
         return response.data;
       } catch (error) {
@@ -136,11 +144,7 @@ export const useUpdateTripDestination = (
       });
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
       queryClient.invalidateQueries({
-        queryKey: [
-          "destination",
-          destinationId,
-          { withRelations: true },
-        ],
+        queryKey: ['destination', destinationId, { withRelations: true }],
       });
       queryClient.invalidateQueries({
         queryKey: ['tripDestinationWeather', tripId, destinationId],
@@ -160,7 +164,7 @@ export const useRemoveDestinationFromTrip = (tripId: string) => {
       try {
         await apiClient.tripDestinations.tripsTripIdDestinationsDestinationIdDelete(
           tripId,
-          destinationId
+          destinationId,
         );
         return destinationId;
       } catch (error) {
@@ -173,11 +177,11 @@ export const useRemoveDestinationFromTrip = (tripId: string) => {
       queryClient.removeQueries({
         queryKey: ['tripDestination', tripId, destinationId],
       });
-      queryClient.invalidateQueries({ queryKey: ["destinations"] });
-      queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ['destinations'] });
+      queryClient.invalidateQueries({ queryKey: ['trips'] });
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
       queryClient.invalidateQueries({
-        queryKey: ["destination", destinationId, { withRelations: true }],
+        queryKey: ['destination', destinationId, { withRelations: true }],
       });
       queryClient.invalidateQueries({
         queryKey: ['tripDestinationWeather', tripId, destinationId],
@@ -189,7 +193,7 @@ export const useRemoveDestinationFromTrip = (tripId: string) => {
 // Hook for getting weather forecast for a destination in a trip
 export const useTripDestinationWeather = (
   tripId: string,
-  destinationId: string
+  destinationId: string,
 ) => {
   const apiClient = useApiClient();
 
@@ -200,7 +204,7 @@ export const useTripDestinationWeather = (
         const response =
           await apiClient.tripDestinations.tripsTripIdDestinationsDestinationIdWeatherGet(
             tripId,
-            destinationId
+            destinationId,
           );
         return response.data;
       } catch (error) {

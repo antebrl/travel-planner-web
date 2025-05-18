@@ -58,7 +58,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             'w-full justify-start gap-2',
             isActive
               ? 'bg-primary text-primary-foreground'
-              : 'text-muted-foreground hover:text-foreground'
+              : 'text-muted-foreground hover:text-foreground',
           )}
         >
           <Icon size={18} />
@@ -76,8 +76,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           isScrolled || !isDetailPage
             ? 'bg-background/80 backdrop-blur-md border-b'
             : isDetailPage
-            ? 'bg-transparent'
-            : 'bg-background border-b'
+              ? 'bg-transparent'
+              : 'bg-background border-b',
         )}
       >
         <div className="flex items-center gap-2">
@@ -119,7 +119,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   'px-3 py-2 rounded-md text-sm font-medium',
                   location.pathname === item.href
                     ? 'bg-primary/10 text-primary'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50',
                 )}
               >
                 {item.name}

@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -14,20 +14,20 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import { useCreateTrip } from "@/adapter/api/useTrips";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Calendar } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
-import { ParticipantList } from "@/components/item-lists";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { useCreateTrip } from '@/adapter/api/useTrips';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowLeft, Calendar } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { Link, useNavigate } from 'react-router-dom';
+import { ParticipantList } from '@/components/item-lists';
 import {
   CreateTripFormValues,
   createTripSchema,
-} from "@/validations/trip.validation";
+} from '@/validations/trip.validation';
 
 const NewTrip = () => {
   const { mutateAsync: createTrip } = useCreateTrip();
@@ -36,8 +36,8 @@ const NewTrip = () => {
   const form = useForm<CreateTripFormValues>({
     resolver: zodResolver(createTripSchema),
     defaultValues: {
-      name: "",
-      description: "",
+      name: '',
+      description: '',
       imageUrl: undefined,
       startDate: undefined,
       endDate: undefined,
@@ -58,18 +58,18 @@ const NewTrip = () => {
       });
 
       toast({
-        title: "Success",
-        description: "Trip created successfully!",
+        title: 'Success',
+        description: 'Trip created successfully!',
       });
 
-      navigate("/trips");
+      navigate('/trips');
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   };
@@ -184,7 +184,7 @@ const NewTrip = () => {
                     </FormItem>
                   )}
                 />
-              </div>{" "}
+              </div>{' '}
               <FormField
                 control={form.control}
                 name="participants"
@@ -217,7 +217,9 @@ const NewTrip = () => {
                         {...field}
                         value={field.value ? field.value / 100 : ''}
                         onChange={(e) => {
-                          const value = e.target.value ? Math.round(parseFloat(e.target.value) * 100) : undefined;
+                          const value = e.target.value
+                            ? Math.round(parseFloat(e.target.value) * 100)
+                            : undefined;
                           field.onChange(value);
                         }}
                       />

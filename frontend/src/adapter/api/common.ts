@@ -1,7 +1,8 @@
 import axios, { AxiosError } from 'axios';
 
 // Base URL for API requests
-export const API_BASE_URL = import.meta.env.VITE_BASE_PATH || "http://localhost:3000/api";
+export const API_BASE_URL =
+  import.meta.env.VITE_BASE_PATH || 'http://localhost:3000/api';
 
 // Function to handle API errors
 export const handleApiError = (error: unknown): string => {

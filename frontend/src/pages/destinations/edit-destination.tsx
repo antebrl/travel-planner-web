@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -14,42 +14,45 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import {
   useDestinationById,
   useUpdateDestination,
-} from "@/adapter/api/useDestinations";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft } from "lucide-react";
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { useToast } from "@/hooks/use-toast";
-import { ImageList, ActivityList } from "@/components/item-lists";
+} from '@/adapter/api/useDestinations';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowLeft } from 'lucide-react';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useToast } from '@/hooks/use-toast';
+import { ImageList, ActivityList } from '@/components/item-lists';
 import {
   UpdateDestinationFormValues,
   updateDestinationSchema,
-} from "@/validations/destination.validation";
+} from '@/validations/destination.validation';
 
 const EditDestination = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: destination, error } = useDestinationById(id || "");
-  const { mutateAsync: updateDestination } = useUpdateDestination(id || "");
+  const { data: destination, error } = useDestinationById(id || '');
+  const { mutateAsync: updateDestination } = useUpdateDestination(id || '');
   const navigate = useNavigate();
   const { toast } = useToast();
 
   if (error || !destination) {
-    navigate("/not-found", { replace: true, state: { message: "Destination not found" } });
+    navigate('/not-found', {
+      replace: true,
+      state: { message: 'Destination not found' },
+    });
     return null;
   }
 
   const form = useForm<UpdateDestinationFormValues>({
     resolver: zodResolver(updateDestinationSchema),
     defaultValues: {
-      name: "",
-      description: "",
+      name: '',
+      description: '',
       images: [],
       activities: [],
     },
@@ -79,18 +82,18 @@ const EditDestination = () => {
       });
 
       toast({
-        title: "Success",
-        description: "Destination updated successfully",
+        title: 'Success',
+        description: 'Destination updated successfully',
       });
 
       navigate(`/destinations/${id}`);
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   };
@@ -143,7 +146,7 @@ const EditDestination = () => {
                     <FormMessage />
                   </FormItem>
                 )}
-              />{" "}
+              />{' '}
               <FormField
                 control={form.control}
                 name="images"
@@ -162,7 +165,7 @@ const EditDestination = () => {
                     <FormMessage />
                   </FormItem>
                 )}
-              />{" "}
+              />{' '}
               <FormField
                 control={form.control}
                 name="activities"

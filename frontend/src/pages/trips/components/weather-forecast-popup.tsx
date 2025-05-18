@@ -1,7 +1,12 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { useTripDestinationWeather } from "@/adapter/api/useTripDestinations";
-import { format } from "date-fns";
-import { Loader2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { useTripDestinationWeather } from '@/adapter/api/useTripDestinations';
+import { format } from 'date-fns';
+import { Loader2 } from 'lucide-react';
 
 interface WeatherForecastPopupProps {
   tripId: string;
@@ -18,7 +23,7 @@ export const WeatherForecastPopup = ({
 }: WeatherForecastPopupProps) => {
   const { data: weatherData, isLoading } = useTripDestinationWeather(
     tripId,
-    destinationId
+    destinationId,
   );
 
   return (
@@ -41,26 +46,29 @@ export const WeatherForecastPopup = ({
                 <div className="flex items-center gap-4">
                   <img
                     src={`https://raw.githubusercontent.com/visualcrossing/WeatherIcons/main/SVG/3rd%20Set%20-%20Color/${day.icon}.svg`}
-                    alt={day.conditions || "Weather condition"}
+                    alt={day.conditions || 'Weather condition'}
                     className="h-12 w-12"
                   />
                   <div>
                     <p className="font-medium">
-                      {day.datetime && format(new Date(day.datetime), "EEEE, MMM d")}
+                      {day.datetime &&
+                        format(new Date(day.datetime), 'EEEE, MMM d')}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {day.conditions || "No conditions available"}
+                      {day.conditions || 'No conditions available'}
                     </p>
                   </div>
                 </div>
                 <div className="text-right">
                   <p className="font-medium">
-                    {day.temp !== undefined ? `${Math.round(day.temp)}°C` : "N/A"}
+                    {day.temp !== undefined
+                      ? `${Math.round(day.temp)}°C`
+                      : 'N/A'}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {day.tempmin !== undefined && day.tempmax !== undefined
                       ? `${Math.round(day.tempmin)}° - ${Math.round(day.tempmax)}°`
-                      : "N/A"}
+                      : 'N/A'}
                   </p>
                 </div>
               </div>
@@ -70,4 +78,4 @@ export const WeatherForecastPopup = ({
       </DialogContent>
     </Dialog>
   );
-}; 
+};

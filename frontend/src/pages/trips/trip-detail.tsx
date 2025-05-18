@@ -1,14 +1,14 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useToast } from "@/hooks/use-toast";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { useToast } from '@/hooks/use-toast';
 import {
   Link,
   useNavigate,
   useParams,
   useSearchParams,
-} from "react-router-dom";
+} from 'react-router-dom';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,7 +19,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+} from '@/components/ui/alert-dialog';
 import {
   Dialog,
   DialogContent,
@@ -28,33 +28,33 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
-import { useState } from "react";
-import { useTripById, useDeleteTrip } from "@/adapter/api/useTrips";
+import { useState } from 'react';
+import { useTripById, useDeleteTrip } from '@/adapter/api/useTrips';
 import {
   useAddParticipant,
   useRemoveParticipant,
-} from "@/adapter/api/useParticipants";
-import { useRemoveDestinationFromTrip } from "@/adapter/api/useTripDestinations";
-import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Edit, Globe, Plus, Trash, Users, X } from "lucide-react";
+} from '@/adapter/api/useParticipants';
+import { useRemoveDestinationFromTrip } from '@/adapter/api/useTripDestinations';
+import { useQueryClient } from '@tanstack/react-query';
+import { ArrowLeft, Edit, Globe, Plus, Trash, Users, X } from 'lucide-react';
 
-import { DestinationCard } from "./components/destination-card";
+import { DestinationCard } from './components/destination-card';
 
-import { Badge } from "@/components/ui/badge";
-import TripDestinationDialog from "@/pages/trips/components/trip-destination-dialog";
+import { Badge } from '@/components/ui/badge';
+import TripDestinationDialog from '@/pages/trips/components/trip-destination-dialog';
 
 const TripDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: trip, error } = useTripById(id || "");
+  const { data: trip, error } = useTripById(id || '');
   const { mutateAsync: deleteTripMutation } = useDeleteTrip();
   const queryClient = useQueryClient();
   // Trip destination mutation hooks
-  const removeDestination = useRemoveDestinationFromTrip(id || "");
-  const [newParticipantName, setNewParticipantName] = useState("");
+  const removeDestination = useRemoveDestinationFromTrip(id || '');
+  const [newParticipantName, setNewParticipantName] = useState('');
   const [isAddParticipantDialogOpen, setIsAddParticipantDialogOpen] =
     useState(false);
   const [isAddDestinationDialogOpen, setIsAddDestinationDialogOpen] =
@@ -70,14 +70,17 @@ const TripDetail = () => {
   const [searchParams] = useSearchParams();
 
   // Participant mutation hooks
-  const addParticipant = useAddParticipant(id || "");
-  const removeParticipant = useRemoveParticipant(id || ""); // No need to fetch and filter destinations here anymore,
+  const addParticipant = useAddParticipant(id || '');
+  const removeParticipant = useRemoveParticipant(id || ''); // No need to fetch and filter destinations here anymore,
   // this is handled by the TripDestinationDialog component
 
   if (isDeleting) return null;
 
   if (error || !trip) {
-    navigate("/not-found", { replace: true, state: { message: "Trip not found" } });
+    navigate('/not-found', {
+      replace: true,
+      state: { message: 'Trip not found' },
+    });
     return null;
   }
 
@@ -87,18 +90,18 @@ const TripDetail = () => {
     try {
       setIsDeleting(true);
       await deleteTripMutation(trip.id);
-      navigate("/trips");
+      navigate('/trips');
       toast({
-        title: "Success",
-        description: "Trip deleted successfully!",
+        title: 'Success',
+        description: 'Trip deleted successfully!',
       });
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   };
@@ -106,28 +109,28 @@ const TripDetail = () => {
   const handleAddParticipant = async () => {
     if (!newParticipantName.trim()) {
       toast({
-        title: "Error",
-        description: "Participant name cannot be empty",
-        variant: "destructive",
+        title: 'Error',
+        description: 'Participant name cannot be empty',
+        variant: 'destructive',
       });
       return;
     }
 
     try {
       await addParticipant.mutateAsync({ name: newParticipantName.trim() });
-      setNewParticipantName("");
+      setNewParticipantName('');
       setIsAddParticipantDialogOpen(false);
       toast({
-        title: "Success",
-        description: "Participant added successfully!",
+        title: 'Success',
+        description: 'Participant added successfully!',
       });
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   };
@@ -136,16 +139,16 @@ const TripDetail = () => {
     try {
       await removeParticipant.mutateAsync(participantId);
       toast({
-        title: "Success",
-        description: "Participant removed successfully!",
+        title: 'Success',
+        description: 'Participant removed successfully!',
       });
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   };
@@ -158,19 +161,19 @@ const TripDetail = () => {
       await removeDestination.mutateAsync(destinationId);
 
       // Refetch trip data to refresh the UI
-      queryClient.invalidateQueries({ queryKey: ["trip", id] });
+      queryClient.invalidateQueries({ queryKey: ['trip', id] });
 
       toast({
-        title: "Success",
-        description: "Destination removed from trip!",
+        title: 'Success',
+        description: 'Destination removed from trip!',
       });
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   };
@@ -178,7 +181,7 @@ const TripDetail = () => {
   const startDate = trip.startDate ? new Date(trip.startDate) : new Date();
   const endDate = trip.endDate ? new Date(trip.endDate) : new Date();
   const duration = Math.ceil(
-    (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)
+    (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24),
   );
   const isPast = endDate < new Date();
   const isUpcoming = startDate > new Date() && !isPast;
@@ -196,11 +199,11 @@ const TripDetail = () => {
     <div className="container mx-auto py-8 space-y-6">
       <div className="flex justify-between items-center">
         <div className="flex items-center gap-4">
-          {" "}
+          {' '}
           <Button variant="ghost" size="icon" asChild>
-            {searchParams.has("back") ? (
+            {searchParams.has('back') ? (
               <Link
-                to={decodeURIComponent(searchParams.get("back") || "/trips")}
+                to={decodeURIComponent(searchParams.get('back') || '/trips')}
               >
                 <ArrowLeft className="h-5 w-5" />
               </Link>
@@ -257,7 +260,7 @@ const TripDetail = () => {
                 <div>
                   <p className="font-semibold">Date Range:</p>
                   <p>
-                    {startDate.toLocaleDateString()} to{" "}
+                    {startDate.toLocaleDateString()} to{' '}
                     {endDate.toLocaleDateString()} ({duration} days)
                   </p>
                 </div>
@@ -285,7 +288,7 @@ const TripDetail = () => {
             )}
             <div>
               <p className="font-semibold">Description:</p>
-              <p>{trip.description || "No description provided."}</p>
+              <p>{trip.description || 'No description provided.'}</p>
             </div>
           </CardContent>
         </Card>
@@ -307,7 +310,7 @@ const TripDetail = () => {
               <p className="font-semibold">Remaining Budget:</p>
               <p
                 className={
-                  remainingBudget < 0 ? "text-red-500" : "text-green-500"
+                  remainingBudget < 0 ? 'text-red-500' : 'text-green-500'
                 }
               >
                 ${(remainingBudget / 100).toFixed(2)}
@@ -317,19 +320,19 @@ const TripDetail = () => {
               value={totalBudget > 0 ? (totalExpenses / totalBudget) * 100 : 0}
               className={
                 remainingBudget < 0
-                  ? "bg-red-100"
+                  ? 'bg-red-100'
                   : remainingBudget < totalBudget * 0.2
-                    ? "bg-yellow-100"
-                    : "bg-green-100"
+                    ? 'bg-yellow-100'
+                    : 'bg-green-100'
               }
             />
           </CardContent>
         </Card>
 
         <Card className="md:col-span-2">
-          {" "}
+          {' '}
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Destinations</CardTitle>{" "}
+            <CardTitle>Destinations</CardTitle>{' '}
             <Button
               variant="outline"
               onClick={() => {
@@ -347,12 +350,12 @@ const TripDetail = () => {
             </Button>
           </CardHeader>
           <CardContent>
-            {" "}
+            {' '}
             <TripDestinationDialog
-              key={dialogData.destinationId || "new"} // Force remount when destination changes
+              key={dialogData.destinationId || 'new'} // Force remount when destination changes
               open={isAddDestinationDialogOpen}
               onOpenChange={setIsAddDestinationDialogOpen}
-              tripId={id || ""}
+              tripId={id || ''}
               initialSelectedDestination={dialogData.destinationId}
               initialDates={{
                 startDate: dialogData.startDate,
@@ -360,23 +363,23 @@ const TripDetail = () => {
               }}
               onSuccess={() => {
                 // Refetch trip data to show updated destinations
-                queryClient.invalidateQueries({ queryKey: ["trip", id] });
+                queryClient.invalidateQueries({ queryKey: ['trip', id] });
               }}
-            />{" "}
+            />{' '}
             {trip.destinations && trip.destinations.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {" "}
+                {' '}
                 {trip.destinations.map((tripDest: any) => {
                   return (
                     <DestinationCard
                       key={tripDest.destination.id}
                       tripDestination={tripDest}
-                      tripId={id || ""}
+                      tripId={id || ''}
                       onUpdateDates={(destinationId) => {
                         setDialogData({
                           destinationId: destinationId,
-                          startDate: tripDest.startDate || "",
-                          endDate: tripDest.endDate || "",
+                          startDate: tripDest.startDate || '',
+                          endDate: tripDest.endDate || '',
                         });
                         setIsAddDestinationDialogOpen(true);
                       }}
@@ -391,7 +394,7 @@ const TripDetail = () => {
                 <p className="text-lg font-medium mb-2">No destinations yet</p>
                 <p className="text-muted-foreground mb-4">
                   Start adding destinations to plan your trip
-                </p>{" "}
+                </p>{' '}
                 <Button
                   variant="outline"
                   onClick={() => {
@@ -452,7 +455,7 @@ const TripDetail = () => {
                     onClick={handleAddParticipant}
                     disabled={addParticipant.isPending}
                   >
-                    {addParticipant.isPending ? "Adding..." : "Add Participant"}
+                    {addParticipant.isPending ? 'Adding...' : 'Add Participant'}
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -471,7 +474,7 @@ const TripDetail = () => {
                         <AvatarFallback>
                           {participant.name
                             ? participant.name.slice(0, 2).toUpperCase()
-                            : "??"}
+                            : '??'}
                         </AvatarFallback>
                       </Avatar>
                       <p className="font-medium">{participant.name}</p>

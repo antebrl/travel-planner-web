@@ -15,7 +15,7 @@ export const useAddParticipant = (tripId: string) => {
         const response =
           await apiClient.participants.tripsTripIdParticipantsPost(
             tripId,
-            participant
+            participant,
           );
         return response.data;
       } catch (error) {
@@ -25,7 +25,7 @@ export const useAddParticipant = (tripId: string) => {
     onSuccess: () => {
       // Invalidate trip data to refresh participants
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
-      queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ['trips'] });
     },
   });
 };
@@ -41,7 +41,7 @@ export const useRemoveParticipant = (tripId: string) => {
       try {
         await apiClient.participants.tripsTripIdParticipantsParticipantIdDelete(
           tripId,
-          participantId
+          participantId,
         );
         return participantId;
       } catch (error) {
@@ -51,7 +51,7 @@ export const useRemoveParticipant = (tripId: string) => {
     onSuccess: () => {
       // Invalidate trip data to refresh participants
       queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
-      queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ['trips'] });
     },
   });
 };

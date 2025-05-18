@@ -1,63 +1,67 @@
-import Dashboard from "@/pages/dashboard";
-import Destinations from "@/pages/destinations";
-import DestinationDetail from "@/pages/destinations/destination-detail";
-import EditDestination from "@/pages/destinations/edit-destination";
-import NewDestination from "@/pages/destinations/new-destination";
-import NotFound from "@/pages/not-found";
-import Trips from "@/pages/trips";
-import EditTrip from "@/pages/trips/edit-trip";
-import NewTrip from "@/pages/trips/new-trip";
-import TripDetail from "@/pages/trips/trip-detail";
-import { createBrowserRouter } from "react-router-dom";
-import Layout from "@/layout/layout";
-import { Outlet } from "react-router-dom";
+import Dashboard from '@/pages/dashboard';
+import Destinations from '@/pages/destinations';
+import DestinationDetail from '@/pages/destinations/destination-detail';
+import EditDestination from '@/pages/destinations/edit-destination';
+import NewDestination from '@/pages/destinations/new-destination';
+import NotFound from '@/pages/not-found';
+import Trips from '@/pages/trips';
+import EditTrip from '@/pages/trips/edit-trip';
+import NewTrip from '@/pages/trips/new-trip';
+import TripDetail from '@/pages/trips/trip-detail';
+import { createBrowserRouter } from 'react-router-dom';
+import Layout from '@/layout/layout';
+import { Outlet } from 'react-router-dom';
 
 const router = createBrowserRouter([
   {
-    element: <Layout><Outlet /></Layout>,
+    element: (
+      <Layout>
+        <Outlet />
+      </Layout>
+    ),
     children: [
       {
-        path: "/",
+        path: '/',
         element: <Dashboard />,
       },
       {
-        path: "/trips",
+        path: '/trips',
         element: <Trips />,
       },
       {
-        path: "/trips/new",
+        path: '/trips/new',
         element: <NewTrip />,
       },
       {
-        path: "/trips/:id",
+        path: '/trips/:id',
         element: <TripDetail />,
       },
       {
-        path: "/trips/:id/edit",
+        path: '/trips/:id/edit',
         element: <EditTrip />,
       },
       {
-        path: "/destinations",
+        path: '/destinations',
         element: <Destinations />,
       },
       {
-        path: "/destinations/new",
+        path: '/destinations/new',
         element: <NewDestination />,
       },
       {
-        path: "/destinations/:id",
+        path: '/destinations/:id',
         element: <DestinationDetail />,
       },
       {
-        path: "/destinations/:id/edit",
+        path: '/destinations/:id/edit',
         element: <EditDestination />,
       },
       {
-        path: "*",
+        path: '*',
         element: <NotFound />,
-      }
-    ]
-  }
+      },
+    ],
+  },
 ]);
 
 export default router;

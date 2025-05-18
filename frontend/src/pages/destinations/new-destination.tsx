@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -14,20 +14,20 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useCreateDestination } from "@/adapter/api/useDestinations";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
-import { useToast } from "@/hooks/use-toast";
-import { ImageList, ActivityList } from "@/components/item-lists";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useCreateDestination } from '@/adapter/api/useDestinations';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowLeft } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { Link, useNavigate } from 'react-router-dom';
+import { useToast } from '@/hooks/use-toast';
+import { ImageList, ActivityList } from '@/components/item-lists';
 import {
   CreateDestinationFormValues,
   createDestinationSchema,
-} from "@/validations/destination.validation";
+} from '@/validations/destination.validation';
 
 const NewDestination = () => {
   const { mutateAsync: createDestination } = useCreateDestination();
@@ -36,8 +36,8 @@ const NewDestination = () => {
   const form = useForm<CreateDestinationFormValues>({
     resolver: zodResolver(createDestinationSchema),
     defaultValues: {
-      name: "",
-      description: "",
+      name: '',
+      description: '',
       images: [],
       activities: [],
     },
@@ -52,18 +52,18 @@ const NewDestination = () => {
       });
 
       toast({
-        title: "Success",
-        description: "Destination created successfully",
+        title: 'Success',
+        description: 'Destination created successfully',
       });
 
-      navigate("/destinations");
+      navigate('/destinations');
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+        error instanceof Error ? error.message : 'An unexpected error occurred';
       toast({
-        title: "Error",
+        title: 'Error',
         description: message,
-        variant: "destructive",
+        variant: 'destructive',
       });
     }
   };
@@ -124,7 +124,7 @@ const NewDestination = () => {
                     <FormMessage />
                   </FormItem>
                 )}
-              />{" "}
+              />{' '}
               <FormField
                 control={form.control}
                 name="images"
@@ -143,7 +143,7 @@ const NewDestination = () => {
                     <FormMessage />
                   </FormItem>
                 )}
-              />{" "}
+              />{' '}
               <FormField
                 control={form.control}
                 name="activities"
